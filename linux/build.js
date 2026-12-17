@@ -46,7 +46,7 @@ if (process.platform !== 'linux') {
     '--volume', 'novapulse-pc-linux-build-node-modules:/project/node_modules',
     '--workdir', '/project',
     'electronuserland/builder:20',
-    '/bin/bash', '-lc', 'npm ci && npm run dist:linux'
+    '/bin/bash', '-lc', 'npm install --no-fund --no-audit && npm run dist:linux'
   ];
   const docker = spawn('docker', dockerArgs, { stdio: 'inherit' });
   docker.on('error', (error) => {
@@ -66,7 +66,8 @@ if (process.platform !== 'linux') {
   build({
     projectDir,
     targets: Platform.LINUX.createTarget(config.linux.target, Arch.x64),
-    config
+    config,
+    publish: 'never'
   }).then((artifacts) => {
     console.log('Linux packages written to ' + outputDir);
     if (artifacts) artifacts.forEach((artifact) => console.log('  ' + artifact));

@@ -11,8 +11,8 @@
   // Where the built installer lives. Change this single line when the guide is
   // uploaded next to the executable on the download server (for example
   // "NovaPulse%20PC%20Setup%201.0.0.exe").
-  var DOWNLOAD_URL = "../dist/NovaPulse%20PC%20Setup%201.0.0.exe";
-  var DOWNLOAD_FILENAME = "NovaPulse PC Setup 1.0.0.exe";
+  var DOWNLOAD_URL = "https://github.com/ark-labs-git/NovaPulse/releases/latest/download/NovaPulse-Windows-Setup.exe";
+  var DOWNLOAD_FILENAME = "NovaPulse-Windows-Setup.exe";
 
   var LANG_LIST = [
     { code: "en", native: "English" },

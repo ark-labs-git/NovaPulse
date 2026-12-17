@@ -1,0 +1,79 @@
+name: Windows release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check release tag
+        shell: pwsh
+        run: |
+          $tagVersion = $env:GITHUB_REF_NAME -replace '^v', ''
+          $packageVersion = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          if ($tagVersion -ne $packageVersion) {
+            throw "Release tag $tagVersion does not match package version $packageVersion."
+          }
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install --no-fund --no-audit
+
+      - name: Sync package lockfile
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          git diff --cached --quiet
+          if ($LASTEXITCODE -gt 1) { throw "Could not inspect npm lockfile changes." }
+          if ($LASTEXITCODE -eq 1) {
+            git commit -m "chore: sync npm lockfile"
+            if ($LASTEXITCODE -ne 0) { throw "Could not commit the npm lockfile." }
+            git push "https://x-access-token:$env:GITHUB_TOKEN@github.com/$env:GITHUB_REPOSITORY.git" HEAD:main
+            if ($LASTEXITCODE -ne 0) { throw "Could not update the main branch lockfile." }
+          }
+
+
+      - name: Build Windows installer
+        run: npm run dist
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          tag_name: ${{ github.ref_name }}
+          name: NovaPulse ${{ github.ref_name }}
+          body: |
+            NovaPulse for Windows.
+
+            macOS and Linux versions are in development. Android and iOS versions are planned.
+          files: |
+            dist/NovaPulse-Windows-Setup.exe
+            dist/NovaPulse-Windows-Setup.exe.blockmap
+            dist/latest.yml
+          fail_on_unmatched_files: true
+          make_latest: true

@@ -1,52 +1,37 @@
-# Release checklist
+# Release process
 
-This project has no live release pipeline yet. Use this checklist before
-publishing a public installer.
+## Current availability
 
-## 1. Quality gates
+The Windows installer is the only NovaPulse version currently available. macOS and Linux versions are in development. Android and iOS versions are planned.
 
-Run on Windows from the project root:
+## How approved updates are published
 
-```powershell
-npm ci
-npm run lint
-npm test
-npm run audit:i18n
-npm run check:guide
-npm run check:installer
-```
+Ordinary commits pushed to main run the existing continuous-integration workflow but do not publish an application update. A public release is created only when an approved version tag such as v1.0.2 is pushed.
 
-Optional GUI smoke (interactive session, no CI):
+For an update you have approved:
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\tools\qa\run-sandbox-e2e.ps1
-```
+1. Update the version in the root package.json and add release notes to CHANGELOG.md.
+2. Commit and push the source changes to main.
+3. Create and push a matching tag, for example v1.0.2 for version 1.0.2.
+4. GitHub Actions builds the Windows installer, then publishes the .exe, its update metadata, and its block map as a GitHub Release.
 
-## 2. Build
+The repository README links directly to the latest NovaPulse-Windows-Setup.exe. No release is created by a normal source-code push.
 
-```powershell
-npm run dist
-```
+## App updates
 
-Verify `dist\NovaPulse PC Setup <version>.exe` metadata, languages and hash.
-The current installer is unsigned; SmartScreen warnings are expected until a
-code-signing certificate is configured.
+Packaged Windows builds check for updates on startup and every six hours while online. They download the latest published release in the background. The installer is applied when NovaPulse quits, then the app restarts.
 
-## 3. GitHub release / updater feed
+Installations created before the updater was added need one manual upgrade to the updater-enabled installer. After that, approved releases update automatically. macOS auto-updates require Apple code signing and are not enabled while the macOS version is in development. Linux distribution builds are also still in development.
 
-The updater reads `https://api.github.com/repos/novapulse/novapulse-pc/releases/latest`.
-That feed currently returns 404; the app intentionally degrades to
-"unavailable". Before publishing:
+## Build locally
 
-1. Create or rename the public repository to `novapulse/novapulse-pc`.
-2. Attach the installer to a GitHub release tagged `v<version>`.
-3. Confirm `checkForUpdates()` returns the release and that the release page
-   fallback opens correctly.
-4. Update `DOWNLOAD_URL` in `download-guide/guide.js` to the release asset.
+On Windows, run npm install, then npm run dist.
 
-## 4. Distribution
+The installer is written to dist/NovaPulse-Windows-Setup.exe.
 
-- Attach the installer to the GitHub release.
-- Copy the release notes from `CHANGELOG.md`.
-- Link `PRIVACY.md` from the download guide and repository.
-- Never claim the installer is signed or notarised until signing is configured.
+## Distribution notes
+
+- Keep the GitHub repository public so installed apps can read public Releases without a user token.
+- The GitHub Actions release workflow needs only the repository's built-in GITHUB_TOKEN permission to publish Releases.
+- The installer is currently unsigned; Windows SmartScreen may show a warning until a code-signing certificate is configured.
+- Do not claim macOS, Linux, Android, or iOS versions are available until their releases are built and published.

@@ -5,7 +5,7 @@ const fs = require('fs');
 // Match the AppUserModelID embedded in the installed Start Menu shortcut.
 if (process.platform === 'win32') app.setAppUserModelId('com.novapulse.pc');
 const { registerAll } = require('./ipc/handlers');
-const { checkForUpdatesWithNotify, UPDATE_CHECK_INTERVAL } = require('./services/updater');
+const { checkForUpdatesWithNotify, isUpdateDownloaded, installDownloadedUpdate, UPDATE_CHECK_INTERVAL } = require('./services/updater');
 const { getSettings, setSetting, toggleStartup, addLogEntry } = require('./services/settings');
 const {
   getWatchdogStatus,
@@ -29,6 +29,7 @@ let tray = null;
 let isQuitting = false;
 let backgroundNotified = false;
 let exitCleanupStarted = false;
+let updaterQuitRequested = false;
 
 function showMainWindow() {
   if (!mainWindow || mainWindow.isDestroyed()) return;
@@ -233,28 +234,29 @@ function createWindow() {
 function startPeriodicUpdateCheck() {
   if (updateCheckInterval) clearInterval(updateCheckInterval);
 
-  updateCheckInterval = setInterval(async () => {
-    await checkForUpdatesWithNotify((notification) => {
-      const windowVisible = mainWindow && !mainWindow.isDestroyed() && mainWindow.isVisible();
-      if (windowVisible) {
-        mainWindow.webContents.send('updater:notification', notification);
-      } else if (Notification.isSupported()) {
-        const notif = new Notification({
-          title: notification.title,
-          body: notification.body,
-          icon: ICON_PATH,
-          silent: false
-        });
+  const sendUpdateNotification = (notification) => {
+    const windowVisible = mainWindow && !mainWindow.isDestroyed() && mainWindow.isVisible();
+    if (windowVisible) {
+      mainWindow.webContents.send('updater:notification', notification);
+    }
 
-        if (notification.data && notification.data.downloadUrl) {
-          notif.on('click', () => {
-            const { shell } = require('electron');
-            shell.openExternal(notification.data.downloadUrl);
-          });
-        }
-        notif.show();
-      }
-    });
+    const installAction = notification.data && notification.data.action === 'install';
+    if (Notification.isSupported() && (!windowVisible || installAction)) {
+      const notif = new Notification({
+        title: notification.title,
+        body: notification.body,
+        icon: ICON_PATH,
+        silent: false
+      });
+      if (installAction) notif.on('click', () => app.quit());
+      notif.show();
+    }
+  };
+
+  // Check as soon as the app is ready, then keep checking while it is online.
+  checkForUpdatesWithNotify(sendUpdateNotification);
+  updateCheckInterval = setInterval(() => {
+    checkForUpdatesWithNotify(sendUpdateNotification);
   }, UPDATE_CHECK_INTERVAL);
 }
 
@@ -346,6 +348,12 @@ app.on('will-quit', () => {
 });
 
 app.on('before-quit', (event) => {
+  // Let electron-updater finish the quit after our asynchronous cleanup.
+  if (updaterQuitRequested) {
+    updaterQuitRequested = false;
+    return;
+  }
+
   isQuitting = true;
 
   // A second quit request while the exit task is running must not cut it short.
@@ -383,6 +391,17 @@ app.on('before-quit', (event) => {
     if (tray) {
       tray.destroy();
       tray = null;
+    }
+
+    if (isUpdateDownloaded()) {
+      try {
+        updaterQuitRequested = true;
+        if (installDownloadedUpdate()) return;
+        updaterQuitRequested = false;
+      } catch (error) {
+        updaterQuitRequested = false;
+        console.error('[updater] install-on-quit failed:', error.message);
+      }
     }
     app.exit(0);
   });

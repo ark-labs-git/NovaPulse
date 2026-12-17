@@ -4,6 +4,16 @@ All notable changes to NovaPulse PC are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-17
+
+### Added
+- Windows automatic update checks and background downloads from public GitHub Releases.
+- A prominent direct link to the Windows installer on the repository landing page.
+- A Windows-only release workflow; macOS and Linux remain in development.
+
+### Changed
+- The Windows release installer now uses the stable filename NovaPulse-Windows-Setup.exe.
+
 ## [1.0.0] - 2026-12-15
 
 ### Added

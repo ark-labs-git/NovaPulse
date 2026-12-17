@@ -1,12 +1,12 @@
 {
   "name": "novapulse-pc",
   "productName": "NovaPulse PC",
-  "version": "1.0.0",
-  "description": "Optimiseur PC et Benchmark",
+  "version": "1.0.1",
+  "description": "PC diagnostics and optimization",
   "main": "src/main/index.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win",
+    "dist": "electron-builder --win --publish never",
     "dist:linux": "node linux/build.js",
     "dist:macos": "node macos/build.js",
     "lint": "node node_modules/eslint/bin/eslint.js src/main/ src/preload/ src/renderer/",
@@ -23,7 +23,8 @@
     "productName": "NovaPulse PC",
     "win": {
       "target": "nsis",
-      "icon": "assets/icon.ico"
+      "icon": "assets/icon.ico",
+      "artifactName": "NovaPulse-Windows-Setup.${ext}"
     },
     "nsis": {
       "oneClick": false,
@@ -75,6 +76,14 @@
       "!src/**/tests/**",
       "!src/shared/locales/*.json",
       "!src/**/*.md"
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "ark-labs-git",
+        "repo": "NovaPulse",
+        "releaseType": "release"
+      }
     ]
   },
   "author": "NovaPulse Team",
@@ -85,7 +94,8 @@
     "eslint": "^8.57.0"
   },
   "dependencies": {
-    "systeminformation": "^5.23.5"
+    "systeminformation": "^5.23.5",
+    "electron-updater": "^6.8.12"
   },
   "allowScripts": {
     "electron@28.2.4": true

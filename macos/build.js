@@ -42,7 +42,8 @@ if (process.platform !== 'darwin') {
 build({
   projectDir,
   targets: Platform.MAC.createTarget(config.mac.target, Arch.universal),
-  config
+  config,
+  publish: 'never'
 }).then((artifacts) => {
   console.log('macOS packages written to ' + outputDir);
   if (artifacts) artifacts.forEach((artifact) => console.log('  ' + artifact));
