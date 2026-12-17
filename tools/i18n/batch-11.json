@@ -1,0 +1,50 @@
+{
+  "fr": {
+    "watch_alert_disk_crit_body": "{drive} est presque plein : seulement {freePct}% de libre.",
+    "watch_alert_disk_crit_title": "Espace disque critique",
+    "watch_alert_disk_warn_body": "{drive} dispose de {freePct}% de libre. Un nettoyage serait utile.",
+    "watch_alert_disk_warn_title": "Espace disque faible",
+    "watch_alert_reboot_body": "Des mises à jour Windows attendent un redémarrage pour être appliquées.",
+    "watch_alert_reboot_title": "Redémarrage en attente",
+    "watch_alert_temp_crit_body": "CPU à {temp}°C avec {load}% de charge. Vérifiez le refroidissement.",
+    "watch_alert_temp_crit_title": "Température CPU élevée",
+    "watch_alert_temp_warn_body": "CPU à {temp}°C. La poussière et la ventilation sont à vérifier.",
+    "watch_alert_temp_warn_title": "Hausse de température CPU"
+  },
+  "de": {
+    "watch_alert_disk_crit_body": "{drive} ist fast voll: nur {freePct}% frei.",
+    "watch_alert_disk_crit_title": "Speicherplatz kritisch",
+    "watch_alert_disk_warn_body": "{drive} hat {freePct}% frei. Aufräumen wäre sinnvoll.",
+    "watch_alert_disk_warn_title": "Wenig Speicherplatz",
+    "watch_alert_reboot_body": "Windows-Updates warten auf einen Neustart, um angewendet zu werden.",
+    "watch_alert_reboot_title": "Neustart ausstehend",
+    "watch_alert_temp_crit_body": "CPU bei {temp}°C unter {load}% Last. Kühlung prüfen.",
+    "watch_alert_temp_crit_title": "Hohe CPU-Temperatur",
+    "watch_alert_temp_warn_body": "CPU bei {temp}°C. Staub und Belüftung sind einen Blick wert.",
+    "watch_alert_temp_warn_title": "CPU-Temperatur steigt"
+  },
+  "es": {
+    "watch_alert_disk_crit_body": "{drive} está casi lleno: solo queda un {freePct}% libre.",
+    "watch_alert_disk_crit_title": "Espacio en disco crítico",
+    "watch_alert_disk_warn_body": "{drive} tiene un {freePct}% libre. Convendría hacer una limpieza.",
+    "watch_alert_disk_warn_title": "Poco espacio en disco",
+    "watch_alert_reboot_body": "Las actualizaciones de Windows esperan un reinicio para aplicarse.",
+    "watch_alert_reboot_title": "Reinicio pendiente",
+    "watch_alert_temp_crit_body": "CPU a {temp}°C con un {load}% de carga. Revisa la refrigeración.",
+    "watch_alert_temp_crit_title": "Temperatura de CPU alta",
+    "watch_alert_temp_warn_body": "CPU a {temp}°C. Merece la pena revisar el polvo y la ventilación.",
+    "watch_alert_temp_warn_title": "La temperatura de la CPU sube"
+  },
+  "uk": {
+    "watch_alert_disk_crit_body": "{drive} майже заповнено: лише {freePct}% вільно.",
+    "watch_alert_disk_crit_title": "Критично мало місця на диску",
+    "watch_alert_disk_warn_body": "На {drive} вільно {freePct}%. Варто виконати очищення.",
+    "watch_alert_disk_warn_title": "Мало місця на диску",
+    "watch_alert_reboot_body": "Оновлення Windows чекають на перезавантаження для застосування.",
+    "watch_alert_reboot_title": "Потрібне перезавантаження",
+    "watch_alert_temp_crit_body": "CPU розігрітий до {temp}°C при навантаженні {load}%. Перевірте охолодження.",
+    "watch_alert_temp_crit_title": "Висока температура CPU",
+    "watch_alert_temp_warn_body": "CPU розігрітий до {temp}°C. Варто перевірити пил та вентиляцію.",
+    "watch_alert_temp_warn_title": "Температура CPU зростає"
+  }
+}

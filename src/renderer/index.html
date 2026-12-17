@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+  <title data-i18n="app_title">NOVAPULSE // PC OPTIMIZER & SYSTEM DIAGNOSTIC</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Barre de titre minimaliste sans emoji -->
+  <div class="titlebar">
+    <div class="titlebar-brand">
+      <svg class="brand-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+      </svg>
+      <span class="brand-name">NOVAPULSE</span>
+      <span class="brand-badge" data-i18n="app_badge">PROFESSIONAL EDITION</span>
+    </div>
+    <div class="titlebar-actions">
+      <button class="win-btn quick-toggle-btn" id="btn-quick-side" type="button" title="Quick panel" data-i18n-title="quick_title" aria-pressed="false">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+      </button>
+    </div>
+    <div class="window-controls">
+      <button class="win-btn" id="btn-minimize" title="Minimize" data-i18n-title="win_min">─</button>
+      <button class="win-btn" id="btn-maximize" title="Maximize" data-i18n-title="win_max">□</button>
+      <button class="win-btn win-close" id="btn-close" title="Hide to background" data-i18n-title="win_hide">✕</button>
+    </div>
+  </div>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <nav class="nav-tabs">
+        <button class="nav-btn active" data-tab="tab-home">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+          <span data-i18n="nav_home">Home &amp; Boost</span>
+        </button>
+
+        <button class="nav-btn" data-tab="tab-hardware">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>
+          <span data-i18n="nav_hardware">My Hardware</span>
+        </button>
+
+        <button class="nav-btn" data-tab="tab-clean">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+          <span data-i18n="nav_clean">Deep Cleaning</span>
+        </button>
+
+        <button class="nav-btn" data-tab="tab-tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+          <span data-i18n="nav_tools">System Tools</span>
+        </button>
+
+        <button class="nav-btn" data-tab="tab-settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span data-i18n="nav_settings">Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-status">
+        <div class="live-pill">
+          <span class="live-dot"></span>
+          <span class="live-label" data-i18n="side_active">SYSTEM ONLINE</span>
+        </div>
+        <div class="system-summary" id="sidebar-os-text" data-i18n="sidebar_os_fallback">Windows 64-bit</div>
+        <div class="sidebar-device-type" id="sidebar-device-badge" data-i18n="side_detecting">Detecting chassis...</div>
+        <div class="battery-sidebar" id="sidebar-battery-box" style="display: none;">
+          <span class="bat-lbl" data-i18n="sidebar_battery_label">Battery:</span>
+          <b class="bat-val" id="sidebar-battery-val">--%</b>
+        </div>
+        <button class="launcher-btn" id="btn-launcher" title="Search" data-i18n-title="launcher_open">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <span data-i18n="launcher_open">Search</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <button class="btn-theme-toggle" id="btn-theme-toggle" title="Change theme" data-i18n-title="theme_toggle_title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <span class="theme-label" data-i18n="side_theme">Theme</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Content -->
+    <main class="content-body">
+      
+      <!-- ONGLET 1: ACCUEIL & BOOST -->
+      <section id="tab-home" class="view-panel active">
+        
+        <!-- Hero Score -->
+        <div class="hero-card">
+          <div class="hero-top">
+            <div>
+              <span class="hero-eyebrow" data-i18n="home_score_eyebrow">GLOBAL SYSTEM SCORE</span>
+              <div class="hero-score-wrapper">
+                <span class="hero-score-num" id="home-score-val">--</span>
+                <span class="hero-score-denom">/100</span>
+              </div>
+            </div>
+            <div class="tier-tag" id="home-tier-tag" data-i18n="home_tier_pending">TIER --</div>
+          </div>
+          
+          <p class="hero-summary" id="home-summary-text" data-i18n="home_analyzing">Analyzing...</p>
+
+          <!-- Double Action : Boost 1-Clic + Mode Turbo -->
+          <div class="actions-row">
+            <button class="btn-boost" id="btn-boost-action">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+              <span data-i18n="home_boost">OPTIMIZE IN 1 CLICK</span>
+            </button>
+
+            <button class="btn-turbo" id="btn-toggle-turbo">
+              <span class="turbo-dot" id="turbo-dot"></span>
+              <span id="turbo-btn-text" data-i18n="home_turbo_off">HIGH PERFORMANCE MODE: OFF</span>
+            </button>
+          </div>
+          <div class="boost-subtext" id="boost-feedback" data-i18n="home_boost_sub">Quick RAM optimization, DNS flush and temporary files</div>
+          <button class="btn-outline btn-sm home-health-btn" id="btn-home-health-check" data-i18n="home_health_check">FULL PC CHECK-UP</button>
+        </div>
+
+        <!-- Jauges Live -->
+        <div class="live-gauges-grid">
+          <div class="gauge-card" id="home-cpu-card">
+            <div class="gauge-header">
+              <span class="gauge-title" data-i18n="home_cpu">PROCESSOR (CPU)</span>
+              <span class="gauge-val" id="home-cpu-pct">--%</span>
+            </div>
+            <div class="gauge-track">
+              <div class="gauge-fill" id="home-cpu-bar" style="width: 0%;"></div>
+            </div>
+            <span class="gauge-footer" id="home-cpu-name" data-i18n="home_detecting">Detecting...</span>
+          </div>
+
+          <div class="gauge-card" id="home-ram-card">
+            <div class="gauge-header">
+              <span class="gauge-title" data-i18n="home_ram">MEMORY (RAM)</span>
+              <span class="gauge-val" id="home-ram-pct">--%</span>
+            </div>
+            <div class="gauge-track">
+              <div class="gauge-fill" id="home-ram-bar" style="width: 0%;"></div>
+            </div>
+            <span class="gauge-footer" id="home-ram-details" data-i18n="home_ram_used_pending">Used: -- / --</span>
+          </div>
+
+          <div class="gauge-card" id="home-cpu-temp-card">
+            <div class="gauge-header">
+              <span class="gauge-title" data-i18n="home_temp">CPU TEMPERATURE</span>
+              <span class="gauge-val" id="home-cpu-temp">N/A</span>
+            </div>
+            <div class="gauge-track">
+              <div class="gauge-fill" id="home-cpu-temp-bar" style="width: 0%;"></div>
+            </div>
+            <span class="gauge-footer" id="home-cpu-temp-status" data-i18n="home_temp_na">Sensor unavailable</span>
+          </div>
+
+          <div class="gauge-card" id="home-type-card">
+            <div class="gauge-header">
+              <span class="gauge-title" data-i18n="home_type">DEVICE TYPE</span>
+              <span class="gauge-val" id="home-device-type-val" data-i18n="home_detecting">Detecting...</span>
+            </div>
+            <div class="gauge-track">
+              <div class="gauge-fill" style="width: 100%;"></div>
+            </div>
+            <span class="gauge-footer" id="home-device-desc" data-i18n="home_hwconfig">Hardware configuration</span>
+          </div>
+        </div>
+
+        <!-- Panneau de recommandations réelles basées sur l'analyse -->
+        <div class="reco-panel" id="reco-panel">
+          <div class="reco-header">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+            <span class="reco-title" data-i18n="home_reco_title">Personalized recommendations</span>
+            <span class="reco-count" id="reco-count" hidden></span>
+            <button type="button" class="reco-refresh" id="btn-reco-refresh" data-i18n-title="adv_refresh">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            </button>
+          </div>
+          <p class="reco-sub" data-i18n="home_reco_sub">Advice generated from your real hardware data</p>
+          <div class="reco-filters" id="reco-filters" hidden></div>
+          <div class="reco-list" id="reco-list">
+            <div class="loading-state" data-i18n="home_reco_loading">Analyzing your configuration...</div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ONGLET 2: MON MATERIEL & DIAGNOSTIC COMPLET -->
+      <section id="tab-hardware" class="view-panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" data-i18n="hw_title">Exhaustive Hardware Diagnostics</h2>
+            <p class="panel-desc" data-i18n="hw_desc">Detailed specifications, real sensors and speed benchmark</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn-outline btn-highlight" id="btn-share-card">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span data-i18n="hw_share">SHARE MY CARD (PNG)</span>
+            </button>
+            <button class="btn-outline" id="btn-export-specs">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="hw_export">EXPORT (TXT)</span>
+            </button>
+            <button class="btn-outline" id="btn-run-benchmark">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              <span data-i18n="hw_bench">SPEED TEST</span>
+            </button>
+            <button class="btn-outline" id="btn-refresh-hw">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+              <span data-i18n="hw_refresh">REFRESH</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Benchmark Card -->
+        <div class="benchmark-box" id="benchmark-box" style="display: none;">
+          <div class="bench-header">
+            <span class="bench-title" data-i18n="hw_bench_title">SPEED BENCHMARK RESULTS</span>
+            <span class="bench-badge" id="bench-badge" data-i18n="hw_bench_running">RUNNING...</span>
+          </div>
+          <div class="bench-stats">
+            <div class="bench-col">
+              <span class="b-k" data-i18n="b_score">Global Score</span>
+              <span class="b-v-big" id="bench-score-val">--</span>
+            </div>
+            <div class="bench-col">
+              <span class="b-k" data-i18n="b_single">Single-Thread Compute</span>
+              <span class="b-v" id="bench-time-val">-- ms</span>
+            </div>
+            <div class="bench-col">
+              <span class="b-k" data-i18n="b_sha">SHA256 Throughput</span>
+              <span class="b-v" id="bench-ops-val">--</span>
+            </div>
+            <div class="bench-col">
+              <span class="b-k" data-i18n="b_bw">Memory Bandwidth</span>
+              <span class="b-v" id="bench-bw-val">--</span>
+            </div>
+            <div class="bench-col">
+              <span class="b-k" data-i18n="b_dw">Disk Write</span>
+              <span class="b-v" id="bench-disk-write-val">--</span>
+            </div>
+            <div class="bench-col">
+              <span class="b-k" data-i18n="b_dr">Disk Read</span>
+              <span class="b-v" id="bench-disk-read-val">--</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grille Détaillée des Composants Clés -->
+        <div class="hw-grid">
+          <!-- 1. IDENTITE DE L'APPAREIL -->
+          <div class="hw-card">
+            <div class="hw-card-top">
+              <span class="hw-type" data-i18n="hw_identity">IDENTITY &amp; CHASSIS</span>
+              <span class="hw-score-pill" id="hw-device-badge" data-i18n="hw_pill_type" data-i18n-args="{&quot;type&quot;:&quot;--&quot;}">Type --</span>
+            </div>
+            <div class="hw-name" id="hw-device-model" data-i18n="hw_default_model">Machine model</div>
+            <div class="hw-specs">
+              <div class="spec-line"><span data-i18n="hw_lbl_device_type">Exact type:</span><b id="hw-device-type-full">--</b></div>
+              <div class="spec-line"><span data-i18n="hw_lbl_mfr">Manufacturer:</span><b id="hw-device-mfg">--</b></div>
+              <div class="spec-line"><span data-i18n="hw_lbl_serial">Serial number:</span><b id="hw-device-serial">--</b></div>
+              <div class="spec-line"><span data-i18n="hw_lbl_uptime">Uptime:</span><b id="hw-device-uptime">--</b></div>
+            </div>
+          </div>
+
+          <!-- 2. CARTE MERE & BIOS -->
+          <div class="hw-card">
+            <div class="hw-card-top">
+              <span class="hw-type" data-i18n="hw_mb">MOTHERBOARD &amp; BIOS</span>
+              <span class="hw-score-pill" id="hw-mb-pill" data-i18n="hw_pill_bios_ok">BIOS OK</span>
+            </div>
+            <div class="hw-name" id="hw-mb-title" data-i18n="hw_name_motherboard">Motherboard</div>
+            <div class="hw-specs">
+              <div class="spec-line"><span data-i18n="hw_lbl_mb_vendor">Board manufacturer:</span><b id="hw-mb-vendor">--</b></div>
+              <div class="spec-line"><span data-i18n="hw_lbl_bios_version">BIOS version:</span><b id="hw-bios-version">--</b></div>
+              <div class="spec-line"><span data-i18n="hw_lbl_bios_date">BIOS date:</span><b id="hw-bios-date">--</b></div>
+              <div class="spec-line"><span data-i18n="hw_lbl_mem_slots">Memory slots:</span><b id="hw-mb-slots">--</b></div>
+            </div>
+          </div>
+
+          <!-- 3. PROCESSEUR (CPU) -->
+          <div class="hw-card">
+            <div class="hw-card-top">
+              <span class="hw-type" data-i18n="hw_cpucard">PROCESSOR (CPU)</span>
+              <span class="hw-score-pill" id="hw-cpu-pill" data-i18n="hw_pill_score" data-i18n-args="{&quot;score&quot;:&quot;--&quot;}">Score --</span>
+            </div>
+            <div class="hw-name" id="hw-cpu-title" data-i18n="hw_name_cpu">Processor</div>
+            <div class="hw-specs">
+              <div class="spec-line"><span data-i18n="hw_lbl_cpu_cores">Cores / Threads:</span><b id="hw-cpu-cores">--</b></div>
+              <div class="spec-line"><span data-i18n="hw_lbl_cpu_freq">Base / Max frequency:</span><b id="hw-cpu-freq">--</b></div>
+              <div class="spec-line"><span data-i18n="hw_lbl_cpu_socket">Socket:</span><b id="hw-cpu-socket">--</b></div>
+              <div class="spec-line"><span data-i18n="hw_lbl_cpu_caches">L1 / L2 / L3 caches:</span><b id="hw-cpu-caches">--</b></div>
+            </div>
+          </div>
+
+          <!-- 4. CARTE GRAPHIQUE & ECRANS (GPU) -->
+          <div class="hw-card">
+            <div class="hw-card-top">
+              <span class="hw-type" data-i18n="hw_gpu">GRAPHICS &amp; DISPLAYS</span>
+              <span class="hw-score-pill" id="hw-gpu-pill" data-i18n="hw_pill_score" data-i18n-args="{&quot;score&quot;:&quot;--&quot;}">Score --</span>
+            </div>
+            <div class="hw-name" id="hw-gpu-title" data-i18n="hw_name_gpu">Graphics card</div>
+            <div class="hw-specs">
+              <div class="spec-line"><span data-i18n="hw_lbl_gpu_vram">VRAM:</span><b id="hw-gpu-vram">--</b></div>
+              <div class="spec-line"><span data-i18n="hw_lbl_gpu_driver">Driver:</span><b id="hw-gpu-driver">--</b></div>
+              <div class="spec-line"><span data-i18n="hw_lbl_display_res">Screen & resolution:</span><b id="hw-display-res">--</b></div>
+              <div class="spec-line"><span data-i18n="hw_lbl_display_hz">Refresh rate:</span><b id="hw-display-hz">--</b></div>
+            </div>
+          </div>
+
+          <!-- 5. MEMOIRE VIVE (RAM) -->
+          <div class="hw-card">
+            <div class="hw-card-top">
+              <span class="hw-type" data-i18n="hw_ramcard">MEMORY (RAM)</span>
+              <span class="hw-score-pill" id="hw-ram-pill" data-i18n="hw_pill_score" data-i18n-args="{&quot;score&quot;:&quot;--&quot;}">Score --</span>
+            </div>
+            <div class="hw-name" id="hw-ram-title" data-i18n="hw_name_ram">RAM capacity</div>
+            <div class="hw-specs">
+              <div class="spec-line"><span data-i18n="hw_lbl_ram_type">Technology & speed:</span><b id="hw-ram-type">--</b></div>
+              <div class="spec-line"><span data-i18n="hw_lbl_ram_config">Configuration:</span><b id="hw-ram-slots">--</b></div>
+              <div class="spec-line"><span data-i18n="hw_lbl_ram_modules">Detected sticks:</span><b id="hw-ram-modules-count">--</b></div>
+            </div>
+            <div class="ram-slots-details" id="hw-ram-modules-list"></div>
+          </div>
+
+          <!-- 6. STOCKAGE & PARTITIONS -->
+          <div class="hw-card">
+            <div class="hw-card-top">
+              <span class="hw-type" data-i18n="hw_storage">STORAGE &amp; DISKS</span>
+              <span class="hw-score-pill" id="hw-disk-pill" data-i18n="hw_pill_score" data-i18n-args="{&quot;score&quot;:&quot;--&quot;}">Score --</span>
+            </div>
+            <div class="hw-name" id="hw-disk-title" data-i18n="hw_name_disk">System drives</div>
+            <div class="hw-specs" id="hw-disk-lines">
+              <div class="spec-line"><span data-i18n="hw_lbl_disk_free">Disk space:</span><b id="hw-disk-free">--</b></div>
+            </div>
+            <div class="disks-details-list" id="hw-disks-list"></div>
+          </div>
+
+          <!-- 7. ALIMENTATION & BATTERIE -->
+          <div class="hw-card">
+            <div class="hw-card-top">
+              <span class="hw-type" data-i18n="hw_power">POWER &amp; BATTERY</span>
+              <span class="hw-score-pill" id="hw-bat-pill" data-i18n="hw_pill_status" data-i18n-args="{&quot;status&quot;:&quot;--&quot;}">Status --</span>
+            </div>
+            <div class="hw-name" id="hw-bat-title" data-i18n="hw_name_power">Power management</div>
+            <div class="hw-specs">
+              <div class="spec-line"><span data-i18n="hw_lbl_power_type">Power supply type:</span><b id="hw-bat-power-type">--</b></div>
+              <div class="spec-line"><span data-i18n="hw_lbl_bat_percent">Charge level:</span><b id="hw-bat-percent">--</b></div>
+              <div class="spec-line"><span data-i18n="hw_lbl_bat_health">Battery health:</span><b id="hw-bat-health">--</b></div>
+              <div class="spec-line"><span data-i18n="hw_lbl_bat_cycles">Cycles:</span><b id="hw-bat-cycles">--</b></div>
+            </div>
+          </div>
+
+          <!-- 8. RESEAU & CONNEXIONS -->
+          <div class="hw-card">
+            <div class="hw-card-top">
+              <span class="hw-type" data-i18n="hw_network">NETWORK CONNECTIONS</span>
+              <span class="hw-score-pill" id="hw-net-pill" data-i18n="hw_pill_net" data-i18n-args="{&quot;status&quot;:&quot;--&quot;}">Network --</span>
+            </div>
+            <div class="hw-name" id="hw-net-title" data-i18n="hw_name_net">Active interfaces</div>
+            <div class="hw-specs" id="hw-net-lines">
+              <div class="spec-line"><span data-i18n="hw_lbl_net_ip">Local IP address:</span><b id="hw-net-ip">--</b></div>
+              <div class="spec-line"><span data-i18n="hw_lbl_net_mac">MAC address:</span><b id="hw-net-mac">--</b></div>
+            </div>
+          </div>
+
+          <!-- 9. PROCESSUS GOURMANDS -->
+          <div class="hw-card" style="grid-column: 1 / -1;">
+            <div class="hw-card-top">
+              <span class="hw-type" data-i18n="hw_processes">RESOURCE-HUNGRY PROCESSES</span>
+              <div class="proc-controls">
+                <span class="proc-summary" id="proc-summary"></span>
+                <button class="btn-outline btn-sm" id="btn-sort-ram" data-i18n="proc_sort_ram">Sort by RAM</button>
+                <button class="btn-outline btn-sm" id="btn-sort-cpu" data-i18n="proc_sort_cpu">Sort by CPU</button>
+                <button class="btn-outline btn-sm" id="btn-refresh-processes" data-i18n="hw_refresh_proc">Refresh list</button>
+              </div>
+            </div>
+            <div class="processes-table-wrap">
+              <table class="processes-table">
+                <thead>
+                  <tr><th data-i18n="th_pid">PID</th><th data-i18n="th_name">Process Name</th><th data-i18n="th_cpu">CPU %</th><th data-i18n="th_ram">RAM %</th><th data-i18n="th_mem">Memory</th></tr>
+                </thead>
+                <tbody id="processes-tbody">
+                  <tr><td colspan="5" class="loading-state" data-i18n="proc_loading">Loading processes...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ONGLET 3: GRAND NETTOYAGE & FICHIERS GEANTS -->
+      <section id="tab-clean" class="view-panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" data-i18n="clean_title">Disk Space Cleaning</h2>
+            <p class="panel-desc" data-i18n="clean_desc">Remove temporary files, system caches and large useless files</p>
+          </div>
+          <div class="clean-subtabs">
+            <button class="clean-subtab-btn active" id="btn-tab-junk" data-i18n="clean_tab_junk">Temporary &amp; System Files</button>
+            <button class="clean-subtab-btn" id="btn-tab-large" data-i18n="clean_tab_large">Huge Files (&gt; 200 MB)</button>
+            <button class="clean-subtab-btn" id="btn-tab-trash" data-i18n="clean_tab_trash">Recycle Bin &amp; Browsers</button>
+          </div>
+        </div>
+
+        <!-- Vue A : Fichiers Temporaires -->
+        <div id="subview-junk">
+          <div class="clean-hero-box">
+            <div class="clean-hero-text">
+              <span class="clean-lbl" data-i18n="clean_detected">DETECTED WASTED SPACE</span>
+              <span class="clean-total-size" id="clean-found-size">--</span>
+            </div>
+            <button class="btn-boost btn-clean-run" id="btn-execute-deep-clean">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+              <span data-i18n="clean_run">CLEAN EVERYTHING NOW</span>
+            </button>
+          </div>
+
+          <div class="clean-categories-list" id="clean-categories-container">
+            <div class="loading-state" data-i18n="clean_scanning">Scanning temporary folders and caches...</div>
+          </div>
+        </div>
+
+        <!-- Vue B : Fichiers Géants -->
+        <div id="subview-large" style="display: none;">
+          <div class="large-files-header">
+            <span class="clean-lbl" data-i18n="clean_large_header">LARGE FILES DETECTED</span>
+            <button class="btn-outline btn-sm" id="btn-rescan-large" data-i18n="clean_rescan">Rescan folders</button>
+          </div>
+          <div class="large-files-list" id="large-files-container">
+            <div class="loading-state" data-i18n="large_searching">Searching for large files (&gt; 200 MB)...</div>
+          </div>
+        </div>
+
+        <!-- Vue C : Corbeille Windows + caches des navigateurs -->
+        <div id="subview-trash" style="display: none;">
+          <div class="setting-card">
+            <div class="setting-title" data-i18n="trash_title">Windows Recycle Bin</div>
+            <div class="setting-row">
+              <span data-i18n="trash_desc">Files you deleted are still stored on disk until the bin is emptied.</span>
+              <button class="btn-outline btn-sm" id="btn-scan-trash" data-i18n="trash_scan">Analyse</button>
+            </div>
+            <div class="trash-summary" id="trash-summary" hidden>
+              <div class="trash-total">
+                <span class="trash-size" id="trash-size">-</span>
+                <span class="trash-count" id="trash-count"></span>
+              </div>
+              <p class="trash-note" id="trash-note" hidden></p>
+              <button class="btn-boost btn-sm" id="btn-empty-trash" data-i18n="trash_empty">Empty the Recycle Bin</button>
+            </div>
+            <div id="trash-status" class="loading-state" data-i18n="trash_idle">Click "Analyse" to measure the Recycle Bin.</div>
+          </div>
+
+          <div class="setting-card">
+            <div class="setting-title" data-i18n="brows_title">Browser caches</div>
+            <div class="setting-row">
+              <span data-i18n="brows_desc">Cache only: passwords, bookmarks and autofill are never touched. Close the browser first.</span>
+              <button class="btn-outline btn-sm" id="btn-scan-browsers" data-i18n="brows_scan">Analyse</button>
+            </div>
+            <div class="browser-list" id="browser-list"></div>
+            <div class="browser-actions" id="browser-actions" hidden>
+              <button class="btn-boost btn-sm" id="btn-clean-browsers" data-i18n="brows_clean">Clean the selected caches</button>
+            </div>
+            <div id="browsers-status" class="loading-state" data-i18n="brows_idle">Click "Analyse" to measure the browser caches.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ONGLET 4: OUTILS SYSTEME (CCLEANER COMPLET + PREMIUM) -->
+      <section id="tab-tools" class="view-panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" data-i18n="tools_title">Advanced System Tools</h2>
+            <p class="panel-desc" data-i18n="tools_desc">Registry Cleaner, Startup Manager, Uninstaller, Duplicates and Drive Wiper</p>
+          </div>
+          <div class="clean-subtabs">
+            <button class="clean-subtab-btn active" data-subtab="tool-registry" data-i18n="tools_registry">Registry</button>
+            <button class="clean-subtab-btn" data-subtab="tool-startup" data-i18n="tools_startup">Startup</button>
+            <button class="clean-subtab-btn" data-subtab="tool-uninstaller" data-i18n="tools_uninstaller">Uninstaller</button>
+            <button class="clean-subtab-btn" data-subtab="tool-duplicates" data-i18n="tools_duplicates">Duplicates</button>
+            <button class="clean-subtab-btn" data-subtab="tool-wiper" data-i18n="tools_wiper" data-admin-only>Drive Wiper</button>
+            <button class="clean-subtab-btn" data-subtab="tool-updater" data-i18n="tools_updater">Software Updates</button>
+            <button class="clean-subtab-btn" data-subtab="tool-bloatware" data-i18n="tools_bloatware">Bloatware</button>
+            <button class="clean-subtab-btn" data-subtab="tool-boot" data-i18n="tools_boot">Boot</button>
+            <button class="clean-subtab-btn" data-subtab="tool-maintenance" data-i18n="tools_maintenance">Disk maintenance</button>
+            <button class="clean-subtab-btn" data-subtab="tool-health" data-i18n="tools_health">Health check</button>
+            <button class="clean-subtab-btn" data-subtab="tool-gaming" data-i18n="tools_gaming">Gaming Pro</button>
+          </div>
+        </div>
+
+        <!-- Shown only on accounts that can never obtain administrator rights.
+             Without it, the hidden admin tools would look like missing features. -->
+        <div class="admin-banner" id="admin-banner" data-admin-notice hidden>
+          <div class="admin-banner-text">
+            <b data-i18n="admin_hidden_title">Advanced tools are hidden</b>
+            <p data-i18n="admin_hidden_desc">This account has no administrator rights, so the tools that require them are hidden. Everything that works without administrator rights stays available.</p>
+          </div>
+          <button type="button" class="btn-outline btn-sm" id="btn-admin-banner-settings" data-i18n="acc_open_settings">Windows account settings</button>
+        </div>
+
+        <!-- 1. REGISTRE WINDOWS -->
+        <div id="tool-registry" class="tool-subview active">
+          <div class="tools-action-bar">
+            <div>
+              <span class="tools-bar-title" data-i18n="tool_reg_title">Windows Registry Cleaner</span>
+              <span class="tools-bar-desc" data-i18n="tool_reg_desc">Detects orphaned DLLs, invalid uninstall keys and obsolete extensions</span>
+            </div>
+            <div class="tools-bar-btns">
+              <button class="btn-outline btn-sm" id="btn-scan-registry" data-i18n="tool_reg_scan">Scan the registry</button>
+              <button class="btn-boost btn-sm" id="btn-clean-registry" data-i18n="tool_reg_clean" data-needs-admin disabled>Backup &amp; Repair</button>
+            </div>
+          </div>
+          <div class="tools-results-box" id="registry-results-box">
+            <div class="loading-state" data-i18n="tool_reg_idle">Click "Scan the registry" to start analysing the system keys.</div>
+          </div>
+        </div>
+
+        <!-- 2. GESTIONNAIRE DE DEMARRAGE -->
+        <div id="tool-startup" class="tool-subview" style="display: none;">
+          <div class="tools-action-bar">
+            <div>
+              <span class="tools-bar-title" data-i18n="tool_startup_title">Windows Startup Programs</span>
+              <span class="tools-bar-desc" data-i18n="tool_startup_desc">Disable useless programs to make the PC boot faster</span>
+            </div>
+            <div class="tools-bar-btns">
+              <button class="btn-outline btn-sm" id="btn-refresh-startup" data-i18n="tool_startup_refresh">Refresh list</button>
+            </div>
+          </div>
+          <div class="tools-results-box" id="startup-results-box">
+            <div class="loading-state" data-i18n="tool_startup_idle">Loading startup items...</div>
+          </div>
+        </div>
+
+        <!-- 3. DESINSTALLATEUR D'APPLICATIONS -->
+        <div id="tool-uninstaller" class="tool-subview" style="display: none;">
+          <div class="tools-action-bar">
+            <div>
+              <span class="tools-bar-title" data-i18n="tool_uninst_title">Windows Application Uninstaller</span>
+              <span class="tools-bar-desc" data-i18n="tool_uninst_desc">Cleanly uninstall your programs and remove orphaned leftovers</span>
+            </div>
+            <div class="tools-search-box">
+              <input type="text" id="uninstaller-search" class="search-input" placeholder="Filter an application..." data-i18n-ph="tool_uninst_filter_ph">
+              <button class="btn-outline btn-sm" id="btn-refresh-apps" data-i18n="tool_uninst_refresh">Refresh</button>
+            </div>
+          </div>
+          <div class="tools-results-box" id="uninstaller-results-box">
+            <div class="loading-state" data-i18n="tool_uninst_idle">Loading installed applications...</div>
+          </div>
+        </div>
+
+        <!-- 4. RECHERCHE DE DOUBLONS -->
+        <div id="tool-duplicates" class="tool-subview" style="display: none;">
+          <div class="tools-action-bar">
+            <div>
+              <span class="tools-bar-title" data-i18n="tool_dup_title">Duplicate File Finder</span>
+              <span class="tools-bar-desc" data-i18n="tool_dup_desc">Track down strictly identical files using cryptographic hashing to reclaim space</span>
+            </div>
+            <div class="tools-bar-btns">
+              <button class="btn-outline btn-sm" id="btn-choose-duplicate-folders" data-i18n="dupes_choose_folders">Choose folders</button>
+              <button class="btn-outline btn-sm" id="btn-reset-duplicate-folders" data-i18n="dupes_reset_folders">Use standard folders</button>
+              <button class="btn-outline btn-sm" id="btn-scan-duplicates" data-i18n="tool_dup_start">Start the search</button>
+              <button class="btn-boost btn-sm" id="btn-delete-duplicates" data-i18n="tool_dup_delete" disabled>Delete the selection</button>
+            </div>
+          </div>
+          <div class="dupe-scope-note" id="duplicate-scope" data-i18n="dupes_scope_default">Scanning Downloads, Documents, Pictures, Videos and Desktop.</div>
+          <div class="dupe-scope-note" id="duplicate-scan-summary" hidden></div>
+          <div class="tools-results-box" id="duplicates-results-box">
+            <div class="loading-state" data-i18n="tool_dup_idle">Click "Start the search" to analyse your personal folders (Downloads, Documents, Pictures...).</div>
+          </div>
+        </div>
+
+        <!-- 5. EFFACEUR DE DISQUE (DRIVE WIPER - PREMIUM) -->
+        <div id="tool-wiper" class="tool-subview" style="display: none;">
+          <div class="tools-action-bar">
+            <div>
+              <span class="tools-bar-title" data-i18n="tool_wipe_title">Free Space Wiper (Drive Wiper)</span>
+              <span class="tools-bar-desc" data-i18n="tool_wipe_desc">Overwrites free space to make previously deleted files impossible to recover</span>
+            </div>
+          </div>
+          <div class="wiper-card">
+            <div class="wiper-info">
+              <div class="wiper-alert">
+                <b data-i18n="tool_wipe_safety_label">Guaranteed safety:</b> <span data-i18n="tool_wipe_safety_text">Your current files will NOT be touched. Only unallocated free space will be rewritten with zeros.</span>
+              </div>
+              <div class="wiper-drive-select">
+                <label for="wiper-drive-choice" data-i18n="tool_wipe_drive_label">Drive to process:</label>
+                <select id="wiper-drive-choice" class="btn-outline btn-sm">
+                  <option value="C:" data-i18n="wipe_opt_c">Local Disk (C:)</option>
+                  <option value="D:" data-i18n="wipe_opt_d">Secondary Disk (D:)</option>
+                </select>
+              </div>
+<button class="btn-boost" id="btn-start-wipe" style="margin-top:16px;" data-needs-admin
+                      data-i18n="tool_wipe_start">START SECURE FREE SPACE WIPE</button>
+            </div>
+            <div id="wiper-status-log" class="wiper-log" data-i18n="wipe_waiting">Waiting to start...</div>
+          </div>
+        </div>
+
+        <!-- 6. MISES A JOUR (APPLICATIONS + PILOTES) -->
+        <div id="tool-updater" class="tool-subview" style="display: none;">
+          <div class="tool-mode-switch" role="tablist" aria-label="Updates">
+            <button type="button" class="tool-mode-btn active" id="btn-updater-mode-apps" role="tab"
+              aria-selected="true" aria-controls="updater-panel-apps" data-updater-mode="apps"
+              data-i18n="upd_mode_apps">Applications</button>
+            <button type="button" class="tool-mode-btn" id="btn-updater-mode-drivers" role="tab"
+              aria-selected="false" aria-controls="updater-panel-drivers" data-updater-mode="drivers"
+              data-i18n="upd_mode_drivers">Drivers &amp; devices</button>
+          </div>
+
+          <div id="updater-panel-apps" class="tool-mode-panel active">
+            <div class="tools-action-bar">
+              <div>
+                <span class="tools-bar-title" data-i18n="tool_upd_title">Application updates</span>
+                <span class="tools-bar-desc" data-i18n="tool_upd_desc">Checks for available updates with WinGet and lets you install them.</span>
+              </div>
+              <div class="tools-bar-btns">
+                <button class="btn-outline btn-sm" id="btn-scan-updates" data-i18n="tool_upd_scan">Check application status</button>
+              </div>
+            </div>
+            <div class="tools-results-box" id="updater-results-box">
+              <div class="loading-state" data-i18n="tool_upd_idle">Click "Check application status" to start the version audit.</div>
+            </div>
+          </div>
+
+          <div id="updater-panel-drivers" class="tool-mode-panel" hidden>
+            <div class="tools-action-bar">
+              <div>
+                <span class="tools-bar-title" data-i18n="drv_title">Drivers &amp; devices</span>
+                <span class="tools-bar-desc" data-i18n="drv_desc">Read-only inventory of signed drivers, problem devices and drivers worth checking. Nothing is installed automatically.</span>
+              </div>
+              <div class="tools-bar-btns">
+                <button class="btn-outline btn-sm" id="btn-driver-restore" data-i18n="drv_restore">Create a restore point</button>
+                <button class="btn-boost btn-sm" id="btn-scan-drivers" data-i18n="drv_scan">Analyze drivers</button>
+              </div>
+            </div>
+
+            <div class="driver-official-bar">
+              <span class="driver-official-note" data-i18n="drv_official_note">Official sources only: Windows Update and the manufacturer. NovaPulse never downloads or installs an unsigned driver.</span>
+              <div class="tools-bar-btns">
+                <button class="btn-outline btn-sm" id="btn-open-windows-update" data-i18n="drv_open_wu">Windows Update</button>
+                <button class="btn-outline btn-sm" id="btn-open-device-manager" data-i18n="drv_open_dm">Device Manager</button>
+              </div>
+            </div>
+
+            <div class="driver-summary" id="driver-summary" hidden></div>
+            <div class="driver-admin-note" id="driver-admin-note" hidden></div>
+
+            <div class="driver-toolbar">
+              <input type="search" class="search-input driver-filter" id="driver-filter"
+                data-i18n-ph="drv_filter" placeholder="Filter by device, class or publisher" autocomplete="off">
+              <span class="driver-count" id="driver-count"></span>
+            </div>
+
+            <div class="tools-results-box driver-results-box" id="driver-results-box">
+              <div class="loading-state" data-i18n="drv_idle">Click "Analyze drivers" to list the signed drivers and detect devices with problems.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. BLOATWARE -->
+        <div id="tool-bloatware" class="tool-subview" style="display: none;">
+          <div class="tools-action-bar">
+            <div>
+              <span class="tools-bar-title" data-i18n="tool_bloat_title">Preinstalled applications</span>
+              <span class="tools-bar-desc" data-i18n="tool_bloat_desc">Microsoft apps preinstalled on Windows that most people never use. Tick the ones you want to remove.</span>
+            </div>
+            <div class="tools-bar-btns">
+              <button class="btn-outline btn-sm" id="btn-scan-bloatware" data-i18n="tool_bloat_scan">Find them</button>
+            </div>
+          </div>
+          <div class="tools-results-box" id="bloatware-results-box">
+            <div class="loading-state" data-i18n="tool_bloat_idle">Click "Find them" to list the preinstalled applications.</div>
+          </div>
+        </div>
+
+        <!-- 8. ANALYSE DU DEMARRAGE -->
+        <div id="tool-boot" class="tool-subview" style="display: none;">
+          <div class="tools-action-bar">
+            <div>
+              <span class="tools-bar-title" data-i18n="tool_boot_title">Boot analysis</span>
+              <span class="tools-bar-desc" data-i18n="tool_boot_desc">Measures the real boot time recorded by Windows and shows what slows it down.</span>
+            </div>
+            <div class="tools-bar-btns">
+              <button class="btn-outline btn-sm" id="btn-boot-analyse" data-i18n="tool_boot_analyse">Analyse my boot</button>
+            </div>
+          </div>
+          <div class="tools-results-box" id="boot-results-box">
+            <div class="loading-state" data-i18n="tool_boot_idle">Click "Analyse my boot" to measure the last startup.</div>
+          </div>
+        </div>
+
+        <!-- 9. MAINTENANCE DISQUE (TRIM / DEFRAG) -->
+        <div id="tool-maintenance" class="tool-subview" style="display: none;">
+          <div class="tools-action-bar">
+            <div>
+              <span class="tools-bar-title" data-i18n="disk_maint_title">Disk maintenance &amp; TRIM</span>
+              <span class="tools-bar-desc" data-i18n="disk_maint_desc">Analyze your drives, check TRIM and optimize each volume with Windows' native tool.</span>
+            </div>
+            <div class="tools-bar-btns">
+              <button class="btn-outline btn-sm" id="btn-analyze-disks" data-i18n="disk_maint_analyze">Analyze disks</button>
+            </div>
+          </div>
+          <div class="tools-results-box" id="disk-maintenance-results">
+            <div class="loading-state" data-i18n="disk_maint_idle">Click "Analyze disks" to inspect your volumes.</div>
+          </div>
+        </div>
+
+        <!-- 10. BILAN COMPLET DU PC -->
+        <div id="tool-health" class="tool-subview" style="display: none;">
+          <div class="tools-action-bar">
+            <div>
+              <span class="tools-bar-title" data-i18n="health_check_title">Full PC health check</span>
+              <span class="tools-bar-desc" data-i18n="health_check_desc">One scan for junk, browser privacy, disk space, security and reliability.</span>
+            </div>
+            <div class="tools-bar-btns">
+              <button class="btn-boost btn-sm" id="btn-run-health-check" data-i18n="health_check_run">Run full check</button>
+            </div>
+          </div>
+          <div class="tools-results-box" id="health-check-results">
+            <div class="loading-state" data-i18n="health_check_idle">Run the full check to get a score and the points that need attention.</div>
+          </div>
+        </div>
+
+        <!-- Pro gaming: safe automatic profile, live monitoring and comparisons. -->
+        <div id="tool-gaming" class="tool-subview" style="display: none;">
+          <div class="tools-action-bar">
+            <div>
+              <span class="tools-bar-title" data-i18n="tools_gaming">Gaming Pro</span>
+              <span class="tools-bar-desc" data-i18n="gaming_desc">Automatic game profile, live hardware monitor, session comparisons and network quality.</span>
+            </div>
+            <div class="tools-bar-btns">
+              <button class="btn-outline btn-sm" id="btn-gaming-refresh" data-i18n="common_refresh">Refresh</button>
+              <button class="btn-outline btn-sm" id="btn-gaming-add" data-i18n="gaming_add">Add game</button>
+            </div>
+          </div>
+
+          <div class="gaming-mode-card">
+            <div>
+              <b data-i18n="gaming_auto">Automatic Game Mode</b>
+              <p class="setting-note" data-i18n="gaming_auto_desc">Pauses scheduled cleaning and alerts while a selected game is running; restores the power plan when it closes.</p>
+            </div>
+            <button class="btn-boost btn-sm" id="btn-gaming-auto" data-i18n="common_enable">Enable</button>
+          </div>
+          <div class="dupe-scope-note" id="gaming-status" data-i18n="gaming_mode_idle">Add games and enable automatic mode to begin.</div>
+          <div class="gaming-live-metrics" id="gaming-live-metrics" data-i18n="gaming_live_idle">Live measurements appear during a game session.</div>
+
+          <div class="gaming-grid">
+            <div class="gaming-card">
+              <div class="tools-result-head"><b data-i18n="gaming_library_title">Game library</b></div>
+              <div id="gaming-library" class="tools-results-box">
+                <div class="loading-state" data-i18n="gaming_no_games">Add a game executable to build your library.</div>
+              </div>
+            </div>
+            <div class="gaming-card">
+              <div class="tools-result-head"><b data-i18n="gaming_network_title">Network quality</b></div>
+              <div class="gaming-network-row">
+                <input type="text" class="search-input" id="gaming-network-host" value="1.1.1.1"
+                  data-i18n-ph="gaming_network_host" placeholder="Host or IP address" autocomplete="off" spellcheck="false">
+                <button class="btn-outline btn-sm" id="btn-gaming-network" data-i18n="gaming_network_test">Run test</button>
+              </div>
+              <div class="dupe-scope-note" id="gaming-network-result" data-i18n="gaming_network_idle">Measure latency, jitter and packet loss.</div>
+            </div>
+          </div>
+
+          <p class="setting-note gaming-fps-note" data-i18n="gaming_fps_note">FPS and 1% lows need a frame capture tool; no values are invented when it is unavailable.</p>
+          <div class="gaming-card">
+            <div class="tools-result-head"><b data-i18n="gaming_sessions_title">Recent game sessions</b></div>
+            <div id="gaming-sessions" class="tools-results-box">
+              <div class="loading-state" data-i18n="gaming_sessions_empty">No sessions recorded yet.</div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ONGLET 5: PARAMETRES -->
+      <section id="tab-settings" class="view-panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" data-i18n="set_title">Settings &amp; Automation</h2>
+            <p class="panel-desc" data-i18n="set_desc">Visual theme, language, startup, silent automatic cleaning and logs</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="setting-card setting-card-wide">
+            <div class="setting-title" data-i18n="set_appearance">Appearance &amp; Theme</div>
+            <div class="setting-row">
+              <span data-i18n="set_theme_desc">Switch between Dark and Light mode</span>
+              <button class="btn-outline btn-sm" id="btn-toggle-theme" data-i18n="set_theme_btn">Change theme</button>
+            </div>
+
+            <div class="palette-block">
+              <div class="palette-heading">
+                <span class="palette-title" id="palette-heading" data-i18n="set_palette">Color palette</span>
+                <span class="palette-desc" data-i18n="set_palette_desc">Choose an accent color. Monochrome keeps the original black-and-white look.</span>
+              </div>
+              <div class="palette-grid" role="listbox" aria-labelledby="palette-heading">
+                <button type="button" class="palette-option is-active" role="option" data-palette="monochrome" aria-selected="true">
+                  <span class="palette-swatch" aria-hidden="true"></span>
+                  <span class="palette-label" data-i18n="palette_monochrome">Monochrome</span>
+                </button>
+                <button type="button" class="palette-option" role="option" data-palette="gold" aria-selected="false">
+                  <span class="palette-swatch" aria-hidden="true"></span>
+                  <span class="palette-label" data-i18n="palette_gold">Classic Gold</span>
+                </button>
+                <button type="button" class="palette-option" role="option" data-palette="champagne" aria-selected="false">
+                  <span class="palette-swatch" aria-hidden="true"></span>
+                  <span class="palette-label" data-i18n="palette_champagne">Champagne</span>
+                </button>
+                <button type="button" class="palette-option" role="option" data-palette="platinum" aria-selected="false">
+                  <span class="palette-swatch" aria-hidden="true"></span>
+                  <span class="palette-label" data-i18n="palette_platinum">Platinum</span>
+                </button>
+                <button type="button" class="palette-option" role="option" data-palette="midnight" aria-selected="false">
+                  <span class="palette-swatch" aria-hidden="true"></span>
+                  <span class="palette-label" data-i18n="palette_midnight">Midnight</span>
+                </button>
+                <button type="button" class="palette-option" role="option" data-palette="emerald" aria-selected="false">
+                  <span class="palette-swatch" aria-hidden="true"></span>
+                  <span class="palette-label" data-i18n="palette_emerald">Emerald</span>
+                </button>
+                <button type="button" class="palette-option" role="option" data-palette="bordeaux" aria-selected="false">
+                  <span class="palette-swatch" aria-hidden="true"></span>
+                  <span class="palette-label" data-i18n="palette_bordeaux">Bordeaux</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="setting-card">
+            <div class="setting-title" data-i18n="set_language">Interface Language</div>
+            <div class="setting-row">
+              <span data-i18n="set_lang_active">Active language</span>
+              <select class="btn-outline btn-sm" id="lang-select" style="padding:4px 8px;background:var(--bg-card);border:1px solid var(--border-light);color:var(--text-white);font-size:10px;font-weight:700;border-radius:7px;cursor:pointer;">
+                <option value="auto" data-i18n="set_lang_auto">Automatic (System)</option>
+                <option value="en">English</option>
+                <option value="fr">Français</option>
+                <option value="uk">Українська</option>
+                <option value="de">Deutsch</option>
+                <option value="es">Español</option>
+                <option value="it">Italiano</option>
+                <option value="pt">Português</option>
+                <option value="nl">Nederlands</option>
+                <option value="pl">Polski</option>
+                <option value="tr">Türkçe</option>
+                <option value="ru">Русский</option>
+                <option value="ar">العربية</option>
+                <option value="hi">हिन्दी</option>
+                <option value="ja">日本語</option>
+                <option value="ko">한국어</option>
+                <option value="zh">中文</option>
+                <option value="sv">Svenska</option>
+              </select>
+            </div>
+            <div class="setting-row" style="margin-top:8px;">
+              <span id="lang-detected-info" style="color:var(--text-dim);font-size:11px;" data-i18n="set_lang_detected" data-i18n-args="{&quot;lang&quot;:&quot;--&quot;}">Detected system language: --</span>
+            </div>
+          </div>
+
+          <div class="setting-card setting-card-wide">
+            <div class="setting-title" data-i18n="set_automation">Automation &amp; Monitoring</div>
+
+            <div class="automation-block">
+              <div class="setting-row">
+                <span data-i18n="set_junk_monitor_desc">Watch temporary files in the background and clean them automatically above the threshold.</span>
+                <div class="tools-bar-btns">
+                  <button class="btn-outline btn-sm" id="btn-run-junk-now" data-i18n="common_run_now" disabled>Run now</button>
+                  <button class="btn-outline btn-sm" id="btn-toggle-autoclean" data-i18n="common_enable">Enable</button>
+                </div>
+              </div>
+              <div class="setting-inline-grid">
+                <label class="setting-field">
+                  <span data-i18n="set_threshold_gb">Threshold (GB)</span>
+                  <input class="setting-input" id="auto-clean-threshold" type="number" min="0.1" max="100" step="0.1" value="1">
+                </label>
+                <label class="setting-field">
+                  <span data-i18n="set_interval">Check interval</span>
+                  <select class="setting-input" id="auto-clean-interval">
+                    <option value="30" data-i18n="set_every_30m">Every 30 minutes</option>
+                    <option value="60" data-i18n="set_every_1h">Every hour</option>
+                    <option value="120" data-i18n="set_every_2h" selected>Every 2 hours</option>
+                    <option value="240" data-i18n="set_every_4h">Every 4 hours</option>
+                    <option value="480" data-i18n="set_every_8h">Every 8 hours</option>
+                    <option value="1440" data-i18n="set_every_24h">Once a day</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="automation-block">
+              <div class="setting-row">
+                <span data-i18n="set_schedule_desc">Clean temporary files automatically at the chosen time.</span>
+                <div class="tools-bar-btns">
+                  <button class="btn-outline btn-sm" id="btn-run-schedule-now" data-i18n="common_run_now" disabled>Run now</button>
+                  <button class="btn-outline btn-sm" id="btn-toggle-schedule" data-i18n="common_enable">Enable</button>
+                </div>
+              </div>
+              <div class="setting-inline-grid setting-inline-grid-3">
+                <label class="setting-field">
+                  <span data-i18n="set_frequency">Frequency</span>
+                  <select class="setting-input" id="schedule-frequency">
+                    <option value="daily" data-i18n="set_daily">Every day</option>
+                    <option value="weekly" data-i18n="set_weekly">Every week</option>
+                    <option value="monthly" data-i18n="set_monthly">Every month</option>
+                  </select>
+                </label>
+                <label class="setting-field" id="schedule-day-field">
+                  <span id="schedule-day-label" data-i18n="set_day">Day</span>
+                  <select class="setting-input" id="schedule-day"></select>
+                </label>
+                <label class="setting-field">
+                  <span data-i18n="set_time">Time</span>
+                  <input class="setting-input" id="schedule-time" type="time" value="03:00">
+                </label>
+              </div>
+            </div>
+
+            <div class="automation-block">
+              <div class="setting-row">
+                <span data-i18n="set_lowdisk_desc">Warn me when free space falls below the threshold.</span>
+                <button class="btn-outline btn-sm" id="btn-toggle-lowdisk" data-i18n="common_enable">Enable</button>
+              </div>
+              <div class="setting-inline-grid">
+                <label class="setting-field">
+                  <span data-i18n="set_threshold_gb">Threshold (GB)</span>
+                  <input class="setting-input" id="lowdisk-threshold" type="number" min="1" max="100" step="1" value="10">
+                </label>
+                <div class="setting-field">
+                  <span data-i18n="set_free_space">Free space</span>
+                  <span class="setting-value" id="lowdisk-free-space">--</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="setting-row automation-status-row">
+              <span class="setting-note" id="automation-status"></span>
+            </div>
+          </div>
+
+          <div class="setting-card setting-card-wide">
+            <div class="setting-title" data-i18n="privacy_title">Browser privacy</div>
+            <p class="setting-note" data-i18n="privacy_desc">Clear browser caches, history and cookies. Passwords and bookmarks are never touched.</p>
+            <div class="privacy-options">
+              <label class="check-row">
+                <input type="checkbox" id="browser-cat-cache" checked>
+                <span data-i18n="privacy_cache">Cache</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="browser-cat-history">
+                <span data-i18n="privacy_history">History</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="browser-cat-cookies">
+                <span data-i18n="privacy_cookies">Cookies (signs you out)</span>
+              </label>
+            </div>
+            <div class="setting-row">
+              <span data-i18n="privacy_on_exit">Clean the selected data when NovaPulse quits</span>
+              <button class="btn-outline btn-sm" id="btn-toggle-browser-exit" data-i18n="common_enable">Enable</button>
+            </div>
+            <div class="setting-row automation-status-row">
+              <span class="setting-note" id="browser-exit-status"></span>
+            </div>
+            <div class="setting-row privacy-actions-row">
+              <span class="setting-note" data-i18n="privacy_note">Running browsers are skipped. Firefox history is never cleaned because it shares its database with bookmarks.</span>
+              <div class="tools-bar-btns">
+                <button class="btn-outline btn-sm" id="btn-scan-browser-privacy" data-i18n="privacy_scan">Analyze browsers</button>
+                <button class="btn-outline btn-sm" id="btn-clean-browser-privacy" data-i18n="privacy_clean" disabled>Clean selection</button>
+              </div>
+            </div>
+            <div class="privacy-results" id="browser-privacy-results">
+              <div class="loading-state" data-i18n="privacy_idle">Analyze your browsers to see what can be cleaned.</div>
+            </div>
+          </div>
+
+          <div class="setting-card setting-card-wide">
+            <div class="setting-title" data-i18n="netdiag_title">Network diagnostics</div>
+            <p class="setting-note" data-i18n="netdiag_desc">Check active adapters, DNS resolution and gateway reachability. Only disposable caches can be refreshed; Winsock and adapters are never reset.</p>
+            <div class="setting-row privacy-actions-row">
+              <div class="tools-bar-btns">
+                <button class="btn-outline btn-sm" id="btn-network-diagnostics" data-i18n="netdiag_run">Diagnose network</button>
+                <button class="btn-outline btn-sm" id="btn-flush-dns" data-i18n="netdiag_flush">Refresh DNS cache</button>
+              </div>
+            </div>
+            <div class="privacy-results" id="network-results">
+              <div class="loading-state" data-i18n="netdiag_idle">Run a read-only check to inspect your connection.</div>
+            </div>
+          </div>
+
+          <div class="setting-card setting-card-wide">
+            <div class="setting-title" data-i18n="shortcuts_title">Recovery & system shortcuts</div>
+            <p class="setting-note" data-i18n="shortcuts_desc">Open official Windows recovery and diagnostic screens. NovaPulse never starts a restore or changes a system setting from these shortcuts.</p>
+            <div class="setting-row privacy-actions-row">
+              <div class="tools-bar-btns">
+                <button class="btn-outline btn-sm" data-open-tool="system-restore" data-i18n="shortcuts_restore">System Restore</button>
+                <button class="btn-outline btn-sm" data-open-tool="task-manager" data-i18n="shortcuts_taskmgr">Task Manager</button>
+                <button class="btn-outline btn-sm" data-open-tool="event-viewer" data-i18n="shortcuts_events">Event Viewer</button>
+                <button class="btn-outline btn-sm" data-open-tool="resource-monitor" data-i18n="shortcuts_resources">Resource Monitor</button>
+                <button class="btn-outline btn-sm" data-open-tool="memory-diagnostic" data-i18n="shortcuts_memory">Memory diagnostic</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="setting-card">
+            <div class="setting-title" data-i18n="set_quick_panel">Quick panel</div>
+            <div class="setting-row">
+              <span data-i18n="set_quick_panel_desc">Show the floating quick panel above all windows, even when NovaPulse is hidden</span>
+              <button class="btn-outline btn-sm" id="btn-toggle-quick" data-i18n="common_enable">Enable</button>
+            </div>
+            <div class="setting-row">
+              <span data-i18n="set_quick_autoshow_desc">Show the panel automatically at launch. Press Ctrl+Alt+P to toggle it from anywhere.</span>
+              <button class="btn-outline btn-sm" id="btn-toggle-quick-auto" data-i18n="common_enable">Enable</button>
+            </div>
+          </div>
+
+          <div class="setting-card">
+            <div class="setting-title" data-i18n="set_privileges">Privileges &amp; Administration</div>
+            <div class="setting-row">
+              <span data-i18n="set_privileges_desc">Grant full access so locked files, the registry and startup entries can really be modified</span>
+              <span class="admin-badge" id="admin-status-badge" data-state="checking" data-i18n="admin_status_checking">Checking privileges...</span>
+            </div>
+
+            <div class="account-box" id="account-box" hidden>
+              <div class="account-line">
+                <span class="account-label" data-i18n="acc_user">Account</span>
+                <span class="account-value" id="account-user">-</span>
+              </div>
+              <div class="account-line">
+                <span class="account-label" data-i18n="acc_type">Account type</span>
+                <span class="account-value" id="account-type">-</span>
+              </div>
+              <div class="account-line">
+                <span class="account-label" data-i18n="acc_uac">User Account Control</span>
+                <span class="account-value" id="account-uac">-</span>
+              </div>
+              <p class="account-note" id="account-note"></p>
+              <div class="account-actions" id="account-actions" hidden>
+                <button type="button" class="btn-outline btn-sm" id="btn-relaunch-admin" data-i18n="acc_relaunch">Restart as administrator</button>
+                <button type="button" class="btn-outline btn-sm" id="btn-account-settings" data-i18n="acc_open_settings">Windows account settings</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="setting-card">
+            <div class="setting-title" data-i18n="set_startup">System Startup</div>
+            <div class="setting-row">
+              <span data-i18n="set_startup_desc">Launch NovaPulse when Windows starts</span>
+              <button class="btn-outline btn-sm" id="btn-toggle-startup" data-i18n="common_enable">Enable</button>
+            </div>
+          </div>
+
+          <div class="setting-card">
+            <div class="setting-title" data-i18n="watch_title">Background alerts</div>
+            <div class="setting-row">
+              <span data-i18n="watch_desc">Watch disk space, temperature and pending updates, and warn me only when it matters.</span>
+              <button class="btn-outline btn-sm" id="btn-watch-toggle" data-i18n="watch_start">Start</button>
+            </div>
+            <div class="setting-row" style="margin-top:8px;">
+              <span data-i18n="watch_dnd">Do not disturb</span>
+              <span class="dnd-btns">
+                <button class="btn-outline btn-sm" data-dnd-min="30">30 min</button>
+                <button class="btn-outline btn-sm" data-dnd-min="120">2 h</button>
+                <button class="btn-outline btn-sm" data-dnd-min="0" data-i18n="watch_dnd_off">Off</button>
+              </span>
+            </div>
+            <div class="setting-row" style="margin-top:8px;">
+              <span id="watch-status" style="color:var(--text-dim);font-size:11px;"></span>
+            </div>
+          </div>
+
+          <div class="setting-card">
+            <div class="setting-title" data-i18n="hist_title">History</div>
+            <div class="setting-row">
+              <span data-i18n="hist_desc">Every analysis and clean-up you run is kept here.</span>
+              <button class="btn-outline btn-sm" id="btn-clear-history" data-i18n="hist_clear">Clear</button>
+            </div>
+            <div class="history-list" id="history-list">
+              <div class="loading-state" data-i18n="hist_empty">No history yet.</div>
+            </div>
+          </div>
+
+          <div class="setting-card">
+            <div class="setting-title" data-i18n="keys_title">Keyboard shortcuts</div>
+            <div class="shortcut-list">
+              <div class="shortcut-row"><span data-i18n="keys_search">Quick search</span><kbd>Ctrl</kbd><kbd>K</kbd></div>
+              <div class="shortcut-row"><span data-i18n="keys_nav">Switch tab</span><kbd>Ctrl</kbd><kbd>1..5</kbd></div>
+              <div class="shortcut-row"><span data-i18n="keys_refresh">Refresh the current panel</span><kbd>F5</kbd></div>
+              <div class="shortcut-row"><span data-i18n="keys_tools">Quick search</span><kbd>Ctrl</kbd><kbd>F</kbd></div>
+              <div class="shortcut-row"><span data-i18n="keys_close">Close a panel or dialog</span><kbd>Esc</kbd></div>
+            </div>
+          </div>
+
+          <div class="setting-card">
+            <div class="setting-title" data-i18n="set_updates">NovaPulse Updates</div>
+            <div class="setting-row">
+              <span id="update-status-text" data-i18n="set_version_current" data-i18n-args="{&quot;version&quot;:&quot;1.0.0&quot;}">Current version: 1.0.0</span>
+              <button class="btn-outline btn-sm" id="btn-check-update" data-i18n="set_updates_check">Check for updates</button>
+            </div>
+            <div class="setting-row" style="margin-top:8px;">
+              <span id="update-notes" style="color:var(--text-dim);font-size:11px;"></span>
+            </div>
+          </div>
+
+          <div class="setting-card" style="grid-column: 1 / -1;">
+            <div class="setting-title" data-i18n="set_logs">Activity Log</div>
+            <div class="logs-container" id="logs-container">
+              <div class="loading-state" data-i18n="set_logs_loading">Loading logs...</div>
+            </div>
+            <button class="btn-outline btn-sm" id="btn-refresh-logs" style="margin-top:10px;" data-i18n="set_logs_refresh">Refresh logs</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Barre de progression pour les opérations longues (sans emoji) -->
+  <div id="progress-overlay" class="progress-overlay" style="display: none;">
+    <div class="progress-box">
+      <span class="progress-label" id="progress-label" data-i18n="progress_default_label">Processing...</span>
+      <div class="progress-track">
+        <div class="progress-fill"></div>
+      </div>
+      <span class="progress-hint" id="progress-hint" data-i18n="progress_default_hint">Please do not close the application during this operation.</span>
+    </div>
+  </div>
+
+  <div id="toast-bar" class="toast-bar" data-i18n="toast_default">Notification</div>
+
+  <!-- Canvas caché pour générer la carte de score haute définition -->
+  <canvas id="scorecard-canvas" width="1200" height="675" style="display: none;"></canvas>
+
+  <script src="../shared/i18n.js"></script>
+  <script src="../shared/palettes.js"></script>
+  <script src="../shared/locales/en.js"></script>
+  <script src="../shared/locales/fr.js"></script>
+  <script src="../shared/locales/uk.js"></script>
+  <script src="../shared/locales/de.js"></script>
+  <script src="../shared/locales/es.js"></script>
+  <script src="../shared/locales/it.js"></script>
+  <script src="../shared/locales/pt.js"></script>
+  <script src="../shared/locales/nl.js"></script>
+  <script src="../shared/locales/pl.js"></script>
+  <script src="../shared/locales/tr.js"></script>
+  <script src="../shared/locales/ru.js"></script>
+  <script src="../shared/locales/ar.js"></script>
+  <script src="../shared/locales/hi.js"></script>
+  <script src="../shared/locales/ja.js"></script>
+  <script src="../shared/locales/ko.js"></script>
+  <script src="../shared/locales/zh.js"></script>
+  <script src="../shared/locales/sv.js"></script>
+  <div class="launcher-overlay" id="launcher-overlay" hidden>
+    <div class="launcher-panel">
+      <input type="text" id="launcher-input" class="launcher-input"
+             data-i18n-ph="launcher_placeholder" placeholder="Search an application..." autocomplete="off" spellcheck="false" />
+      <div class="launcher-results" id="launcher-results"></div>
+      <div class="launcher-hint">
+        <span data-i18n="launcher_hint">Applications, settings and actions. Enter runs the selection, Esc closes.</span>
+      </div>
+    </div>
+  </div>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

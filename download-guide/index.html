@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050507" />
+  <meta name="description" content="Download and install NovaPulse PC — a free Windows optimizer and benchmark. Automatic language detection, 17 languages." />
+  <title>NovaPulse PC — Download &amp; Install</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="NovaPulse">
+      <span class="brand-mark">N</span>
+      <span class="brand-name">NOVA<span>PULSE</span></span>
+    </a>
+
+    <div class="lang-picker">
+      <label for="lang-select" data-i18n="lang">Display language</label>
+      <div class="select-wrap">
+        <select id="lang-select" aria-label="Display language"></select>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow" data-i18n="eyebrow">FREE PC OPTIMIZER &amp; BENCHMARK</span>
+        <h1 class="hero-title">
+          <span class="word">NOVA</span><span class="word">PULSE</span>
+        </h1>
+        <p class="tagline" data-i18n="tagline">Make your PC feel new.</p>
+        <p class="desc" data-i18n="desc">A free optimizer and benchmark for Windows. Clean the clutter, measure your hardware and get clear, actionable advice in one calm dashboard.</p>
+
+        <div class="hero-actions">
+          <a class="btn-download" id="download-btn" href="../dist/NovaPulse%20PC%20Setup%201.0.0.exe" download="NovaPulse PC Setup 1.0.0.exe" aria-describedby="download-meta">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" /></svg>
+            <span data-i18n="download">Download for Windows</span>
+          </a>
+          <span class="meta" id="download-meta" data-i18n="meta">Version 1.0.0 · Windows 10/11 · 64-bit</span>
+          <p class="download-status" id="download-status" role="status" aria-live="polite" hidden></p>
+        </div>
+
+        <div class="detect-line">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span data-i18n="detect">Detected from your browser:</span>
+          <strong id="detected-lang">English</strong>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-3"></div>
+        <div class="orb">
+          <div class="orb-core">N</div>
+        </div>
+        <div class="scanline"></div>
+      </div>
+    </section>
+
+    <section class="grid-two">
+      <article class="card">
+        <h2 class="card-title" data-i18n="req">System requirements</h2>
+        <ul class="checklist">
+          <li data-i18n="reqOs">Windows 10 or 11 (64-bit)</li>
+          <li data-i18n="reqRam">4 GB RAM minimum</li>
+          <li data-i18n="reqDisk">200 MB free disk space</li>
+          <li data-i18n="reqAdmin">Administrator rights recommended</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2 class="card-title" data-i18n="features">Built for clarity</h2>
+        <ul class="feature-list">
+          <li>
+            <span class="feat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" /></svg>
+            </span>
+            <span data-i18n="feat1">One-click boost</span>
+          </li>
+          <li>
+            <span class="feat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10" /><circle cx="18" cy="18" r="2.2" /></svg>
+            </span>
+            <span data-i18n="feat2">Hardware diagnostic</span>
+          </li>
+          <li>
+            <span class="feat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 19h16M6 16l4-6 3 3 5-8" /></svg>
+            </span>
+            <span data-i18n="feat3">Live benchmark</span>
+          </li>
+          <li>
+            <span class="feat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7Zm3-3h10M9 11v5m6-5v5" /></svg>
+            </span>
+            <span data-i18n="feat4">Deep cleanup</span>
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="steps-section">
+      <h2 class="section-title" data-i18n="steps">Install in four steps</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-num">01</span>
+          <span class="step-text" data-i18n="step1">Download the installer</span>
+        </li>
+        <li>
+          <span class="step-num">02</span>
+          <span class="step-text" data-i18n="step2">Choose your language</span>
+        </li>
+        <li>
+          <span class="step-num">03</span>
+          <span class="step-text" data-i18n="step3">Run the setup</span>
+        </li>
+        <li>
+          <span class="step-num">04</span>
+          <span class="step-text" data-i18n="step4">Launch NovaPulse</span>
+        </li>
+      </ol>
+    </section>
+
+    <section class="card faq-card">
+      <h2 class="card-title" data-i18n="faq">Good to know</h2>
+      <details open>
+        <summary data-i18n="faqQ">Is NovaPulse free?</summary>
+        <p data-i18n="faqA">Yes. The optimizer and benchmark are free, with no account required.</p>
+      </details>
+      <details>
+        <summary data-i18n="shortcutQ">Will the setup add icons to my desktop?</summary>
+        <p data-i18n="shortcutA">It adds one NovaPulse PC shortcut to the desktop. The app also appears in the Start menu.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="brand-mini"><span class="brand-mark small">N</span> NOVA<span>PULSE</span></span>
+    <p data-i18n="footer">NovaPulse PC — built for Windows. © 2026 NovaPulse.</p>
+  </footer>
+
+  <script src="guide.js"></script>
+</body>
+</html>

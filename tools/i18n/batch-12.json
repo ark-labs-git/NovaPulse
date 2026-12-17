@@ -1,0 +1,18 @@
+{
+  "fr": {
+    "si_smart_critical": "Critique",
+    "si_smart_warning": "Avertissement"
+  },
+  "de": {
+    "si_smart_critical": "Kritisch",
+    "si_smart_warning": "Warnung"
+  },
+  "es": {
+    "si_smart_critical": "Crítico",
+    "si_smart_warning": "Advertencia"
+  },
+  "uk": {
+    "si_smart_critical": "Критичний",
+    "si_smart_warning": "Попередження"
+  }
+}

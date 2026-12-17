@@ -1,0 +1,25 @@
+{
+  "env": {
+    "node": true,
+    "browser": true,
+    "es2022": true
+  },
+  "extends": ["eslint:recommended"],
+  "parserOptions": {
+    "ecmaVersion": 2022,
+    "sourceType": "script"
+  },
+  "rules": {
+    "no-unused-vars": ["error", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }],
+    "no-undef": "error",
+    "no-cond-assign": "error",
+    "no-constant-condition": "error",
+    "no-debugger": "error",
+    "no-dupe-keys": "error",
+    "no-empty": ["error", { "allowEmptyCatch": false }],
+    "no-unreachable": "error",
+    "no-misleading-character-class": "error",
+    "no-prototype-builtins": "error"
+  },
+  "ignorePatterns": ["node_modules/", "dist/", "landing-page/"]
+}

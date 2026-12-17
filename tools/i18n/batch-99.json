@@ -1,0 +1,114 @@
+{
+  "fr": {
+    "acc_note_standard": "Sur un compte géré ou scolaire, les droits d'administrateur sont normalement bloqués par le réseau. NovaPulse s'adapte et masque les outils qui ne pourraient pas fonctionner ici. Tout ce qui fonctionne sans droits reste disponible.",
+    "acc_type_unknown": "Inconnu (vérification indisponible)",
+    "admin_hidden_desc": "Ce compte ne dispose d'aucun droit d'administrateur : les outils qui en ont besoin sont masqués. Tout ce qui fonctionne sans droits d'administrateur reste disponible.",
+    "admin_hidden_title": "Les outils avancés sont masqués",
+    "admin_status_standard": "Compte standard"
+  },
+  "de": {
+    "acc_note_standard": "In einem verwalteten oder schulischen Konto blockiert das Netzwerk Administratorrechte normalerweise. NovaPulse passt sich an und blendet Werkzeuge aus, die hier nicht funktionieren könnten. Alles, was ohne Rechte funktioniert, bleibt verfügbar.",
+    "acc_type_unknown": "Unbekannt (Prüfung nicht verfügbar)",
+    "admin_hidden_desc": "Dieses Konto hat keine Administratorrechte, daher werden die Werkzeuge ausgeblendet, die sie benötigen. Alles, was ohne Administratorrechte funktioniert, bleibt verfügbar.",
+    "admin_hidden_title": "Erweiterte Werkzeuge sind ausgeblendet",
+    "admin_status_standard": "Standardkonto"
+  },
+  "es": {
+    "acc_note_standard": "En una cuenta gestionada o escolar, la red normalmente bloquea los derechos de administrador. NovaPulse se adapta y oculta las herramientas que no podrían funcionar aquí. Todo lo que funciona sin derechos sigue disponible.",
+    "acc_type_unknown": "Desconocido (comprobación no disponible)",
+    "admin_hidden_desc": "Esta cuenta no tiene derechos de administrador, por lo que se ocultan las herramientas que los necesitan. Todo lo que funciona sin derechos de administrador sigue disponible.",
+    "admin_hidden_title": "Las herramientas avanzadas están ocultas",
+    "admin_status_standard": "Cuenta estándar"
+  },
+  "uk": {
+    "acc_note_standard": "На керованому або шкільному обліковому записі мережа зазвичай блокує права адміністратора. NovaPulse адаптується й ховає інструменти, які тут не могли б працювати. Усе, що працює без прав, залишається доступним.",
+    "acc_type_unknown": "Невідомо (перевірка недоступна)",
+    "admin_hidden_desc": "Цей обліковий запис не має прав адміністратора, тому інструменти, яким вони потрібні, приховано. Усе, що працює без прав адміністратора, залишається доступним.",
+    "admin_hidden_title": "Розширені інструменти приховано",
+    "admin_status_standard": "Стандартний обліковий запис"
+  },
+  "it": {
+    "acc_note_standard": "Su un account aziendale o scolastico, i diritti di amministratore sono di norma bloccati dalla rete. NovaPulse si adatta e nasconde gli strumenti che qui non potrebbero funzionare. Tutto ciò che funziona senza diritti resta disponibile.",
+    "acc_type_unknown": "Sconosciuto (verifica non disponibile)",
+    "admin_hidden_desc": "Questo account non ha diritti di amministratore, quindi gli strumenti che li richiedono sono nascosti. Tutto ciò che funziona senza diritti di amministratore resta disponibile.",
+    "admin_hidden_title": "Gli strumenti avanzati sono nascosti",
+    "admin_status_standard": "Account standard"
+  },
+  "pt": {
+    "acc_note_standard": "Numa conta gerida ou escolar, os direitos de administrador são normalmente bloqueados pela rede. O NovaPulse adapta-se e oculta as ferramentas que aqui não conseguiriam funcionar. Tudo o que funciona sem direitos continua disponível.",
+    "acc_type_unknown": "Desconhecido (verificação indisponível)",
+    "admin_hidden_desc": "Esta conta não tem direitos de administrador, pelo que as ferramentas que os exigem estão ocultas. Tudo o que funciona sem direitos de administrador continua disponível.",
+    "admin_hidden_title": "As ferramentas avançadas estão ocultas",
+    "admin_status_standard": "Conta padrão"
+  },
+  "nl": {
+    "acc_note_standard": "Op een beheerd of schoolaccount worden beheerdersrechten meestal geblokkeerd door het netwerk. NovaPulse past zich aan en verbergt de hulpprogramma's die hier niet kunnen werken. Alles wat zonder rechten werkt, blijft beschikbaar.",
+    "acc_type_unknown": "Onbekend (controle niet beschikbaar)",
+    "admin_hidden_desc": "Dit account heeft geen beheerdersrechten, dus de hulpprogramma's die ze nodig hebben zijn verborgen. Alles wat zonder beheerdersrechten werkt, blijft beschikbaar.",
+    "admin_hidden_title": "Geavanceerde hulpprogramma's zijn verborgen",
+    "admin_status_standard": "Standaardaccount"
+  },
+  "pl": {
+    "acc_note_standard": "Na koncie służbowym lub szkolnym uprawnienia administratora są zwykle blokowane przez sieć. NovaPulse dostosowuje się i ukrywa narzędzia, które nie mogłyby tu działać. Wszystko, co działa bez uprawnień, pozostaje dostępne.",
+    "acc_type_unknown": "Nieznane (weryfikacja niedostępna)",
+    "admin_hidden_desc": "To konto nie ma uprawnień administratora, więc narzędzia, które ich wymagają, są ukryte. Wszystko, co działa bez uprawnień administratora, pozostaje dostępne.",
+    "admin_hidden_title": "Zaawansowane narzędzia są ukryte",
+    "admin_status_standard": "Konto standardowe"
+  },
+  "tr": {
+    "acc_note_standard": "Yönetilen veya okul hesaplarında yönetici hakları genellikle ağ tarafından engellenir. NovaPulse buna uyum sağlar ve burada çalışamayacak araçları gizler. Hak olmadan çalışan her şey kullanılabilir kalır.",
+    "acc_type_unknown": "Bilinmiyor (denetim kullanılamıyor)",
+    "admin_hidden_desc": "Bu hesapta yönetici hakları yok, bu yüzden bunları gerektiren araçlar gizlenir. Yönetici hakları olmadan çalışan her şey kullanılabilir kalır.",
+    "admin_hidden_title": "Gelişmiş araçlar gizlendi",
+    "admin_status_standard": "Standart hesap"
+  },
+  "ru": {
+    "acc_note_standard": "В управляемой или школьной учётной записи права администратора обычно блокируются сетью. NovaPulse подстраивается и скрывает инструменты, которые здесь не смогут работать. Всё, что работает без прав, остаётся доступным.",
+    "acc_type_unknown": "Неизвестно (проверка недоступна)",
+    "admin_hidden_desc": "У этой учётной записи нет прав администратора, поэтому инструменты, которым они нужны, скрыты. Всё, что работает без прав администратора, остаётся доступным.",
+    "admin_hidden_title": "Расширенные инструменты скрыты",
+    "admin_status_standard": "Стандартная учётная запись"
+  },
+  "sv": {
+    "acc_note_standard": "På ett hanterat eller skolkonto blockeras administratörsrättigheter normalt av nätverket. NovaPulse anpassar sig och döljer de verktyg som inte skulle kunna fungera här. Allt som fungerar utan rättigheter finns kvar.",
+    "acc_type_unknown": "Okänd (kontrollen är inte tillgänglig)",
+    "admin_hidden_desc": "Det här kontot har inga administratörsrättigheter, så verktygen som behöver dem är dolda. Allt som fungerar utan administratörsrättigheter finns kvar.",
+    "admin_hidden_title": "Avancerade verktyg är dolda",
+    "admin_status_standard": "Standardkonto"
+  },
+  "ar": {
+    "acc_note_standard": "في حساب مُدار أو مدرسي، تحظر الشبكة عادةً صلاحيات المسؤول. يتكيّف NovaPulse ويخفي الأدوات التي لا يمكنها العمل هنا. يبقى كل ما يعمل بدون صلاحيات متاحًا.",
+    "acc_type_unknown": "غير معروف (التحقق غير متاح)",
+    "admin_hidden_desc": "لا يملك هذا الحساب صلاحيات المسؤول، لذا تُخفى الأدوات التي تحتاج إليها. يبقى كل ما يعمل بدون صلاحيات المسؤول متاحًا.",
+    "admin_hidden_title": "الأدوات المتقدمة مخفية",
+    "admin_status_standard": "حساب قياسي"
+  },
+  "hi": {
+    "acc_note_standard": "प्रबंधित या स्कूल खाते में प्रशासक अधिकार आम तौर पर नेटवर्क द्वारा अवरुद्ध होते हैं। NovaPulse अनुकूल होकर वे टूल छिपा देता है जो यहाँ काम नहीं कर सकते। जो अधिकारों के बिना चलता है वह उपलब्ध रहता है।",
+    "acc_type_unknown": "अज्ञात (जाँच उपलब्ध नहीं)",
+    "admin_hidden_desc": "इस खाते में प्रशासक अधिकार नहीं हैं, इसलिए जो टूल उनकी आवश्यकता रखते हैं वे छिपे हुए हैं। जो प्रशासक अधिकारों के बिना चलता है वह उपलब्ध रहता है।",
+    "admin_hidden_title": "उन्नत टूल छिपे हुए हैं",
+    "admin_status_standard": "मानक खाता"
+  },
+  "ja": {
+    "acc_note_standard": "管理対象アカウントや学校アカウントでは、管理者権限は通常ネットワークによってブロックされます。NovaPulse はそれに適応し、ここで動作できないツールを非表示にします。権限なしで動作するものは引き続き利用できます。",
+    "acc_type_unknown": "不明（確認できません）",
+    "admin_hidden_desc": "このアカウントには管理者権限がないため、管理者権限を必要とするツールは非表示になっています。管理者権限なしで動作するものは引き続き利用できます。",
+    "admin_hidden_title": "詳細ツールは非表示です",
+    "admin_status_standard": "標準アカウント"
+  },
+  "ko": {
+    "acc_note_standard": "관리 또는 학교 계정에서는 관리자 권한이 보통 네트워크에 의해 차단됩니다. NovaPulse는 이에 맞춰 여기서 작동할 수 없는 도구를 숨깁니다. 권한 없이 작동하는 모든 기능은 계속 사용할 수 있습니다.",
+    "acc_type_unknown": "알 수 없음(확인 불가)",
+    "admin_hidden_desc": "이 계정에는 관리자 권한이 없으므로 관리자 권한이 필요한 도구는 숨겨집니다. 관리자 권한 없이 작동하는 모든 기능은 계속 사용할 수 있습니다.",
+    "admin_hidden_title": "고급 도구가 숨겨져 있습니다",
+    "admin_status_standard": "표준 계정"
+  },
+  "zh": {
+    "acc_note_standard": "在托管账户或学校账户中，管理员权限通常会被网络阻止。NovaPulse 会相应调整，并隐藏在此无法工作的工具。所有无需权限即可使用的功能仍然可用。",
+    "acc_type_unknown": "未知（无法检查）",
+    "admin_hidden_desc": "此账户没有管理员权限，因此需要管理员权限的工具已被隐藏。所有无需管理员权限即可使用的功能仍然可用。",
+    "admin_hidden_title": "高级工具已隐藏",
+    "admin_status_standard": "标准账户"
+  }
+}

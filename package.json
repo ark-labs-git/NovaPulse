@@ -1,0 +1,93 @@
+{
+  "name": "novapulse-pc",
+  "productName": "NovaPulse PC",
+  "version": "1.0.0",
+  "description": "Optimiseur PC et Benchmark",
+  "main": "src/main/index.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "dist:linux": "node linux/build.js",
+    "dist:macos": "node macos/build.js",
+    "lint": "node node_modules/eslint/bin/eslint.js src/main/ src/preload/ src/renderer/",
+    "lint:fix": "node node_modules/eslint/bin/eslint.js src/main/ src/preload/ src/renderer/ --fix",
+    "test": "node src/tests/utils.test.js && node src/tests/i18n.test.js && node src/tests/services.test.js && node src/tests/advisor.test.js && node src/tests/palettes.test.js && node src/tests/platform-info.test.js && node src/tests/quick-panel-geometry.test.js && node src/tests/duplicates.test.js && node src/tests/tools-manager.test.js && node src/tests/gaming.test.js && node src/tests/automation.test.js && node src/tests/cleaner.test.js && node src/tests/drivers.test.js && node src/tests/network.test.js",
+    "locales": "node tools/build-locales.js",
+    "audit:i18n": "node tools/audit-i18n.js",
+    "check:guide": "node tools/check-guide.js",
+    "check:installer": "node tools/check-nsis.js",
+    "guide": "node tools/serve-guide.js"
+  },
+  "build": {
+    "appId": "com.novapulse.pc",
+    "productName": "NovaPulse PC",
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "NovaPulse",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "multiLanguageInstaller": true,
+      "displayLanguageSelector": false,
+      "installerLanguages": [
+        "en_US",
+        "fr_FR",
+        "de_DE",
+        "es_ES",
+        "it_IT",
+        "pt_BR",
+        "pt_PT",
+        "nl_NL",
+        "pl_PL",
+        "tr_TR",
+        "ru_RU",
+        "uk_UA",
+        "ar_SA",
+        "ja_JP",
+        "ko_KR",
+        "zh_CN",
+        "sv_SE"
+      ],
+      "installerSidebar": "assets/installerSidebar.bmp",
+      "installerHeader": "assets/installerHeader.bmp",
+      "include": "assets/installer.nsh"
+    },
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "src/main/**/*",
+      "src/preload/**/*",
+      "src/renderer/**/*",
+      "src/shared/**/*",
+      "assets/icon.ico",
+      "assets/icon.png",
+      "package.json",
+      "!**/*.map",
+      "!src/**/tests/**",
+      "!src/shared/locales/*.json",
+      "!src/**/*.md"
+    ]
+  },
+  "author": "NovaPulse Team",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.2.4",
+    "electron-builder": "^25.1.8",
+    "eslint": "^8.57.0"
+  },
+  "dependencies": {
+    "systeminformation": "^5.23.5"
+  },
+  "allowScripts": {
+    "electron@28.2.4": true
+  }
+}

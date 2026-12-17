@@ -1,0 +1,10 @@
+{
+  "name": "novapulse-pc-linux-build",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Linux build entry for the shared NovaPulse PC application",
+  "scripts": {
+    "build": "node build.js",
+    "inspect": "node build.js --inspect"
+  }
+}

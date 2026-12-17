@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+  <title data-i18n="quick_title">Quick panel</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="quick.css">
+</head>
+<body class="quick-body">
+  <div class="quick-window" id="quick-window">
+    <button type="button" class="quick-bubble" id="quick-bubble" aria-expanded="false" aria-controls="quick-panel"
+            data-i18n-title="quick_title" title="Quick panel">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+      <span class="quick-pulse" aria-hidden="true"></span>
+    </button>
+
+    <section class="quick-panel" id="quick-panel" hidden>
+      <header class="quick-head" id="quick-head">
+        <span class="quick-title" data-i18n="quick_title">Quick panel</span>
+        <div class="quick-head-actions">
+          <button type="button" class="quick-icon-btn" id="quick-collapse" data-i18n-title="quick_hide" title="Collapse">–</button>
+          <button type="button" class="quick-icon-btn quick-close" id="quick-close" data-i18n-title="win_close" title="Close">✕</button>
+        </div>
+      </header>
+      <div class="quick-game-status" id="quick-game-status" hidden></div>
+      <div class="quick-metrics">
+        <div class="quick-metric">
+          <span class="quick-metric-label" data-i18n="quick_cpu">CPU</span>
+          <span class="quick-metric-value" id="quick-cpu">--%</span>
+          <div class="quick-meter"><i id="quick-cpu-bar"></i></div>
+        </div>
+        <div class="quick-metric">
+          <span class="quick-metric-label" data-i18n="quick_ram">RAM</span>
+          <span class="quick-metric-value" id="quick-ram">--%</span>
+          <div class="quick-meter"><i id="quick-ram-bar"></i></div>
+        </div>
+        <div class="quick-metric">
+          <span class="quick-metric-label" data-i18n="home_temp">CPU TEMPERATURE</span>
+          <span class="quick-metric-value" id="quick-temp">--°C</span>
+          <div class="quick-meter" id="quick-temp-meter"><i id="quick-temp-bar"></i></div>
+        </div>
+      </div>
+      <div class="quick-actions">
+        <button type="button" class="quick-action" id="quick-boost" data-i18n="quick_boost">Boost</button>
+        <button type="button" class="quick-action" id="quick-scan" data-i18n="quick_scan">Scan</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="../shared/i18n.js"></script>
+  <script src="../shared/palettes.js"></script>
+  <script src="../shared/locales/en.js"></script>
+  <script src="../shared/locales/fr.js"></script>
+  <script src="../shared/locales/uk.js"></script>
+  <script src="../shared/locales/de.js"></script>
+  <script src="../shared/locales/es.js"></script>
+  <script src="../shared/locales/it.js"></script>
+  <script src="../shared/locales/pt.js"></script>
+  <script src="../shared/locales/nl.js"></script>
+  <script src="../shared/locales/pl.js"></script>
+  <script src="../shared/locales/tr.js"></script>
+  <script src="../shared/locales/ru.js"></script>
+  <script src="../shared/locales/ar.js"></script>
+  <script src="../shared/locales/hi.js"></script>
+  <script src="../shared/locales/ja.js"></script>
+  <script src="../shared/locales/ko.js"></script>
+  <script src="../shared/locales/zh.js"></script>
+  <script src="../shared/locales/sv.js"></script>
+  <script src="i18n.js"></script>
+  <script src="quick.js"></script>
+</body>
+</html>

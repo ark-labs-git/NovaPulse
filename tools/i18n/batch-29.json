@@ -1,0 +1,130 @@
+{
+  "fr": {
+    "quick_boost": "Booster",
+    "quick_hide": "Réduire",
+    "quick_scan": "Analyser",
+    "quick_title": "Panneau rapide",
+    "set_quick_panel": "Panneau rapide",
+    "set_quick_panel_desc": "Afficher le panneau rapide flottant sur chaque onglet pour booster ou analyser en un clic"
+  },
+  "uk": {
+    "quick_boost": "Прискорити",
+    "quick_hide": "Згорнути",
+    "quick_scan": "Сканувати",
+    "quick_title": "Швидка панель",
+    "set_quick_panel": "Швидка панель",
+    "set_quick_panel_desc": "Показувати плаваючу швидку панель на кожній вкладці, щоб прискорювати чи сканувати одним кліком"
+  },
+  "de": {
+    "quick_boost": "Boosten",
+    "quick_hide": "Einklappen",
+    "quick_scan": "Scannen",
+    "quick_title": "Schnellpanel",
+    "set_quick_panel": "Schnellpanel",
+    "set_quick_panel_desc": "Das schwebende Schnellpanel auf jedem Tab anzeigen, um mit einem Klick zu boosten oder zu scannen"
+  },
+  "es": {
+    "quick_boost": "Acelerar",
+    "quick_hide": "Contraer",
+    "quick_scan": "Analizar",
+    "quick_title": "Panel rápido",
+    "set_quick_panel": "Panel rápido",
+    "set_quick_panel_desc": "Mostrar el panel rápido flotante en cada pestaña para acelerar o analizar con un clic"
+  },
+  "it": {
+    "quick_boost": "Ottimizza",
+    "quick_hide": "Riduci",
+    "quick_scan": "Analizza",
+    "quick_title": "Pannello rapido",
+    "set_quick_panel": "Pannello rapido",
+    "set_quick_panel_desc": "Mostra il pannello rapido flottante su ogni scheda per ottimizzare o analizzare con un clic"
+  },
+  "pt": {
+    "quick_boost": "Acelerar",
+    "quick_hide": "Recolher",
+    "quick_scan": "Analisar",
+    "quick_title": "Painel rápido",
+    "set_quick_panel": "Painel rápido",
+    "set_quick_panel_desc": "Mostrar o painel rápido flutuante em todos os separadores para acelerar ou analisar com um clique"
+  },
+  "nl": {
+    "quick_boost": "Boosten",
+    "quick_hide": "Inklappen",
+    "quick_scan": "Scannen",
+    "quick_title": "Snelpaneel",
+    "set_quick_panel": "Snelpaneel",
+    "set_quick_panel_desc": "Toon het zwevende snelpaneel op elk tabblad om met één klik te boosten of scannen"
+  },
+  "pl": {
+    "quick_boost": "Przyspiesz",
+    "quick_hide": "Zwiń",
+    "quick_scan": "Skanuj",
+    "quick_title": "Szybki panel",
+    "set_quick_panel": "Szybki panel",
+    "set_quick_panel_desc": "Pokazuj pływający szybki panel na każdej karcie, aby jednym kliknięciem przyspieszyć lub skanować"
+  },
+  "tr": {
+    "quick_boost": "Hızlandır",
+    "quick_hide": "Daralt",
+    "quick_scan": "Tara",
+    "quick_title": "Hızlı panel",
+    "set_quick_panel": "Hızlı panel",
+    "set_quick_panel_desc": "Tek tıkla hızlandırmak veya taramak için her sekmede yüzen hızlı paneli göster"
+  },
+  "ru": {
+    "quick_boost": "Ускорить",
+    "quick_hide": "Свернуть",
+    "quick_scan": "Сканировать",
+    "quick_title": "Быстрая панель",
+    "set_quick_panel": "Быстрая панель",
+    "set_quick_panel_desc": "Показывать плавающую быструю панель на каждой вкладке, чтобы ускорять или сканировать одним щелчком"
+  },
+  "sv": {
+    "quick_boost": "Boosta",
+    "quick_hide": "Fäll ihop",
+    "quick_scan": "Skanna",
+    "quick_title": "Snabbpanel",
+    "set_quick_panel": "Snabbpanel",
+    "set_quick_panel_desc": "Visa den flytande snabbpanelen på varje flik så du kan boosta eller skanna med ett klick"
+  },
+  "ar": {
+    "quick_boost": "تسريع",
+    "quick_hide": "طيّ",
+    "quick_scan": "فحص",
+    "quick_title": "لوحة سريعة",
+    "set_quick_panel": "لوحة سريعة",
+    "set_quick_panel_desc": "إظهار اللوحة السريعة العائمة على كل تبويب لتسريع الجهاز أو فحصه بنقرة واحدة"
+  },
+  "hi": {
+    "quick_boost": "बूस्ट",
+    "quick_hide": "संक्षिप्त करें",
+    "quick_scan": "स्कैन",
+    "quick_title": "त्वरित पैनल",
+    "set_quick_panel": "त्वरित पैनल",
+    "set_quick_panel_desc": "हर टैब पर तैरता त्वरित पैनल दिखाएँ ताकि एक क्लिक में बूस्ट या स्कैन कर सकें"
+  },
+  "ja": {
+    "quick_boost": "ブースト",
+    "quick_hide": "折りたたむ",
+    "quick_scan": "スキャン",
+    "quick_title": "クイックパネル",
+    "set_quick_panel": "クイックパネル",
+    "set_quick_panel_desc": "すべてのタブにフローティングのクイックパネルを表示し、ワンクリックでブーストやスキャンを行えます"
+  },
+  "ko": {
+    "quick_boost": "최적화",
+    "quick_hide": "접기",
+    "quick_scan": "검사",
+    "quick_title": "빠른 패널",
+    "set_quick_panel": "빠른 패널",
+    "set_quick_panel_desc": "모든 탭에 떠 있는 빠른 패널을 표시하여 한 번의 클릭으로 최적화하거나 검사합니다"
+  },
+  "zh": {
+    "quick_boost": "加速",
+    "quick_hide": "收起",
+    "quick_scan": "扫描",
+    "quick_title": "快捷面板",
+    "set_quick_panel": "快捷面板",
+    "set_quick_panel_desc": "在每个标签页显示浮动快捷面板，一键加速或扫描"
+  }
+}

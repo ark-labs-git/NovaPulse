@@ -1,0 +1,233 @@
+/* ==========================================================================
+   FENÊTRE DU PANNEAU RAPIDE
+   Fenêtre transparente indépendante : la bulle et le panneau vivent ici, plus
+   dans la fenêtre principale. Les variables de thème viennent de style.css.
+   ========================================================================== */
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  /* style.css is shared with the main window, where body has a 720x480
+     minimum size. On this 76x76 floating window that minimum pushed the
+     bubble outside the visible area, so the panel looked like it never
+     appeared. Reset both minimums here. */
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+/* style.css draws a 1px frame around the main app window; on this transparent
+   window that frame shows up as a square outline around the bubble. */
+body.quick-body {
+  margin: 0;
+  padding: 12px;
+  border: 0;
+  background: transparent;
+  direction: ltr;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.quick-window {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: 12px;
+}
+/* Not enough room on the left of the bubble: panel mirrors to its right. */
+.quick-window.flip {
+  flex-direction: row;
+}
+
+.quick-bubble {
+  position: relative;
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid var(--border-light);
+  background: var(--bg-card);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease;
+  touch-action: none;
+}
+.quick-bubble:hover {
+  border-color: var(--accent);
+  transform: scale(1.06);
+}
+.quick-bubble:active {
+  cursor: grabbing;
+}
+.quick-window.panel-open .quick-bubble {
+  background: var(--inverse-bg);
+  color: var(--inverse-fg);
+  border-color: var(--border-bright);
+  transform: none;
+}
+
+.quick-pulse {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 8px var(--ok);
+}
+
+.quick-panel {
+  width: 236px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--r-lg);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+.quick-game-status {
+  padding: 7px 9px;
+  border: 1px solid var(--border-dim);
+  border-radius: var(--r-sm);
+  background: var(--bg-deep);
+  color: var(--accent);
+  font-size: var(--fs-2xs);
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.quick-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: grab;
+  touch-action: none;
+}
+.quick-head:active {
+  cursor: grabbing;
+}
+.quick-title {
+  font-size: var(--fs-2xs);
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text-white);
+}
+.quick-head-actions {
+  display: flex;
+  gap: 4px;
+}
+.quick-icon-btn {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border-dim);
+  background: transparent;
+  color: var(--text-gray);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.quick-icon-btn:hover {
+  color: var(--text-white);
+  border-color: var(--border-light);
+  background: var(--bg-card-hover);
+}
+.quick-close:hover {
+  background: var(--inverse-bg);
+  color: var(--inverse-fg);
+  border-color: var(--inverse-bg);
+}
+
+.quick-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.quick-metric {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px 8px;
+}
+.quick-metric-label {
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--text-dim);
+}
+.quick-metric-value {
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.quick-meter {
+  grid-column: 1 / -1;
+  height: 4px;
+  border-radius: var(--r-pill);
+  background: var(--bg-deep);
+  border: 1px solid var(--border-dim);
+  overflow: hidden;
+}
+.quick-meter i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: var(--r-pill);
+  background: var(--inverse-bg);
+  transition: width 0.4s var(--ease-spring);
+}
+.quick-meter.quick-hot i {
+  background: var(--danger);
+}
+
+.quick-actions {
+  display: flex;
+  gap: 8px;
+}
+.quick-action {
+  flex: 1;
+  padding: 8px 6px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border-light);
+  background: transparent;
+  color: var(--text-white);
+  font-size: var(--fs-2xs);
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.quick-action:hover {
+  background: var(--inverse-bg);
+  color: var(--inverse-fg);
+  border-color: var(--inverse-bg);
+}
+.quick-action:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+/* Le panneau garde le texte dans le sens de lecture courant, la bulle reste
+   à droite pour que la géométrie de la fenêtre ne change pas. */
+html[dir="rtl"] .quick-panel {
+  direction: rtl;
+  text-align: right;
+}

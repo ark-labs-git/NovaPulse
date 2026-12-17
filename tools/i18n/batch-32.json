@@ -1,0 +1,50 @@
+{
+  "fr": {
+    "set_quick_autoshow_desc": "Afficher le panneau automatiquement au démarrage. Appuyez sur Ctrl+Alt+P pour l'afficher ou le masquer partout."
+  },
+  "de": {
+    "set_quick_autoshow_desc": "Das Panel beim Start automatisch anzeigen. Mit Strg+Alt+P lässt es sich überall ein- und ausblenden."
+  },
+  "es": {
+    "set_quick_autoshow_desc": "Mostrar el panel automáticamente al iniciar. Pulsa Ctrl+Alt+P para mostrarlo u ocultarlo desde cualquier lugar."
+  },
+  "it": {
+    "set_quick_autoshow_desc": "Mostra il pannello automaticamente all'avvio. Premi Ctrl+Alt+P per mostrarlo o nasconderlo ovunque."
+  },
+  "pt": {
+    "set_quick_autoshow_desc": "Mostrar o painel automaticamente ao iniciar. Pressione Ctrl+Alt+P para exibi-lo ou ocultá-lo em qualquer lugar."
+  },
+  "nl": {
+    "set_quick_autoshow_desc": "Het paneel automatisch tonen bij het starten. Druk op Ctrl+Alt+P om het overal te tonen of te verbergen."
+  },
+  "pl": {
+    "set_quick_autoshow_desc": "Pokazuj panel automatycznie przy uruchomieniu. Naciśnij Ctrl+Alt+P, aby pokazać go lub ukryć w dowolnym miejscu."
+  },
+  "tr": {
+    "set_quick_autoshow_desc": "Paneli başlangıçta otomatik göster. Her yerden açıp kapatmak için Ctrl+Alt+P tuşlarına basın."
+  },
+  "ru": {
+    "set_quick_autoshow_desc": "Показывать панель автоматически при запуске. Нажмите Ctrl+Alt+P, чтобы показать или скрыть её в любом месте."
+  },
+  "uk": {
+    "set_quick_autoshow_desc": "Показувати панель автоматично під час запуску. Натисніть Ctrl+Alt+P, щоб показати чи сховати її будь-де."
+  },
+  "ar": {
+    "set_quick_autoshow_desc": "إظهار اللوحة تلقائيًا عند التشغيل. اضغط Ctrl+Alt+P لإظهارها أو إخفائها من أي مكان."
+  },
+  "hi": {
+    "set_quick_autoshow_desc": "लॉन्च पर पैनल अपने आप दिखाएँ। कहीं से भी दिखाने या छिपाने के लिए Ctrl+Alt+P दबाएँ।"
+  },
+  "ja": {
+    "set_quick_autoshow_desc": "起動時にパネルを自動表示します。どこでも Ctrl+Alt+P で表示／非表示を切り替えられます。"
+  },
+  "ko": {
+    "set_quick_autoshow_desc": "시작 시 패널을 자동으로 표시합니다. 어디서든 Ctrl+Alt+P로 표시하거나 숨길 수 있습니다."
+  },
+  "zh": {
+    "set_quick_autoshow_desc": "启动时自动显示面板。在任意位置按 Ctrl+Alt+P 可显示或隐藏。"
+  },
+  "sv": {
+    "set_quick_autoshow_desc": "Visa panelen automatiskt vid start. Tryck Ctrl+Alt+P för att visa eller dölja den var som helst."
+  }
+}

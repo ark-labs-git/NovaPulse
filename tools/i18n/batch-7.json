@@ -1,0 +1,32 @@
+{
+  "en": {
+    "langc_title": "Change interface language",
+    "langc_msg": "Do you want to switch the interface language to {lang}?",
+    "langc_detail": "The whole interface, the notification menu and the dialogs will be updated immediately. You can change it back at any time.",
+    "langc_go": "Change language"
+  },
+  "fr": {
+    "langc_title": "Changer la langue de l'interface",
+    "langc_msg": "Voulez-vous passer la langue de l'interface en « {lang} » ?",
+    "langc_detail": "Toute l'interface, le menu de notification et les dialogues seront mis à jour immédiatement. Vous pourrez revenir en arrière à tout moment.",
+    "langc_go": "Changer la langue"
+  },
+  "uk": {
+    "langc_title": "Зміна мови інтерфейсу",
+    "langc_msg": "Перемкнути мову інтерфейсу на «{lang}»?",
+    "langc_detail": "Увесь інтерфейс, меню сповіщень та діалоги буде оновлено негайно. Ви можете повернути попередню мову будь-коли.",
+    "langc_go": "Змінити мову"
+  },
+  "de": {
+    "langc_title": "Oberflächensprache wechseln",
+    "langc_msg": "Möchten Sie die Oberflächensprache auf „{lang}“ umstellen?",
+    "langc_detail": "Die gesamte Oberfläche, das Benachrichtigungsmenü und die Dialoge werden sofort aktualisiert. Sie können jederzeit zurückwechseln.",
+    "langc_go": "Sprache wechseln"
+  },
+  "es": {
+    "langc_title": "Cambiar el idioma de la interfaz",
+    "langc_msg": "¿Quieres cambiar el idioma de la interfaz a «{lang}»?",
+    "langc_detail": "Toda la interfaz, el menú de notificaciones y los diálogos se actualizarán de inmediato. Puedes volver a cambiarla cuando quieras.",
+    "langc_go": "Cambiar idioma"
+  }
+}

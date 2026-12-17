@@ -1,0 +1,130 @@
+{
+  "fr": {
+    "unit_bytes": "octets",
+    "unit_gb": "Go",
+    "unit_kb": "Ko",
+    "unit_mb": "Mo",
+    "unit_pb": "Po",
+    "unit_tb": "To"
+  },
+  "uk": {
+    "unit_bytes": "байт",
+    "unit_gb": "ГБ",
+    "unit_kb": "КБ",
+    "unit_mb": "МБ",
+    "unit_pb": "ПБ",
+    "unit_tb": "ТБ"
+  },
+  "de": {
+    "unit_bytes": "Bytes",
+    "unit_gb": "GB",
+    "unit_kb": "KB",
+    "unit_mb": "MB",
+    "unit_pb": "PB",
+    "unit_tb": "TB"
+  },
+  "es": {
+    "unit_bytes": "bytes",
+    "unit_gb": "GB",
+    "unit_kb": "KB",
+    "unit_mb": "MB",
+    "unit_pb": "PB",
+    "unit_tb": "TB"
+  },
+  "it": {
+    "unit_bytes": "byte",
+    "unit_gb": "GB",
+    "unit_kb": "KB",
+    "unit_mb": "MB",
+    "unit_pb": "PB",
+    "unit_tb": "TB"
+  },
+  "pt": {
+    "unit_bytes": "bytes",
+    "unit_gb": "GB",
+    "unit_kb": "KB",
+    "unit_mb": "MB",
+    "unit_pb": "PB",
+    "unit_tb": "TB"
+  },
+  "nl": {
+    "unit_bytes": "bytes",
+    "unit_gb": "GB",
+    "unit_kb": "KB",
+    "unit_mb": "MB",
+    "unit_pb": "PB",
+    "unit_tb": "TB"
+  },
+  "pl": {
+    "unit_bytes": "bajtów",
+    "unit_gb": "GB",
+    "unit_kb": "KB",
+    "unit_mb": "MB",
+    "unit_pb": "PB",
+    "unit_tb": "TB"
+  },
+  "tr": {
+    "unit_bytes": "bayt",
+    "unit_gb": "GB",
+    "unit_kb": "KB",
+    "unit_mb": "MB",
+    "unit_pb": "PB",
+    "unit_tb": "TB"
+  },
+  "ru": {
+    "unit_bytes": "байт",
+    "unit_gb": "ГБ",
+    "unit_kb": "КБ",
+    "unit_mb": "МБ",
+    "unit_pb": "ПБ",
+    "unit_tb": "ТБ"
+  },
+  "sv": {
+    "unit_bytes": "byte",
+    "unit_gb": "GB",
+    "unit_kb": "KB",
+    "unit_mb": "MB",
+    "unit_pb": "PB",
+    "unit_tb": "TB"
+  },
+  "ar": {
+    "unit_bytes": "بايت",
+    "unit_gb": "غ.ب",
+    "unit_kb": "ك.ب",
+    "unit_mb": "م.ب",
+    "unit_pb": "ب.ب",
+    "unit_tb": "ت.ب"
+  },
+  "hi": {
+    "unit_bytes": "बाइट",
+    "unit_gb": "जीबी",
+    "unit_kb": "केबी",
+    "unit_mb": "एमबी",
+    "unit_pb": "पीबी",
+    "unit_tb": "टीबी"
+  },
+  "ja": {
+    "unit_bytes": "バイト",
+    "unit_gb": "GB",
+    "unit_kb": "KB",
+    "unit_mb": "MB",
+    "unit_pb": "PB",
+    "unit_tb": "TB"
+  },
+  "ko": {
+    "unit_bytes": "바이트",
+    "unit_gb": "GB",
+    "unit_kb": "KB",
+    "unit_mb": "MB",
+    "unit_pb": "PB",
+    "unit_tb": "TB"
+  },
+  "zh": {
+    "unit_bytes": "字节",
+    "unit_gb": "GB",
+    "unit_kb": "KB",
+    "unit_mb": "MB",
+    "unit_pb": "PB",
+    "unit_tb": "TB"
+  }
+}

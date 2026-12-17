@@ -1,0 +1,26 @@
+{
+  "fr": {
+    "netc_detail": "Les paramètres réseau de Windows reviennent à leurs valeurs par défaut. Les applications qui ajoutent une couche réseau (VPN, antivirus, proxy) peuvent perdre la connectivité jusqu’au redémarrage du PC. Le nettoyage et la vidange du cache DNS sont effectués dans tous les cas.",
+    "netc_go": "Réinitialiser Winsock",
+    "netc_msg": "Cette action réinitialise aussi le catalogue Winsock.",
+    "netc_title": "Réinitialiser la pile réseau ?"
+  },
+  "de": {
+    "netc_detail": "Die Windows-Netzwerkeinstellungen kehren auf ihre Standardwerte zurück. Anwendungen mit eigener Netzwerkschicht (VPN, Antivirus, Proxy) können die Verbindung verlieren, bis der PC neu gestartet wird. Bereinigung und DNS-Flush werden in jedem Fall ausgeführt.",
+    "netc_go": "Winsock zurücksetzen",
+    "netc_msg": "Diese Aktion setzt auch den Winsock-Katalog zurück.",
+    "netc_title": "Netzwerkstack zurücksetzen?"
+  },
+  "es": {
+    "netc_detail": "La configuración de red de Windows vuelve a sus valores predeterminados. Las aplicaciones que añaden una capa de red (VPN, antivirus, proxy) pueden perder la conectividad hasta que se reinicie el PC. La limpieza y el vaciado del caché DNS se ejecutan de todos modos.",
+    "netc_go": "Restablecer Winsock",
+    "netc_msg": "Esta acción también restablece el catálogo Winsock.",
+    "netc_title": "¿Restablecer la pila de red?"
+  },
+  "uk": {
+    "netc_detail": "Налаштування мережі Windows повертаються до типових. Програми, які додають мережевий шар (VPN, антивірус, проксі), можуть втратити з’єднання до перезавантаження комп’ютера. Очищення та скидання кешу DNS виконуються в будь-якому разі.",
+    "netc_go": "Скинути Winsock",
+    "netc_msg": "Ця дія також скидає каталог Winsock.",
+    "netc_title": "Скинути мережевий стек?"
+  }
+}

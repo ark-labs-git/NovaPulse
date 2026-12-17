@@ -1,0 +1,82 @@
+{
+  "fr": {
+    "set_quick_panel_desc": "Afficher le panneau rapide flottant au-dessus de toutes les fenêtres, même quand NovaPulse est masqué",
+    "win_hide": "Masquer en arrière-plan",
+    "tray_background_note": "NovaPulse continue de fonctionner en arrière-plan. Rouvrez-le depuis la zone de notification."
+  },
+  "de": {
+    "set_quick_panel_desc": "Das schwebende Schnellpanel über allen Fenstern anzeigen, auch wenn NovaPulse ausgeblendet ist",
+    "win_hide": "In den Hintergrund ausblenden",
+    "tray_background_note": "NovaPulse läuft im Hintergrund weiter. Öffnen Sie es über den Infobereich erneut."
+  },
+  "es": {
+    "set_quick_panel_desc": "Mostrar el panel rápido flotante sobre todas las ventanas, incluso cuando NovaPulse está oculto",
+    "win_hide": "Ocultar en segundo plano",
+    "tray_background_note": "NovaPulse sigue ejecutándose en segundo plano. Vuelve a abrirlo desde el área de notificación."
+  },
+  "it": {
+    "set_quick_panel_desc": "Mostra il pannello rapido flottante sopra tutte le finestre, anche quando NovaPulse è nascosto",
+    "win_hide": "Nascondi in background",
+    "tray_background_note": "NovaPulse continua a funzionare in background. Riaprilo dall'area di notifica."
+  },
+  "pt": {
+    "set_quick_panel_desc": "Mostrar o painel rápido flutuante sobre todas as janelas, mesmo com o NovaPulse oculto",
+    "win_hide": "Ocultar em segundo plano",
+    "tray_background_note": "O NovaPulse continua em execução em segundo plano. Reabra-o na área de notificação."
+  },
+  "nl": {
+    "set_quick_panel_desc": "Het zwevende snelpaneel boven alle vensters tonen, ook wanneer NovaPulse verborgen is",
+    "win_hide": "Naar achtergrond verbergen",
+    "tray_background_note": "NovaPulse blijft op de achtergrond draaien. Open het opnieuw via het systeemvak."
+  },
+  "pl": {
+    "set_quick_panel_desc": "Pokazuj pływający panel szybki nad wszystkimi oknami, nawet gdy NovaPulse jest ukryty",
+    "win_hide": "Ukryj w tle",
+    "tray_background_note": "NovaPulse działa dalej w tle. Otwórz go ponownie z obszaru powiadomień."
+  },
+  "tr": {
+    "set_quick_panel_desc": "NovaPulse gizliyken bile yüzen hızlı paneli tüm pencerelerin üzerinde göster",
+    "win_hide": "Arka plana gizle",
+    "tray_background_note": "NovaPulse arka planda çalışmaya devam eder. Bildirim alanından yeniden açın."
+  },
+  "ru": {
+    "set_quick_panel_desc": "Показывать плавающую быструю панель поверх всех окон, даже когда NovaPulse скрыт",
+    "win_hide": "Скрыть в фон",
+    "tray_background_note": "NovaPulse продолжает работать в фоне. Откройте его снова из области уведомлений."
+  },
+  "uk": {
+    "set_quick_panel_desc": "Показувати плаваючу швидку панель поверх усіх вікон, навіть коли NovaPulse приховано",
+    "win_hide": "Сховати у фон",
+    "tray_background_note": "NovaPulse продовжує працювати у фоні. Відкрийте його знову з області сповіщень."
+  },
+  "ar": {
+    "set_quick_panel_desc": "إظهار اللوحة السريعة العائمة فوق كل النوافذ حتى عندما يكون NovaPulse مخفيًا",
+    "win_hide": "إخفاء إلى الخلفية",
+    "tray_background_note": "يواصل NovaPulse العمل في الخلفية. أعد فتحه من منطقة الإشعارات."
+  },
+  "hi": {
+    "set_quick_panel_desc": "NovaPulse छिपा होने पर भी तैरता त्वरित पैनल सभी विंडो के ऊपर दिखाएँ",
+    "win_hide": "पृष्ठभूमि में छिपाएँ",
+    "tray_background_note": "NovaPulse पृष्ठभूमि में चलता रहता है। इसे सूचना क्षेत्र से फिर से खोलें।"
+  },
+  "ja": {
+    "set_quick_panel_desc": "NovaPulse が非表示のときも、フローティングクイックパネルをすべてのウィンドウの上に表示します",
+    "win_hide": "バックグラウンドに隠す",
+    "tray_background_note": "NovaPulse はバックグラウンドで動作を続けます。通知領域から再度開けます。"
+  },
+  "ko": {
+    "set_quick_panel_desc": "NovaPulse가 숨겨져 있어도 떠 있는 빠른 패널을 모든 창 위에 표시합니다",
+    "win_hide": "백그라운드로 숨기기",
+    "tray_background_note": "NovaPulse는 백그라운드에서 계속 실행됩니다. 알림 영역에서 다시 열 수 있습니다."
+  },
+  "zh": {
+    "set_quick_panel_desc": "即使 NovaPulse 已隐藏，也在所有窗口上方显示浮动快捷面板",
+    "win_hide": "隐藏到后台",
+    "tray_background_note": "NovaPulse 将在后台继续运行。可从通知区域重新打开。"
+  },
+  "sv": {
+    "set_quick_panel_desc": "Visa den flytande snabbpanelen ovanför alla fönster, även när NovaPulse är dolt",
+    "win_hide": "Dölj i bakgrunden",
+    "tray_background_note": "NovaPulse fortsätter köras i bakgrunden. Öppna det igen från meddelandeområdet."
+  }
+}
