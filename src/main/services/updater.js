@@ -1,13 +1,13 @@
 'use strict';
 
 const { app } = require('electron');
-const { autoUpdater } = require('electron-updater');
 const { mt } = require('../i18n');
 
 const UPDATE_CHECK_INTERVAL = 6 * 60 * 60 * 1000;
 
 let updaterInitialized = false;
 let updateDownloaded = false;
+let autoUpdater = null;
 let notificationHandler = () => {};
 let lastAvailableNotification = '';
 let lastReadyNotification = '';
@@ -53,6 +53,7 @@ function initializeAutoUpdater(sendNotification) {
   if (updaterInitialized) return true;
   if (!app || !app.isPackaged) return false;
 
+  ({ autoUpdater } = require('electron-updater'));
   autoUpdater.autoDownload = true;
   autoUpdater.autoInstallOnAppQuit = false;
   autoUpdater.autoRunAppAfterInstall = true;

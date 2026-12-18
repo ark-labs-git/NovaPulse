@@ -4,6 +4,11 @@ All notable changes to NovaPulse PC are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+- Defer loading the Electron updater until a packaged app starts, so Node.js checks can import the update service.
+
 ## [1.0.2] - 2026-12-18
 
 ### Fixed

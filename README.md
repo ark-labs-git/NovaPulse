@@ -140,6 +140,7 @@ For more release details, see [Release process](docs/RELEASING.md).
 - Preserve the safety behavior above and existing user settings unless the owner asks for a change.
 - Keep user-facing text professional and understandable. English is the repository's primary documentation language; preserve all supported translations when changing localized interface text.
 - Keep application code, package version, changelog, and installer metadata consistent.
+- The update service also exposes version comparison to Node.js checks. Keep Electron updater initialization inside the packaged app startup path.
 - Do not commit credentials, private user data, local build output, or generated user-specific files.
 - Ask the owner before publishing an application release. A pushed source commit is not the same thing as a published app update.
 
