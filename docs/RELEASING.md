@@ -21,7 +21,7 @@ The repository README links directly to the latest NovaPulse-Windows-Setup.exe. 
 
 Packaged Windows builds check for updates on startup and every six hours while online. They download the latest published release in the background. The installer is applied when NovaPulse quits, then the app restarts.
 
-Installations created before the updater was added need one manual upgrade to the updater-enabled installer. After that, approved releases update automatically. macOS auto-updates require Apple code signing and are not enabled while the macOS version is in development. Linux distribution builds are also still in development.
+Version 1.0.1 contains a JavaScript syntax error in the updater module, so it can crash before the updater starts. Affected installations must download and run the 1.0.2 installer manually once. Later updates can then use the in-app updater. macOS auto-updates require Apple code signing and are not enabled while the macOS version is in development. Linux distribution builds are also still in development.
 
 ## Build locally
 
@@ -33,5 +33,6 @@ The installer is written to dist/NovaPulse-Windows-Setup.exe.
 
 - Keep the GitHub repository public so installed apps can read public Releases without a user token.
 - The GitHub Actions release workflow needs only the repository's built-in GITHUB_TOKEN permission to publish Releases.
+- The release workflow runs `npm install` and commits an updated `package-lock.json` to `main` before building when the lockfile needs synchronization.
 - The installer is currently unsigned; Windows SmartScreen may show a warning until a code-signing certificate is configured.
 - Do not claim macOS, Linux, Android, or iOS versions are available until their releases are built and published.

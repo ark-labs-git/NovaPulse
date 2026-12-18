@@ -95,9 +95,7 @@ function unavailableResult() {
 function formatReleaseNotes(releaseNotes) {
   if (typeof releaseNotes === 'string') return releaseNotes;
   if (Array.isArray(releaseNotes)) {
-    return releaseNotes.map(item => item && item.note ? item.note : '').filter(Boolean).join('
-
-');
+    return releaseNotes.map(item => item && item.note ? item.note : '').filter(Boolean).join('\n\n');
   }
   return '';
 }

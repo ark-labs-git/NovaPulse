@@ -4,6 +4,12 @@ All notable changes to NovaPulse PC are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.2] - 2026-12-18
+
+### Fixed
+- Fixed a JavaScript syntax error in the update service that prevented version 1.0.1 from starting.
+- Restored startup update checks and the app's ability to install later releases.
+
 ## [1.0.1] - 2026-12-17
 
 ### Added
