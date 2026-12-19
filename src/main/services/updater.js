@@ -1,7 +1,5 @@
 'use strict';
 
-const { app } = require('electron');
-const { autoUpdater } = require('electron-updater');
 const { mt } = require('../i18n');
 
 const UPDATE_CHECK_INTERVAL = 6 * 60 * 60 * 1000;
@@ -11,9 +9,30 @@ let updateDownloaded = false;
 let notificationHandler = () => {};
 let lastAvailableNotification = '';
 let lastReadyNotification = '';
+let electronApp = null;
+let autoUpdater = null;
+
+function getElectronApp() {
+  if (electronApp) return electronApp;
+  try {
+    const electron = require('electron');
+    electronApp = electron && electron.app ? electron.app : null;
+  } catch {
+    electronApp = null;
+  }
+  return electronApp;
+}
+
+function getAutoUpdater() {
+  if (autoUpdater) return autoUpdater;
+  const updaterModule = require('electron-updater');
+  autoUpdater = updaterModule.autoUpdater;
+  return autoUpdater;
+}
 
 function getCurrentVersion() {
-  return app ? app.getVersion() : '1.0.0';
+  const app = getElectronApp();
+  return app && typeof app.getVersion === 'function' ? app.getVersion() : '1.0.0';
 }
 
 function compareVersions(a, b) {
@@ -51,26 +70,28 @@ function notifyUpdate(kind, info) {
 function initializeAutoUpdater(sendNotification) {
   if (typeof sendNotification === 'function') notificationHandler = sendNotification;
   if (updaterInitialized) return true;
+  const app = getElectronApp();
   if (!app || !app.isPackaged) return false;
+  const updater = getAutoUpdater();
 
-  autoUpdater.autoDownload = true;
-  autoUpdater.autoInstallOnAppQuit = false;
-  autoUpdater.autoRunAppAfterInstall = true;
-  autoUpdater.allowPrerelease = false;
-  autoUpdater.allowDowngrade = false;
-  autoUpdater.disableWebInstaller = true;
+  updater.autoDownload = true;
+  updater.autoInstallOnAppQuit = false;
+  updater.autoRunAppAfterInstall = true;
+  updater.allowPrerelease = false;
+  updater.allowDowngrade = false;
+  updater.disableWebInstaller = true;
   // Public GitHub assets may redirect to a CDN; send no app headers there.
-  autoUpdater.crossOriginHeaders = () => [];
+  updater.crossOriginHeaders = () => [];
 
-  autoUpdater.on('update-available', (info) => notifyUpdate('available', info));
-  autoUpdater.on('update-downloaded', (info) => {
+  updater.on('update-available', (info) => notifyUpdate('available', info));
+  updater.on('update-downloaded', (info) => {
     updateDownloaded = true;
     notifyUpdate('ready', info);
   });
-  autoUpdater.on('update-cancelled', () => {
+  updater.on('update-cancelled', () => {
     updateDownloaded = false;
   });
-  autoUpdater.on('error', (error) => {
+  updater.on('error', (error) => {
     console.warn('[updater] update check/download failed:', error.message);
   });
 
@@ -104,7 +125,7 @@ async function checkForUpdates() {
   if (!initializeAutoUpdater()) return unavailableResult();
 
   try {
-    const result = await autoUpdater.checkForUpdates();
+    const result = await getAutoUpdater().checkForUpdates();
     if (!result || !result.updateInfo) return unavailableResult();
 
     const latestVersion = result.updateInfo.version || getCurrentVersion();
@@ -137,8 +158,9 @@ function isUpdateDownloaded() {
 }
 
 function installDownloadedUpdate() {
+  const app = getElectronApp();
   if (!app || !app.isPackaged || !updateDownloaded) return false;
-  autoUpdater.quitAndInstall(true, true);
+  getAutoUpdater().quitAndInstall(true, true);
   return true;
 }
 

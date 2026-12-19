@@ -13,6 +13,7 @@
   // "NovaPulse%20PC%20Setup%201.0.0.exe").
   var DOWNLOAD_URL = "https://github.com/ark-labs-git/NovaPulse/releases/latest/download/NovaPulse-Windows-Setup.exe";
   var DOWNLOAD_FILENAME = "NovaPulse-Windows-Setup.exe";
+  var APP_VERSION = "1.0.2";
 
   var LANG_LIST = [
     { code: "en", native: "English" },
@@ -41,7 +42,7 @@
       desc: "A free optimizer and benchmark for Windows. Clean the clutter, measure your hardware and get clear, actionable advice in one calm dashboard.",
       download: "Download for Windows",
       downloadNotice: "Your download should begin in a moment. When it finishes, open NovaPulse PC Setup from your browser's downloads to start installation.",
-      meta: "Version 1.0.0 · Windows 10/11 · 64-bit",
+      meta: "Version 1.0.2 · Windows 10/11 · 64-bit",
       lang: "Display language",
       detect: "Detected from your browser:",
       req: "System requirements",
@@ -72,7 +73,7 @@
       desc: "Un optimiseur et un benchmark gratuits pour Windows. Nettoyez l'inutile, mesurez votre matériel et recevez des conseils clairs dans un tableau de bord apaisé.",
       download: "Télécharger pour Windows",
       downloadNotice: "Le téléchargement démarre dans un instant. Une fois terminé, ouvrez NovaPulse PC Setup depuis les téléchargements de votre navigateur pour lancer l'installation.",
-      meta: "Version 1.0.0 · Windows 10/11 · 64 bits",
+      meta: "Version 1.0.2 · Windows 10/11 · 64 bits",
       lang: "Langue d'affichage",
       detect: "Détectée depuis votre navigateur :",
       req: "Configuration requise",
@@ -636,6 +637,13 @@
     for (var i = 0; i < nodes.length; i++) {
       var key = nodes[i].getAttribute("data-i18n");
       if (dict[key]) nodes[i].textContent = dict[key];
+    }
+
+    var metaNode = document.getElementById("download-meta");
+    if (metaNode) {
+      metaNode.textContent = code === "fr"
+        ? "Version " + APP_VERSION + " · Windows 10/11 · 64 bits"
+        : "Version " + APP_VERSION + " · Windows 10/11 · 64-bit";
     }
 
     if (downloadStatus && !downloadStatus.hidden) {

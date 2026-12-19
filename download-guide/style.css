@@ -317,6 +317,39 @@ main {
   display: none;
 }
 
+.trust-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: -32px 0 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: rgba(16, 16, 20, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.trust-strip div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 18px 20px;
+  border-right: 1px solid var(--border);
+}
+
+.trust-strip div:last-child {
+  border-right: 0;
+}
+
+.trust-strip strong {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.trust-strip span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
 .btn-download:focus-visible,
 summary:focus-visible,
 .select-wrap select:focus-visible {
@@ -640,6 +673,30 @@ details p {
   max-width: 62ch;
 }
 
+.cta-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  margin: 20px 0;
+  padding: 38px 42px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #17171d, #0d0d11 68%);
+}
+
+.cta-card h2 {
+  max-width: 18ch;
+  margin-top: 14px;
+  font-size: clamp(26px, 4vw, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.cta-card .eyebrow {
+  margin-bottom: 0;
+}
+
 /* Footer ------------------------------------------------------------------ */
 .footer {
   width: 100%;
@@ -663,6 +720,21 @@ details p {
   gap: 10px;
   color: var(--text);
   font-size: 14px;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.footer-links a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--text);
 }
 
 /* RTL --------------------------------------------------------------------- */
@@ -726,6 +798,28 @@ html[dir="rtl"] .select-wrap select {
 
   .grid-two {
     grid-template-columns: 1fr;
+  }
+
+  .trust-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .trust-strip div:nth-child(2) {
+    border-right: 0;
+  }
+
+  .trust-strip div:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cta-card {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 30px 22px;
+  }
+
+  .cta-card .btn-download {
+    width: 100%;
   }
 
   .card,
