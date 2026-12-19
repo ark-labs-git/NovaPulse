@@ -1,4 +1,3 @@
-const { Notification } = require('electron');
 const { execFile } = require('child_process');
 const si = require('systeminformation');
 const { mt } = require('../i18n');
@@ -86,8 +85,13 @@ function alert(key, title, body) {
   if (now - last < ALERT_COOLDOWN_MINUTES * 60 * 1000) return false;
   lastAlertAt.set(key, now);
 
-  if (Notification.isSupported()) {
-    new Notification({ title, body, icon: ICON_PATH, silent: false }).show();
+  try {
+    const { Notification } = require('electron');
+    if (Notification && Notification.isSupported()) {
+      new Notification({ title, body, icon: ICON_PATH, silent: false }).show();
+    }
+  } catch {
+    // Notifications are unavailable outside the Electron runtime.
   }
   return true;
 }

@@ -38,8 +38,15 @@ function runExecutable(file, args, timeout = 8000) {
 }
 
 function isInside(root, target) {
-  const rel = path.relative(path.resolve(root), path.resolve(target));
-  return rel !== '' && !rel.startsWith('..' + path.sep) && rel !== '..' && !path.isAbsolute(rel);
+  const windowsPath = /^[A-Za-z]:[\\/]/.test(root) || /^\\\\/.test(root);
+  const pathImpl = windowsPath ? path.win32 : path;
+  const resolvedRoot = windowsPath ? pathImpl.resolve(root) : pathImpl.resolve(root);
+  const resolvedTarget = windowsPath ? pathImpl.resolve(target) : pathImpl.resolve(target);
+  const rel = pathImpl.relative(resolvedRoot, resolvedTarget);
+  return rel !== ''
+    && !rel.startsWith('..' + pathImpl.sep)
+    && rel !== '..'
+    && !pathImpl.isAbsolute(rel);
 }
 
 /**
