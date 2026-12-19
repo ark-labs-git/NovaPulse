@@ -4,7 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#050507" />
-  <meta name="description" content="Download and install NovaPulse PC — a free Windows optimizer and benchmark. Automatic language detection, 17 languages." />
+  <meta name="description" content="Diagnose, benchmark and safely maintain your Windows PC with NovaPulse PC. Free download for Windows 10 and 11." />
+  <meta property="og:title" content="NovaPulse PC - Diagnose and optimize Windows" />
+  <meta property="og:description" content="Hardware diagnostics, safe cleanup and clear maintenance advice for Windows." />
+  <meta property="og:type" content="website" />
   <title>NovaPulse PC — Download &amp; Install</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -40,11 +43,11 @@
         <p class="desc" data-i18n="desc">A free optimizer and benchmark for Windows. Clean the clutter, measure your hardware and get clear, actionable advice in one calm dashboard.</p>
 
         <div class="hero-actions">
-          <a class="btn-download" id="download-btn" href="../dist/NovaPulse%20PC%20Setup%201.0.0.exe" download="NovaPulse PC Setup 1.0.0.exe" aria-describedby="download-meta">
+          <a class="btn-download" id="download-btn" href="https://github.com/ark-labs-git/NovaPulse/releases/latest/download/NovaPulse-Windows-Setup.exe" download="NovaPulse-Windows-Setup.exe" aria-describedby="download-meta">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" /></svg>
             <span data-i18n="download">Download for Windows</span>
           </a>
-          <span class="meta" id="download-meta" data-i18n="meta">Version 1.0.0 · Windows 10/11 · 64-bit</span>
+          <span class="meta" id="download-meta" data-i18n="meta">Version 1.0.2 · Windows 10/11 · 64-bit</span>
           <p class="download-status" id="download-status" role="status" aria-live="polite" hidden></p>
         </div>
 
@@ -64,6 +67,13 @@
         </div>
         <div class="scanline"></div>
       </div>
+    </section>
+
+    <section class="trust-strip" aria-label="NovaPulse highlights">
+      <div><strong>No account</strong><span>required</span></div>
+      <div><strong>Local-first</strong><span>core diagnostics</span></div>
+      <div><strong>Read-only</strong><span>driver checks</span></div>
+      <div><strong>Safety limits</strong><span>for cleanup actions</span></div>
     </section>
 
     <section class="grid-two">
@@ -140,12 +150,36 @@
         <summary data-i18n="shortcutQ">Will the setup add icons to my desktop?</summary>
         <p data-i18n="shortcutA">It adds one NovaPulse PC shortcut to the desktop. The app also appears in the Start menu.</p>
       </details>
+      <details>
+        <summary>Does NovaPulse delete personal browser files?</summary>
+        <p>No. Passwords, bookmarks and browser profiles are not cleanup targets. Temporary cache cleanup keeps files newer than 24 hours.</p>
+      </details>
+      <details>
+        <summary>Why might Windows show a security warning?</summary>
+        <p>Current installers are unsigned until a code-signing certificate is available. Open the release page and verify the expected NovaPulse asset before installing.</p>
+      </details>
+    </section>
+
+    <section class="cta-card">
+      <div>
+        <span class="eyebrow">AVAILABLE FOR WINDOWS</span>
+        <h2>Understand your PC. Improve it safely.</h2>
+      </div>
+      <a class="btn-download" href="https://github.com/ark-labs-git/NovaPulse/releases/latest/download/NovaPulse-Windows-Setup.exe" download="NovaPulse-Windows-Setup.exe">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" /></svg>
+        <span data-i18n="download">Download for Windows</span>
+      </a>
     </section>
   </main>
 
   <footer class="footer">
     <span class="brand-mini"><span class="brand-mark small">N</span> NOVA<span>PULSE</span></span>
     <p data-i18n="footer">NovaPulse PC — built for Windows. © 2026 NovaPulse.</p>
+    <nav class="footer-links" aria-label="NovaPulse links">
+      <a href="https://github.com/ark-labs-git/NovaPulse/blob/main/PRIVACY.md">Privacy</a>
+      <a href="https://github.com/ark-labs-git/NovaPulse/releases">Releases</a>
+      <a href="https://github.com/ark-labs-git/NovaPulse/issues">Report an issue</a>
+    </nav>
   </footer>
 
   <script src="guide.js"></script>
