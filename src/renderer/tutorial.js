@@ -19,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
   add('home', '#btn-toggle-turbo', 'tutorial_turbo_title', 'tutorial_turbo_desc');
   add('home', '.live-gauges-grid', 'tutorial_metrics_title', 'tutorial_metrics_desc');
   add('home', '.reco-panel', 'home_reco_title', 'home_reco_sub');
+  add('performance', '.performance-card', 'nav_performance', 'performance_intro');
   add('hardware', '.panel-header', 'tutorial_hardware_title', 'tutorial_hardware_desc');
   add('hardware', '#btn-run-benchmark', 'hw_bench', 'tutorial_benchmark_desc');
   add('hardware', '#btn-export-specs', 'hw_export', 'tutorial_export_desc');
@@ -128,6 +129,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const previousRect = target && !highlight.hidden ? highlight.getBoundingClientRect() : null;
     while (index >= 0 && index < steps.length) {
       const step = steps[index];
+      if (document.body.dataset.experience === 'simple' && step.tab === 'tab-tools') {
+        index += direction;
+        continue;
+      }
       navigate(step.tab);
       target = document.querySelector('#' + step.tab + ' ' + step.selector);
       for (let parent = target?.parentElement; parent; parent = parent.parentElement) {
@@ -215,11 +220,13 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('scroll', schedulePlace, true);
   function offerFirstRun() {
     if (document.hidden || document.body.classList.contains('startup-loading')) return;
+    if (window.NovaExperience && !window.NovaExperience.isChosen()) return;
     try { if (localStorage.getItem(storageKey)) return; } catch { return; }
     start();
   }
   setTimeout(offerFirstRun, 1500);
   document.addEventListener('novapulse:ready', offerFirstRun);
+  document.addEventListener('novapulse:profile-chosen', offerFirstRun);
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) setTimeout(offerFirstRun, 500);
   });

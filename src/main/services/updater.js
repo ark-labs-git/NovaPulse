@@ -11,6 +11,18 @@ let autoUpdater = null;
 let notificationHandler = () => {};
 let lastAvailableNotification = '';
 let lastReadyNotification = '';
+let checkInFlight = null;
+let progressHandler = () => {};
+let downloadState = { phase: 'idle' };
+
+function setUpdateProgressHandler(handler) {
+  if (typeof handler === 'function') progressHandler = handler;
+}
+
+function publishProgress(state) {
+  downloadState = state;
+  try { progressHandler(state); } catch { /* The window may have closed. */ }
+}
 
 function getCurrentVersion() {
   return app ? app.getVersion() : '1.0.0';
@@ -63,15 +75,23 @@ function initializeAutoUpdater(sendNotification) {
   // Public GitHub assets may redirect to a CDN; send no app headers there.
   autoUpdater.crossOriginHeaders = () => [];
 
-  autoUpdater.on('update-available', (info) => notifyUpdate('available', info));
+  autoUpdater.on('update-available', (info) => {
+    publishProgress({ phase: 'downloading', version: info.version, percent: 0 });
+    notifyUpdate('available', info);
+  });
+  autoUpdater.on('download-progress', (progress) => {
+    publishProgress({ phase: 'downloading', version: downloadState.version, percent: Math.round(progress.percent) });
+  });
   autoUpdater.on('update-downloaded', (info) => {
     updateDownloaded = true;
+    publishProgress({ phase: 'ready', version: info.version, percent: 100 });
     notifyUpdate('ready', info);
   });
   autoUpdater.on('update-cancelled', () => {
     updateDownloaded = false;
   });
   autoUpdater.on('error', (error) => {
+    if (!updateDownloaded) publishProgress({ phase: 'failed' });
     console.warn('[updater] update check/download failed:', error.message);
   });
 
@@ -101,7 +121,7 @@ function formatReleaseNotes(releaseNotes) {
   return '';
 }
 
-async function checkForUpdates() {
+async function performUpdateCheck() {
   if (!initializeAutoUpdater()) return unavailableResult();
 
   try {
@@ -128,6 +148,19 @@ async function checkForUpdates() {
   }
 }
 
+function checkForUpdates() {
+  if (['downloading', 'ready'].includes(downloadState.phase)) {
+    return Promise.resolve({
+      success: true, hasUpdate: true, currentVersion: getCurrentVersion(),
+      latestVersion: downloadState.version
+    });
+  }
+  if (!checkInFlight) {
+    checkInFlight = performUpdateCheck().finally(() => { checkInFlight = null; });
+  }
+  return checkInFlight;
+}
+
 async function checkForUpdatesWithNotify(sendNotification) {
   initializeAutoUpdater(sendNotification);
   return checkForUpdates();
@@ -149,5 +182,7 @@ module.exports = {
   compareVersions,
   isUpdateDownloaded,
   installDownloadedUpdate,
-  UPDATE_CHECK_INTERVAL
+  UPDATE_CHECK_INTERVAL,
+  setUpdateProgressHandler,
+  getUpdateDownloadState: () => downloadState
 };

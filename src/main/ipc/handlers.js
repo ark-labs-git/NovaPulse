@@ -84,7 +84,7 @@ const { runFullHealthCheck } = require('../services/health-check');
 const gaming = require('../services/gaming');
 const { testGamingNetwork } = require('../services/network-gaming');
 const { mt, setLang, resolveLang, langLabel, getLang, BASE_LANG } = require('../i18n');
-const { checkForUpdates } = require('../services/updater');
+const { checkForUpdates, getUpdateDownloadState } = require('../services/updater');
 const { getAccountInfo } = require('../services/utils');
 const { ICON_PATH } = require('../services/desktop-integration');
 
@@ -120,6 +120,28 @@ function handleAutomationEvent(event) {
 }
 
 function registerAll(mainWin) {
+  ipcMain.handle('app:get-version', () => app.getVersion());
+  ipcMain.handle('updater:state', () => getUpdateDownloadState());
+  ipcMain.handle('updater:install', () => {
+    if (getUpdateDownloadState().phase !== 'ready') return false;
+    app.quit();
+    return true;
+  });
+  ipcMain.handle('report:save-pdf', async (event) => {
+    try {
+      const win = BrowserWindow.fromWebContents(event.sender);
+      const result = await dialog.showSaveDialog(win, {
+        defaultPath: path.join(app.getPath('documents'), 'NovaPulse-Report.pdf'),
+        filters: [{ name: 'PDF', extensions: ['pdf'] }]
+      });
+      if (result.canceled || !result.filePath) return { status: 'cancelled' };
+      const pdf = await event.sender.printToPDF({ printBackground: true, pageSize: 'A4' });
+      await fs.writeFile(result.filePath, pdf);
+      return { status: 'saved' };
+    } catch {
+      return { status: 'failed' };
+    }
+  });
   ipcMain.handle('feedback:open-draft', async (_event, draft) => {
     const { buildFeedbackDraft } = require('../services/feedback-draft');
     const result = buildFeedbackDraft(draft, app.getVersion());

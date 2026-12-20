@@ -1,11 +1,12 @@
 ﻿const { app, BrowserWindow, Notification, Tray, Menu, globalShortcut } = require('electron');
 const path = require('path');
+const { nativeImage } = require('electron');
 const fs = require('fs');
 
 // Match the AppUserModelID embedded in the installed Start Menu shortcut.
 if (process.platform === 'win32') app.setAppUserModelId('com.novapulse.pc');
 const { registerAll } = require('./ipc/handlers');
-const { checkForUpdatesWithNotify, isUpdateDownloaded, installDownloadedUpdate, UPDATE_CHECK_INTERVAL } = require('./services/updater');
+const { checkForUpdatesWithNotify, isUpdateDownloaded, installDownloadedUpdate, UPDATE_CHECK_INTERVAL, setUpdateProgressHandler } = require('./services/updater');
 const { getSettings, setSetting, toggleStartup, addLogEntry } = require('./services/settings');
 const {
   getWatchdogStatus,
@@ -141,7 +142,9 @@ function refreshTray() {
 function createTray() {
   try {
     if (!fs.existsSync(ICON_PATH)) return;
-    tray = new Tray(ICON_PATH);
+    const image = nativeImage.createFromPath(ICON_PATH);
+    if (image.isEmpty()) throw new Error('Empty tray icon');
+    tray = new Tray(image.resize({ width: 16, height: 16 }));
     tray.on('click', showMainWindow);
     tray.on('double-click', showMainWindow);
     refreshTray();
@@ -233,6 +236,9 @@ function createWindow() {
 
 function startPeriodicUpdateCheck() {
   if (updateCheckInterval) clearInterval(updateCheckInterval);
+  setUpdateProgressHandler((state) => {
+    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('updater:progress', state);
+  });
 
   const sendUpdateNotification = (notification) => {
     const windowVisible = mainWindow && !mainWindow.isDestroyed() && mainWindow.isVisible();

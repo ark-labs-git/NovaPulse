@@ -397,6 +397,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // applyI18n only covers the static markup, so the dynamic regions have to be
     // rebuilt: settings toggles, counters, tables and tool panels.
     refreshDynamicRegions();
+    document.dispatchEvent(new Event('novapulse:language-changed'));
   }
 
   function refreshDynamicRegions() {
@@ -1342,6 +1343,7 @@ function renderLauncherResults(state) {
   navButtons.forEach(btn => {
     btn.addEventListener('click', () => {
       const target = btn.getAttribute('data-tab');
+      if (target === 'tab-tools' && document.body.dataset.experience === 'simple') return;
       navButtons.forEach(b => b.classList.remove('active'));
       viewPanes.forEach(p => p.classList.remove('active'));
 
@@ -1879,6 +1881,46 @@ function renderLauncherResults(state) {
   // -------------------------------------------------------------
   // 4. CARTE DE SCORE PNG (SANS EMOJI)
   // -------------------------------------------------------------
+  document.getElementById('btn-export-pdf')?.addEventListener('click', async () => {
+    const report = document.getElementById('pdf-report');
+    const button = document.getElementById('btn-export-pdf');
+    button.disabled = true;
+    try {
+      if (!globalHardwareInfo) await loadHardware();
+      if (!globalHardwareInfo) throw new Error('No hardware data');
+      const { scores, specs } = globalHardwareInfo;
+      report.replaceChildren();
+      const append = (tag, text, parent = report) => {
+        const element = document.createElement(tag);
+        element.textContent = text;
+        parent.appendChild(element);
+        return element;
+      };
+      append('h1', t('pdf_title'));
+      append('p', new Date().toLocaleString(window.NovaI18n?.localeTag()));
+      const list = append('dl', '');
+      for (const [label, value] of [
+        [t('home_score_eyebrow'), scores.global + '/100'],
+        [t('home_cpu'), specs.cpu?.name],
+        [t('card_tile_gpu'), specs.gpu?.primary?.name],
+        [t('home_ram'), specs.ram?.totalFormatted],
+        [t('system_word'), specs.os?.name]
+      ]) {
+        append('dt', label, list);
+        append('dd', value || '—', list);
+      }
+      append('p', localizedScoreSummary(scores));
+      const result = await window.api.savePdfReport();
+      if (result.status === 'saved') showToast(t('pdf_saved'));
+      else if (result.status !== 'cancelled') showToast(t('pdf_failed'));
+    } catch {
+      showToast(t('pdf_failed'));
+    } finally {
+      report.replaceChildren();
+      button.disabled = false;
+    }
+  });
+
   document.getElementById('btn-share-card')?.addEventListener('click', async () => {
     if (!globalHardwareInfo) {
       showToast(t('loading_data'));
@@ -4583,7 +4625,37 @@ function renderLauncherResults(state) {
 
   document.getElementById('btn-refresh-logs')?.addEventListener('click', loadSettings);
 
+  const updateStatus = document.getElementById('update-status-text');
+  const updateNotes = document.getElementById('update-notes');
+  const updateProgress = document.querySelector('.update-progress');
+  const installUpdateButton = document.getElementById('btn-install-update');
+  function displayUpdateState(state) {
+    if (!state || state.phase === 'idle') return;
+    updateProgress.hidden = !['downloading', 'ready'].includes(state.phase);
+    installUpdateButton.hidden = state.phase !== 'ready';
+    document.getElementById('update-download-progress').value = state.percent || 0;
+    if (state.phase === 'downloading') {
+      updateNotes.textContent = t('update_progress', { version: state.version, percent: state.percent });
+    } else if (state.phase === 'ready') {
+      updateNotes.textContent = t('upd_body_ready', { version: state.version });
+    } else if (state.phase === 'failed') {
+      updateNotes.textContent = t('appver_check_error');
+    }
+  }
+  window.api.getAppVersion().then(version => {
+    updateStatus.dataset.i18n = 'set_version_current';
+    updateStatus.dataset.i18nArgs = JSON.stringify({ version });
+    updateStatus.textContent = t('set_version_current', { version });
+  }).catch(() => {});
+  window.api.onUpdateProgress(displayUpdateState);
+  document.addEventListener('novapulse:language-changed', () => {
+    window.api.getUpdateState().then(displayUpdateState).catch(() => {});
+  });
+  window.api.getUpdateState().then(displayUpdateState).catch(() => {});
+  installUpdateButton.addEventListener('click', () => window.api.installUpdate());
   document.getElementById('btn-check-update')?.addEventListener('click', async () => {
+    const button = document.getElementById('btn-check-update');
+    button.disabled = true;
     try {
       const res = await window.api.checkForUpdates();
       const statusText = document.getElementById('update-status-text');
@@ -4593,6 +4665,8 @@ function renderLauncherResults(state) {
           notes.textContent = t('appver_note_unavailable');
           showToast(t('appver_note_unavailable'));
         } else {
+          statusText.dataset.i18n = 'appver_status';
+          statusText.dataset.i18nArgs = JSON.stringify({ current: res.currentVersion, latest: res.latestVersion });
           statusText.textContent = t('appver_status', { current: res.currentVersion, latest: res.latestVersion });
           if (res.hasUpdate) {
             notes.textContent = t('appver_note_available', { version: res.latestVersion });
@@ -4610,6 +4684,9 @@ function renderLauncherResults(state) {
       }
     } catch {
       showToast(t('appver_check_error'));
+    } finally {
+      button.disabled = false;
+      window.api.getUpdateState().then(displayUpdateState).catch(() => {});
     }
   });
 

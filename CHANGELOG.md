@@ -4,6 +4,18 @@ All notable changes to NovaPulse PC are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.4] - 2026-12-20
+
+### Added
+- Added simple and advanced interface profiles, a first-run profile choice, text sizing, high contrast and dashboard customization.
+- Added local CPU and memory history with selectable periods and a PDF hardware report.
+- Added subtle panel transitions with reduced-motion support.
+- Added download progress and a restart action for downloaded NovaPulse updates.
+
+### Fixed
+- Display the installed version in update settings immediately.
+- Load the Windows tray and notification artwork from a standalone packaged resource.
+
 ## [1.0.3] - 2026-12-20
 
 ### Added
