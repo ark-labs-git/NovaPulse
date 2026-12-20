@@ -7,7 +7,7 @@
   <title data-i18n="app_title">NOVAPULSE // PC OPTIMIZER & SYSTEM DIAGNOSTIC</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="startup-loading">
   <!-- Barre de titre minimaliste sans emoji -->
   <div class="titlebar">
     <div class="titlebar-brand">
@@ -29,10 +29,24 @@
     </div>
   </div>
 
-  <div class="app-layout">
+  <section id="startup-screen" class="startup-screen" aria-labelledby="startup-title">
+    <div class="startup-card">
+      <svg class="startup-mark" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      <h1 id="startup-title" data-i18n="startup_title">Starting NovaPulse</h1>
+      <p id="startup-status" role="status" aria-live="polite" data-i18n="startup_preparing">Preparing NovaPulse...</p>
+      <progress id="startup-progress" value="0" max="6" aria-labelledby="startup-title"></progress>
+      <span id="startup-count" aria-hidden="true">0 / 6</span>
+      <button type="button" class="btn-outline" id="startup-continue" data-i18n="startup_continue" hidden>Continue</button>
+    </div>
+  </section>
+  <div class="app-layout" inert>
     <!-- Sidebar -->
     <aside class="sidebar">
-      <nav class="nav-tabs">
+      <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle" aria-controls="main-navigation" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <span data-i18n="nav_menu">Menu</span>
+      </button>
+      <nav class="nav-tabs" id="main-navigation">
         <button class="nav-btn active" data-tab="tab-home">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
           <span data-i18n="nav_home">Home &amp; Boost</span>
@@ -56,6 +70,14 @@
         <button class="nav-btn" data-tab="tab-settings">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
           <span data-i18n="nav_settings">Settings</span>
+        </button>
+        <button class="nav-btn" data-tab="tab-about">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+          <span data-i18n="nav_about">About &amp; support</span>
+        </button>
+        <button class="nav-btn" data-tab="tab-feedback">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11a8 8 0 0 1-8 8H8l-5 3V11a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/><path d="M8 10h8M8 14h5"/></svg>
+          <span data-i18n="nav_feedback">Feedback</span>
         </button>
       </nav>
 
@@ -777,12 +799,13 @@
       <section id="tab-settings" class="view-panel">
         <div class="panel-header">
           <div>
-            <h2 class="panel-title" data-i18n="set_title">Settings &amp; Automation</h2>
-            <p class="panel-desc" data-i18n="set_desc">Visual theme, language, startup, silent automatic cleaning and logs</p>
+            <h2 class="panel-title" data-i18n="nav_settings">Settings</h2>
+            <p class="panel-desc" data-i18n="set_simple_desc">Change how NovaPulse looks and starts.</p>
           </div>
+          <button type="button" class="btn-outline" id="btn-start-tutorial" data-i18n="tutorial_replay">Start tutorial</button>
         </div>
 
-        <div class="settings-grid">
+        <div class="settings-grid settings-simple">
           <div class="setting-card setting-card-wide">
             <div class="setting-title" data-i18n="set_appearance">Appearance &amp; Theme</div>
             <div class="setting-row">
@@ -790,7 +813,8 @@
               <button class="btn-outline btn-sm" id="btn-toggle-theme" data-i18n="set_theme_btn">Change theme</button>
             </div>
 
-            <div class="palette-block">
+            <details class="settings-disclosure"><summary data-i18n="set_palette">Color palette</summary>
+              <div class="palette-block">
               <div class="palette-heading">
                 <span class="palette-title" id="palette-heading" data-i18n="set_palette">Color palette</span>
                 <span class="palette-desc" data-i18n="set_palette_desc">Choose an accent color. Monochrome keeps the original black-and-white look.</span>
@@ -826,13 +850,14 @@
                 </button>
               </div>
             </div>
+          </details>
           </div>
 
           <div class="setting-card">
             <div class="setting-title" data-i18n="set_language">Interface Language</div>
             <div class="setting-row">
-              <span data-i18n="set_lang_active">Active language</span>
-              <select class="btn-outline btn-sm" id="lang-select" style="padding:4px 8px;background:var(--bg-card);border:1px solid var(--border-light);color:var(--text-white);font-size:10px;font-weight:700;border-radius:7px;cursor:pointer;">
+              <label for="lang-select" data-i18n="set_lang_active">Active language</label>
+              <select class="btn-outline btn-sm" id="lang-select">
                 <option value="auto" data-i18n="set_lang_auto">Automatic (System)</option>
                 <option value="en">English</option>
                 <option value="fr">Français</option>
@@ -858,6 +883,26 @@
             </div>
           </div>
 
+          <div class="setting-card">
+            <div class="setting-title" data-i18n="set_startup">System Startup</div>
+            <div class="setting-row">
+              <span data-i18n="set_startup_desc">Launch NovaPulse when Windows starts</span>
+              <button class="btn-outline btn-sm" id="btn-toggle-startup" data-i18n="common_enable">Enable</button>
+            </div>
+          </div>
+
+          <div class="setting-card">
+            <div class="setting-title" data-i18n="set_updates">NovaPulse Updates</div>
+            <div class="setting-row">
+              <span id="update-status-text" data-i18n="set_version_current" data-i18n-args="{&quot;version&quot;:&quot;1.0.0&quot;}">Current version: 1.0.0</span>
+              <button class="btn-outline btn-sm" id="btn-check-update" data-i18n="set_updates_check">Check for updates</button>
+            </div>
+            <div class="setting-row" style="margin-top:8px;">
+              <span id="update-notes" style="color:var(--text-dim);font-size:11px;"></span>
+            </div>
+          </div>
+          <details class="settings-more"><summary data-i18n="set_more_options">More settings</summary>
+            <div class="settings-advanced-grid">
           <div class="setting-card setting-card-wide">
             <div class="setting-title" data-i18n="set_automation">Automation &amp; Monitoring</div>
 
@@ -938,6 +983,7 @@
             </div>
           </div>
 
+
           <div class="setting-card setting-card-wide">
             <div class="setting-title" data-i18n="privacy_title">Browser privacy</div>
             <p class="setting-note" data-i18n="privacy_desc">Clear browser caches, history and cookies. Passwords and bookmarks are never touched.</p>
@@ -974,6 +1020,7 @@
             </div>
           </div>
 
+
           <div class="setting-card setting-card-wide">
             <div class="setting-title" data-i18n="netdiag_title">Network diagnostics</div>
             <p class="setting-note" data-i18n="netdiag_desc">Check active adapters, DNS resolution and gateway reachability. Only disposable caches can be refreshed; Winsock and adapters are never reset.</p>
@@ -987,6 +1034,7 @@
               <div class="loading-state" data-i18n="netdiag_idle">Run a read-only check to inspect your connection.</div>
             </div>
           </div>
+
 
           <div class="setting-card setting-card-wide">
             <div class="setting-title" data-i18n="shortcuts_title">Recovery & system shortcuts</div>
@@ -1002,6 +1050,7 @@
             </div>
           </div>
 
+
           <div class="setting-card">
             <div class="setting-title" data-i18n="set_quick_panel">Quick panel</div>
             <div class="setting-row">
@@ -1013,6 +1062,7 @@
               <button class="btn-outline btn-sm" id="btn-toggle-quick-auto" data-i18n="common_enable">Enable</button>
             </div>
           </div>
+
 
           <div class="setting-card">
             <div class="setting-title" data-i18n="set_privileges">Privileges &amp; Administration</div>
@@ -1042,13 +1092,6 @@
             </div>
           </div>
 
-          <div class="setting-card">
-            <div class="setting-title" data-i18n="set_startup">System Startup</div>
-            <div class="setting-row">
-              <span data-i18n="set_startup_desc">Launch NovaPulse when Windows starts</span>
-              <button class="btn-outline btn-sm" id="btn-toggle-startup" data-i18n="common_enable">Enable</button>
-            </div>
-          </div>
 
           <div class="setting-card">
             <div class="setting-title" data-i18n="watch_title">Background alerts</div>
@@ -1069,6 +1112,7 @@
             </div>
           </div>
 
+
           <div class="setting-card">
             <div class="setting-title" data-i18n="hist_title">History</div>
             <div class="setting-row">
@@ -1079,6 +1123,7 @@
               <div class="loading-state" data-i18n="hist_empty">No history yet.</div>
             </div>
           </div>
+
 
           <div class="setting-card">
             <div class="setting-title" data-i18n="keys_title">Keyboard shortcuts</div>
@@ -1091,16 +1136,6 @@
             </div>
           </div>
 
-          <div class="setting-card">
-            <div class="setting-title" data-i18n="set_updates">NovaPulse Updates</div>
-            <div class="setting-row">
-              <span id="update-status-text" data-i18n="set_version_current" data-i18n-args="{&quot;version&quot;:&quot;1.0.0&quot;}">Current version: 1.0.0</span>
-              <button class="btn-outline btn-sm" id="btn-check-update" data-i18n="set_updates_check">Check for updates</button>
-            </div>
-            <div class="setting-row" style="margin-top:8px;">
-              <span id="update-notes" style="color:var(--text-dim);font-size:11px;"></span>
-            </div>
-          </div>
 
           <div class="setting-card" style="grid-column: 1 / -1;">
             <div class="setting-title" data-i18n="set_logs">Activity Log</div>
@@ -1109,11 +1144,100 @@
             </div>
             <button class="btn-outline btn-sm" id="btn-refresh-logs" style="margin-top:10px;" data-i18n="set_logs_refresh">Refresh logs</button>
           </div>
+            </div>
+          </details>
         </div>
       </section>
 
+      <section id="tab-about" class="view-panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" data-i18n="about_title">About &amp; support</h2>
+            <p class="panel-desc" data-i18n="about_subtitle">Meet the team behind NovaPulse.</p>
+          </div>
+        </div>
+        <div class="about-card">
+          <h3>ARK LABS</h3>
+          <p data-i18n="about_team">We are a team of developers who build software using vibe coding and AI-assisted development. We turn ideas into useful digital tools.</p>
+        </div>
+        <div class="about-links">
+          <div class="about-card">
+            <h3 data-i18n="about_donate_title">Support our work</h3>
+            <p data-i18n="about_donate_desc">Your donations help us improve our projects and develop new features.</p>
+            <button type="button" class="btn-outline" data-community-link="kofi" data-i18n="about_donate_button">Donate on Ko-fi</button>
+          </div>
+          <div class="about-card">
+            <h3>Discord</h3>
+            <p data-i18n="about_discord_desc">Join the ARK LABS community. The server is primarily French-speaking.</p>
+            <button type="button" class="btn-outline" data-community-link="discord" data-i18n="about_discord_button">Join Discord</button>
+          </div>
+        </div>
+        <p id="community-feedback" role="status" hidden></p>
+      </section>
+      <section id="tab-feedback" class="view-panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" data-i18n="feedback_title">Send feedback</h2>
+            <p class="panel-desc" data-i18n="feedback_intro">Report a problem or suggest an improvement to ARK LABS.</p>
+          </div>
+        </div>
+        <form id="feedback-form" class="about-card feedback-form">
+          <div class="feedback-fields">
+            <div class="feedback-field">
+              <label for="feedback-kind" data-i18n="feedback_kind">Type</label>
+              <select id="feedback-kind">
+                <option value="bug" data-i18n="feedback_bug">Bug report</option>
+                <option value="idea" data-i18n="feedback_idea">Suggestion</option>
+                <option value="other" data-i18n="feedback_other">Other message</option>
+              </select>
+            </div>
+            <div class="feedback-field">
+              <label for="feedback-subject" data-i18n="feedback_subject">Title</label>
+              <input id="feedback-subject" type="text" required maxlength="100" data-i18n-ph="feedback_subject_ph" placeholder="Briefly describe the issue">
+            </div>
+            <div class="feedback-field feedback-message-field">
+              <label for="feedback-message" data-i18n="feedback_message">Message</label>
+              <textarea id="feedback-message" required maxlength="1200" rows="5" data-i18n-ph="feedback_message_ph" placeholder="Describe what happened and what you expected."></textarea>
+            </div>
+          </div>
+          <p class="feedback-notice" data-i18n="feedback_public">GitHub issues are public. Do not include passwords, personal information or private logs. You can review the draft on GitHub before posting. The NovaPulse version is included.</p>
+          <button type="submit" class="btn-outline" data-i18n="feedback_submit">Open GitHub draft</button>
+          <p id="feedback-status" role="status" hidden></p>
+        </form>
+      </section>
     </main>
   </div>
+
+  <dialog id="tutorial-dialog" aria-labelledby="tutorial-title" aria-describedby="tutorial-description">
+    <div class="tutorial-highlight" aria-hidden="true"></div>
+    <div class="tutorial-card">
+      <label class="tutorial-chapter">
+        <span data-i18n="tutorial_chapter">Section</span>
+        <select id="tutorial-chapter-select">
+          <option value="tab-home" data-i18n="nav_home">Home &amp; Boost</option>
+          <option value="tab-hardware" data-i18n="nav_hardware">My Hardware</option>
+          <option value="tab-clean" data-i18n="nav_clean">Deep Cleaning</option>
+          <option value="tab-tools" data-i18n="nav_tools">System Tools</option>
+          <option value="tab-settings" data-i18n="nav_settings">Settings</option>
+          <option value="tab-about" data-i18n="nav_about">About &amp; support</option>
+          <option value="tab-feedback" data-i18n="nav_feedback">Feedback</option>
+        </select>
+      </label>
+      <div class="tutorial-progress">
+        <span id="tutorial-step"></span>
+        <progress id="tutorial-progress" value="1" max="7"></progress>
+      </div>
+      <h2 id="tutorial-title"></h2>
+      <p id="tutorial-description"></p>
+      <div class="tutorial-actions">
+        <button type="button" id="tutorial-skip" class="btn-outline" data-i18n="tutorial_skip">Skip</button>
+        <div>
+          <button type="button" id="tutorial-back" class="btn-outline" data-i18n="tutorial_back">Back</button>
+          <button type="button" id="tutorial-next" class="btn-outline" data-i18n="tutorial_next">Next</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <!-- Barre de progression pour les opérations longues (sans emoji) -->
   <div id="progress-overlay" class="progress-overlay" style="display: none;">
@@ -1161,6 +1285,11 @@
     </div>
   </div>
   <script src="i18n.js"></script>
+  <script src="startup.js"></script>
   <script src="app.js"></script>
+  <script src="about.js"></script>
+  <script src="feedback.js"></script>
+  <script src="responsive.js"></script>
+  <script src="tutorial.js"></script>
 </body>
 </html>

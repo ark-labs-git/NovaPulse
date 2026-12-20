@@ -1,19 +1,20 @@
 {
   "name": "novapulse-pc",
   "productName": "NovaPulse PC",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "PC diagnostics and optimization",
   "main": "src/main/index.js",
   "scripts": {
     "start": "electron .",
+    "preview": "electron-builder --win --dir --publish never --config.directories.output=dist/preview",
     "dist": "electron-builder --win --publish never",
     "dist:linux": "node linux/build.js",
     "dist:macos": "node macos/build.js",
     "lint": "node node_modules/eslint/bin/eslint.js src/main/ src/preload/ src/renderer/",
     "lint:fix": "node node_modules/eslint/bin/eslint.js src/main/ src/preload/ src/renderer/ --fix",
-    "test": "node src/tests/utils.test.js && node src/tests/i18n.test.js && node src/tests/services.test.js && node src/tests/advisor.test.js && node src/tests/palettes.test.js && node src/tests/platform-info.test.js && node src/tests/quick-panel-geometry.test.js && node src/tests/duplicates.test.js && node src/tests/tools-manager.test.js && node src/tests/gaming.test.js && node src/tests/automation.test.js && node src/tests/cleaner.test.js && node src/tests/drivers.test.js && node src/tests/network.test.js",
+    "test": "node src/tests/utils.test.js && node src/tests/i18n.test.js && node src/tests/services.test.js && node src/tests/advisor.test.js && node src/tests/palettes.test.js && node src/tests/platform-info.test.js && node src/tests/quick-panel-geometry.test.js && node src/tests/duplicates.test.js && node src/tests/tools-manager.test.js && node src/tests/gaming.test.js && node src/tests/automation.test.js && node src/tests/cleaner.test.js && node src/tests/drivers.test.js && node src/tests/network.test.js && node src/tests/feedback-draft.test.js && node src/tests/startup.test.js",
     "locales": "node tools/build-locales.js",
-    "audit:i18n": "node tools/audit-i18n.js",
+    "audit:i18n": "node tools/audit-i18n.js && node tools/check-locale-values.js",
     "check:guide": "node tools/check-guide.js",
     "check:installer": "node tools/check-nsis.js",
     "guide": "node tools/serve-guide.js"

@@ -33,6 +33,7 @@ The installer is written to dist/NovaPulse-Windows-Setup.exe.
 
 - Keep the GitHub repository public so installed apps can read public Releases without a user token.
 - The GitHub Actions release workflow needs only the repository's built-in GITHUB_TOKEN permission to publish Releases.
+- The release workflow runs the same lint, tests, translation audit, guide check, and installer check as continuous integration. A failing check stops the build and the publication.
 - The release workflow runs `npm install` and commits an updated `package-lock.json` to `main` before building when the lockfile needs synchronization.
 - The installer is currently unsigned; Windows SmartScreen may show a warning until a code-signing certificate is configured.
 - Do not claim macOS, Linux, Android, or iOS versions are available until their releases are built and published.

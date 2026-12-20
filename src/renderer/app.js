@@ -148,6 +148,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  function revealSettingsTarget(id) {
+    const target = document.getElementById(id);
+    if (!target) return;
+    for (let parent = target.parentElement; parent; parent = parent.parentElement) {
+      if (parent.tagName === 'DETAILS') parent.open = true;
+    }
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
   async function runAdviceNavigation(action) {
     gotoTab(action.tab, action.subtab);
     if (action.run === 'scan') {
@@ -307,7 +316,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   async function loadAdvice(forceRefresh = false) {
-    if (!recoList) return;
+    if (!recoList) return false;
+    let success = true;
     recoList.innerHTML = `<div class="loading-state">${escapeHtml(t('home_reco_loading'))}</div>`;
     try {
       const res = await window.api.getAdvice(lastJunkCtx, forceRefresh);
@@ -316,11 +326,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (recoFilters) recoFilters.hidden = true;
         recoList.innerHTML = `<div class="loading-state">${escapeHtml(t('adv_no_data'))}</div>`;
         if (recoCount) recoCount.hidden = true;
-        return;
+        return false;
       }
       lastAdvice = res.advice;
       renderAdvice();
     } catch {
+      success = false;
       lastAdvice = [];
       if (recoFilters) recoFilters.hidden = true;
       recoList.innerHTML = `<div class="loading-state">${escapeHtml(t('adv_no_data'))}</div>`;
@@ -330,6 +341,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // The recommendation list is rebuilt on every scan, so the admin gating
     // has to be applied to the freshly inserted buttons.
     applyAdminGating();
+    return success;
   }
 
   // -------------------------------------------------------------
@@ -388,6 +400,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function refreshDynamicRegions() {
+    if (globalHardwareInfo) renderHardwareInfo(globalHardwareInfo);
     renderProcesses();
     const rerun = (fn) => {
       if (typeof fn !== 'function') return;
@@ -398,7 +411,7 @@ document.addEventListener('DOMContentLoaded', () => {
         /* a refresh failure must never break the language switch */
       }
     };
-    rerun(loadAdvice);
+    if (!document.body.classList.contains('startup-loading')) rerun(loadAdvice);
     rerun(loadSettings);
     rerun(loadHardware);
     rerun(updateLiveMetrics);
@@ -424,7 +437,6 @@ document.addEventListener('DOMContentLoaded', () => {
     window.api.onLanguageChanged((code) => {
       if (langChangeInFlight) return;
       const applied = normalizeLang(code);
-      systemLangCode = applied;
 
       // Re-read the persisted choice so 'auto' stays distinguishable from an
       // explicit language, then rebuild every dynamic region.
@@ -710,10 +722,10 @@ document.addEventListener('DOMContentLoaded', () => {
       { id: 'go-account', kind: 'cmd', title: t('lc_go_account'), hint: t('lc_go_account_hint'), keywords: 'account admin rights uac administrator compte droits', run: () => { gotoTab('tab-settings'); setTimeout(() => document.getElementById('account-box')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 220); } },
       { id: 'go-theme', kind: 'cmd', title: t('lc_go_theme'), hint: t('lc_go_theme_hint'), keywords: 'theme dark light theme sombre clair', run: () => document.getElementById('btn-theme-toggle')?.click() },
       { id: 'go-language', kind: 'cmd', title: t('lc_go_language'), hint: t('lc_go_language_hint'), keywords: 'language langue idioma sprache', run: () => { gotoTab('tab-settings'); setTimeout(() => document.getElementById('lang-select')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 220); } },
-      { id: 'go-watchdog', kind: 'cmd', title: t('lc_go_watchdog'), hint: t('lc_go_watchdog_hint'), keywords: 'watchdog alerts monitoring surveillance alertes', run: () => { gotoTab('tab-settings'); setTimeout(() => document.getElementById('btn-watch-toggle')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 220); } },
-      { id: 'go-automation', kind: 'cmd', title: t('lc_go_automation'), hint: t('lc_go_automation_hint'), keywords: 'automation schedule scheduled clean planification automatique minuterie', run: () => { gotoTab('tab-settings'); setTimeout(() => document.getElementById('btn-toggle-schedule')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 220); } },
-      { id: 'go-privacy', kind: 'cmd', title: t('lc_go_privacy'), hint: t('lc_go_privacy_hint'), keywords: 'browser privacy cookies history cache confidentialite navigateur', run: () => { gotoTab('tab-settings'); setTimeout(() => document.getElementById('browser-privacy-results')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 220); } },
-      { id: 'go-history', kind: 'cmd', title: t('lc_go_history'), hint: t('lc_go_history_hint'), keywords: 'history historique journal reports', run: () => { gotoTab('tab-settings'); setTimeout(() => document.getElementById('history-list')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 220); } },
+      { id: 'go-watchdog', kind: 'cmd', title: t('lc_go_watchdog'), hint: t('lc_go_watchdog_hint'), keywords: 'watchdog alerts monitoring surveillance alertes', run: () => { gotoTab('tab-settings'); setTimeout(() => revealSettingsTarget('btn-watch-toggle'), 220); } },
+      { id: 'go-automation', kind: 'cmd', title: t('lc_go_automation'), hint: t('lc_go_automation_hint'), keywords: 'automation schedule scheduled clean planification automatique minuterie', run: () => { gotoTab('tab-settings'); setTimeout(() => revealSettingsTarget('btn-toggle-schedule'), 220); } },
+      { id: 'go-privacy', kind: 'cmd', title: t('lc_go_privacy'), hint: t('lc_go_privacy_hint'), keywords: 'browser privacy cookies history cache confidentialite navigateur', run: () => { gotoTab('tab-settings'); setTimeout(() => revealSettingsTarget('browser-privacy-results'), 220); } },
+      { id: 'go-history', kind: 'cmd', title: t('lc_go_history'), hint: t('lc_go_history_hint'), keywords: 'history historique journal reports', run: () => { gotoTab('tab-settings'); setTimeout(() => revealSettingsTarget('history-list'), 220); } },
       { id: 'run-disk-scan', kind: 'cmd', title: t('lc_run_disk_scan'), hint: t('lc_run_disk_scan_hint'), keywords: 'disk trim defrag optimize disque maintenance', run: () => { gotoTab('tab-tools', 'tool-maintenance'); setTimeout(() => document.getElementById('btn-analyze-disks')?.click(), 380); } },
       { id: 'run-health-check', kind: 'cmd', title: t('lc_run_health_check'), hint: t('lc_run_health_check_hint'), keywords: 'health check bilan diagnostic score verification', run: () => { gotoTab('tab-tools', 'tool-health'); setTimeout(() => document.getElementById('btn-run-health-check')?.click(), 380); } },
       { id: 'run-trash-scan', kind: 'cmd', title: t('lc_run_trash_scan'), hint: t('trash_title'), keywords: 'recycle bin scan corbeille', run: () => { gotoTab('tab-clean'); setTimeout(() => document.getElementById('btn-tab-trash')?.click(), 120); setTimeout(() => document.getElementById('btn-scan-trash')?.click(), 380); } },
@@ -1339,6 +1351,8 @@ function renderLauncherResults(state) {
         activePane.classList.add('active');
       }
 
+      if (btn.dataset.tutorialNavigation === 'true') return;
+
       if (target === 'tab-clean' && !hasScannedCleaner) {
         runJunkScan();
       }
@@ -1496,6 +1510,14 @@ function renderLauncherResults(state) {
     }
   }
 
+  function localizedScoreSummary(scores) {
+    const parts = [];
+    if (scores.cpu >= 90) parts.push(t('cpu_note_ultra'));
+    else if (scores.cpu >= 75) parts.push(t('cpu_note_high'));
+    parts.push(t(scores.gpu <= 50 ? 'gpu_note_basic' : 'gpu_note_balanced'));
+    return parts.join(' ');
+  }
+
   function renderHardwareInfo(res) {
     if (!res || !res.success) return;
     try {
@@ -1505,12 +1527,17 @@ function renderLauncherResults(state) {
       // Accueil
       const scoreEl = document.getElementById('home-score-val');
       animateNumber(scoreEl, 0, scores.global, 1000);
-      document.getElementById('home-tier-tag').textContent = `TIER ${scores.tier}`;
-      document.getElementById('home-summary-text').textContent = scores.summary;
+      document.getElementById('home-tier-tag').textContent = `${t('card_tier_prefix')} ${scores.tier}`;
+      document.getElementById('home-summary-text').textContent = localizedScoreSummary(scores);
       document.getElementById('home-cpu-name').textContent = specs.cpu.name || t('cpu_word');
 
       // Type de PC (Châssis)
-      const pcType = specs.pcType || { label: t('pc_standard'), description: t('system_word') };
+      const type = specs.pcType;
+      const typeKeys = { portable: 'dev_portable', all_in_one: 'dev_all_in_one', server: 'dev_server', mini_pc: 'dev_mini_pc', desktop: 'dev_desktop' };
+      const pcType = type
+        ? { label: typeKeys[type.type] ? t(typeKeys[type.type]) : type.label,
+          description: t(type.descriptionKey || ('dev_desc_' + type.type)) }
+        : { label: t('pc_standard'), description: t('system_word') };
       document.getElementById('sidebar-device-badge').textContent = pcType.label;
       document.getElementById('home-device-type-val').textContent = pcType.label;
       document.getElementById('home-device-desc').textContent = pcType.description;
@@ -1522,7 +1549,18 @@ function renderLauncherResults(state) {
       document.getElementById('hw-device-type-full').textContent = `${pcType.label} (${pcType.description})`;
       document.getElementById('hw-device-mfg').textContent = specs.identity.manufacturer;
       document.getElementById('hw-device-serial').textContent = specs.identity.serial;
-      document.getElementById('hw-device-uptime').textContent = specs.identity.uptime;
+      const seconds = specs.uptimeSeconds;
+      const uptimeParts = [];
+      if (seconds >= 60) {
+        const days = Math.floor(seconds / 86400);
+        const hours = Math.floor((seconds % 86400) / 3600);
+        const minutes = Math.floor((seconds % 3600) / 60);
+        if (days) uptimeParts.push(t('si_uptime_days', { count: days }));
+        if (hours) uptimeParts.push(t('si_uptime_hours', { count: hours }));
+        if (minutes) uptimeParts.push(t('si_uptime_minutes', { count: minutes }));
+      }
+      document.getElementById('hw-device-uptime').textContent = seconds == null
+        ? specs.identity.uptime : uptimeParts.join(', ') || t('si_less_than_minute');
 
       // Carte Mère & BIOS
       document.getElementById('hw-mb-title').textContent = specs.motherboard.model;
@@ -1672,12 +1710,13 @@ function renderLauncherResults(state) {
     }
 
     if (!forceRefresh && cached && fingerprint && cached.fingerprint === fingerprint) {
-      return; // Matériel inchangé : le cache reste valable, aucun scan relancé
+      return true; // Matériel inchangé : le cache reste valable, aucun scan relancé
     }
 
     // 3. Scan complet uniquement si nécessaire (premier lancement, composant changé, refresh manuel)
+    const showHardwareProgress = (forceRefresh || !cached) && !document.body.classList.contains('startup-loading');
     try {
-      if (forceRefresh || !cached) {
+      if (showHardwareProgress) {
         showProgress(t('scan_full_progress'));
       }
       const res = await window.api.getHardwareInfo(forceRefresh);
@@ -1687,11 +1726,14 @@ function renderLauncherResults(state) {
         if (res.durationMs) {
           showToast(t('scan_done', { sec: (res.durationMs / 1000).toFixed(1) }));
         }
+        return true;
       }
+      return false;
     } catch (e) {
       console.error('Erreur chargement matériel:', e);
+      return false;
     } finally {
-      if (forceRefresh || !cached) hideProgress();
+      if (showHardwareProgress) hideProgress();
     }
   }
 
@@ -1710,12 +1752,12 @@ function renderLauncherResults(state) {
   }
 
   async function updateLiveMetrics() {
-    if (document.hidden) return;
+    if (document.hidden) return true;
     const homeActive = isHomeTabActive();
-    if (!homeActive) return;
+    if (!homeActive) return true;
     try {
       const live = await window.api.getLiveMetrics();
-      if (!(live && live.success)) return;
+      if (!(live && live.success)) return false;
 
       document.getElementById('home-cpu-pct').textContent = `${live.cpuLoad}%`;
       document.getElementById('home-cpu-bar').style.width = `${Math.min(100, live.cpuLoad)}%`;
@@ -1723,16 +1765,18 @@ function renderLauncherResults(state) {
       document.getElementById('home-ram-pct').textContent = `${live.ramUsage}%`;
       document.getElementById('home-ram-bar').style.width = `${Math.min(100, live.ramUsage)}%`;
       document.getElementById('home-ram-details').textContent = t('home_ram_used', { used: live.ramUsedGB, total: live.ramTotalGB });
+      return true;
     } catch (e) {
       console.error('Erreur métriques en direct:', e);
+      return false;
     }
   }
 
   async function updateTemperatures() {
-    if (document.hidden || !isHomeTabActive()) return;
+    if (document.hidden || !isHomeTabActive()) return true;
     try {
       const temps = await window.api.getTemperatures();
-      if (!temps || !temps.success) return;
+      if (!temps || !temps.success) return false;
 
       const cpuTemp = temps.cpu;
       const available = temps.available;
@@ -1749,8 +1793,10 @@ function renderLauncherResults(state) {
           showToast(t('temp_warn'));
         }
       }
+      return true;
     } catch (e) {
       console.error('Erreur températures:', e);
+      return false;
     }
   }
 
@@ -1888,7 +1934,8 @@ function renderLauncherResults(state) {
 
     ctx.fillStyle = '#a0a0b0';
     ctx.font = '16px sans-serif';
-    ctx.fillText(scores.tierLabel, 90, 320);
+      const tierKeys = { S: 'tier_ultra', A: 'tier_high', B: 'tier_balanced', C: 'tier_standard_office', D: 'tier_entry' };
+      ctx.fillText(t(tierKeys[scores.tier] || 'generic_standard'), 90, 320);
 
     const tiles = [
       { label: t('card_tile_cpu'), val: specs.cpu.name, score: t('disk_score', { score: scores.cpu }), x: 570, y: 150 },
@@ -1928,7 +1975,7 @@ function renderLauncherResults(state) {
 
     ctx.fillStyle = '#a0a0b0';
     ctx.font = '16px sans-serif';
-    ctx.fillText(scores.summary, 90, 460);
+      ctx.fillText(localizedScoreSummary(scores), 90, 460);
 
     ctx.fillStyle = '#606070';
     ctx.font = '14px sans-serif';
@@ -4576,9 +4623,6 @@ function renderLauncherResults(state) {
   // INITIALISATION
   // -------------------------------------------------------------
   bindLanguageListener();
-  initLanguage();
-  syncTurboState();
-  loadTheme();
   // Windows can take 5-10 s to answer the privilege probe, so admin-only controls
   // start locked (the safe assumption) and are unlocked as soon as the real answer
   // arrives instead of flashing as wrongly enabled.
@@ -4756,16 +4800,23 @@ function renderLauncherResults(state) {
     }
   }, 5000);
 
-  loadHardware();
-  updateLiveMetrics();
-  updateTemperatures();
-  liveIntervalId = setInterval(updateLiveMetrics, 2500);
-  tempIntervalId = setInterval(updateTemperatures, 10000);
-
-  // Warm the launcher cache in the background so Ctrl+K opens instantly.
-  // Reading the installed applications costs a slow PowerShell call, and the
-  // user should never wait for it on the keyboard shortcut itself.
-  loadLauncherCache();
+  window.NovaStartup.run([
+    ['startup_language', initLanguage],
+    ['startup_appearance', async () => { await loadTheme(); await syncTurboState(); }],
+    ['startup_hardware', () => loadHardware()],
+    ['startup_readings', async () => {
+      const results = await Promise.all([updateLiveMetrics(), updateTemperatures()]);
+      return results.every((result) => result !== false);
+    }],
+    ['home_reco_loading', () => loadAdvice()],
+    ['startup_search', loadLauncherCache]
+  ]);
+  liveIntervalId = setInterval(() => {
+    if (!document.body.classList.contains('startup-loading')) updateLiveMetrics();
+  }, 2500);
+  tempIntervalId = setInterval(() => {
+    if (!document.body.classList.contains('startup-loading')) updateTemperatures();
+  }, 10000);
 
   window.api?.onNotification?.((data) => {
     showToast(data.body);

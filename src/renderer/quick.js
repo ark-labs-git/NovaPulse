@@ -15,6 +15,8 @@
   let liveTimer = null;
   let gameTimer = null;
   let lastTemperatureSampleAt = 0;
+  let lastTemps = null;
+  let hasTemperatureSample = false;
   let drag = null;
   let activePalette = window.NovaPalettes ? window.NovaPalettes.DEFAULT_PALETTE : 'monochrome';
 
@@ -49,6 +51,8 @@
   }
 
   function renderTemperature(temps) {
+    lastTemps = temps;
+    hasTemperatureSample = true;
     const value = document.getElementById('quick-temp');
     const bar = document.getElementById('quick-temp-bar');
     const meter = document.getElementById('quick-temp-meter');
@@ -224,6 +228,8 @@
   api.onLanguageChanged((code) => {
     window.NovaI18n.setLang(code);
     window.NovaI18n.applyI18n(document);
+    if (hasTemperatureSample) renderTemperature(lastTemps);
+    refreshGameStatus();
   });
   api.onThemeChanged(applyTheme);
   api.onPaletteChanged(applyPalette);

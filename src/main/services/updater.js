@@ -138,7 +138,7 @@ function isUpdateDownloaded() {
 }
 
 function installDownloadedUpdate() {
-  if (!app || !app.isPackaged || !updateDownloaded) return false;
+  if (!app || !app.isPackaged || !updateDownloaded || !autoUpdater) return false;
   autoUpdater.quitAndInstall(true, true);
   return true;
 }

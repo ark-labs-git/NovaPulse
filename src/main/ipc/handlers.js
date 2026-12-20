@@ -120,6 +120,31 @@ function handleAutomationEvent(event) {
 }
 
 function registerAll(mainWin) {
+  ipcMain.handle('feedback:open-draft', async (_event, draft) => {
+    const { buildFeedbackDraft } = require('../services/feedback-draft');
+    const result = buildFeedbackDraft(draft, app.getVersion());
+    if (result.status !== 'ready') return result.status;
+    try {
+      await shell.openExternal(result.url);
+      return 'opened';
+    } catch {
+      return 'failed';
+    }
+  });
+  const communityLinks = new Map([
+    ['kofi', 'https://ko-fi.com/arklabs'],
+    ['discord', 'https://discord.gg/gHykvjz9nB']
+  ]);
+  ipcMain.handle('community:open', async (_event, key) => {
+    const url = communityLinks.get(key);
+    if (!url) return false;
+    try {
+      await shell.openExternal(url);
+      return true;
+    } catch {
+      return false;
+    }
+  });
   mainWindow = mainWin;
   startAutomation({ onEvent: handleAutomationEvent });
   gaming.startGamingMonitor().catch((err) => console.error('[gaming] startup failed:', err.message));

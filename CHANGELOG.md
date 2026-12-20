@@ -4,10 +4,29 @@ All notable changes to NovaPulse PC are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.0.3] - 2026-12-20
+
+### Added
+- Added an interactive tutorial, offered on first launch and available again from Settings.
+- Added a feedback form that opens a public GitHub issue draft with the NovaPulse version.
+- Added an About & support tab with an ARK LABS introduction, Ko-fi donations and a link to the primarily French-speaking Discord server.
 
 ### Fixed
+- Load personalized recommendations during startup so the home panel is ready when it opens.
+- Translate previously English interface strings in the available languages and refresh cached hardware labels when the language changes.
 - Defer loading the Electron updater until a packaged app starts, so Node.js checks can import the update service.
+- Returning to automatic language detection keeps the operating-system language after a manual choice.
+- The quick panel temperature label and game status follow a language change.
+- The quick-launcher button keeps its spacing in Arabic (right-to-left).
+- Installing a downloaded update does nothing when the updater was never started.
+
+### Changed
+- Added a startup progress screen for initial loading and disabled text selection outside editable fields.
+- Expanded the tutorial with animated highlights and chapter navigation across the main controls and tool sections.
+- Adapt the main window to narrow, short and wide displays, with a compact navigation menu on small windows.
+- Simplified Settings with larger controls and a collapsed section for additional options.
+- The Windows release workflow runs lint, tests, the translation audit, and the guide and installer checks before it builds.
+- Driver restore points use the English description "NovaPulse - before driver update".
 
 ## [1.0.2] - 2026-12-18
 

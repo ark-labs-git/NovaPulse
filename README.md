@@ -109,7 +109,7 @@ GitHub Actions also builds an unpacked Windows app on source pushes. The release
 | `assets/` | Application icons and Windows installer assets |
 | `docs/` | Product and maintainer documentation, including the release process |
 | `.github/workflows/ci.yml` | Source quality checks and unpacked Windows build |
-| `.github/workflows/release.yml` | Windows installer build and GitHub Release publication |
+| `.github/workflows/release.yml` | Quality checks, Windows installer build, and GitHub Release publication |
 | `package.json` | App metadata, dependencies, commands, and Electron Builder configuration |
 | `CHANGELOG.md` | User-facing changes by application version |
 

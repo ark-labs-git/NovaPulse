@@ -77,6 +77,7 @@ function determineComputerType(chassisType, systemModel, hasBattery) {
   if (c.includes('notebook') || c.includes('laptop') || c.includes('portable') || c.includes('sub notebook') || c.includes('convertible') || c.includes('detachable') || m.includes('laptop') || m.includes('notebook')) {
     return {
       type: 'portable',
+      descriptionKey: 'dev_desc_portable',
       label: mt('dev_portable'),
       raw: chassisType || 'Notebook',
       description: mt('dev_desc_portable')
@@ -86,6 +87,7 @@ function determineComputerType(chassisType, systemModel, hasBattery) {
   if (c.includes('all in one') || c.includes('all-in-one') || m.includes('aio') || m.includes('all-in-one')) {
     return {
       type: 'all_in_one',
+      descriptionKey: 'dev_desc_all_in_one',
       label: mt('dev_all_in_one'),
       raw: chassisType || 'All-in-One',
       description: mt('dev_desc_all_in_one')
@@ -95,6 +97,7 @@ function determineComputerType(chassisType, systemModel, hasBattery) {
   if (c.includes('server') || c.includes('blade') || c.includes('rack') || c.includes('mainframe')) {
     return {
       type: 'server',
+      descriptionKey: 'dev_desc_server',
       label: mt('dev_server'),
       raw: chassisType || 'Server',
       description: mt('dev_desc_server')
@@ -104,6 +107,7 @@ function determineComputerType(chassisType, systemModel, hasBattery) {
   if (c.includes('mini') || c.includes('small form') || c.includes('nuc') || m.includes('nuc') || m.includes('mini pc')) {
     return {
       type: 'mini_pc',
+      descriptionKey: 'dev_desc_mini_pc',
       label: mt('dev_mini_pc'),
       raw: chassisType || 'Mini PC',
       description: mt('dev_desc_mini_pc')
@@ -113,6 +117,7 @@ function determineComputerType(chassisType, systemModel, hasBattery) {
   if (c.includes('desktop') || c.includes('tower') || c.includes('space-saving') || c.includes('pizza box')) {
     return {
       type: 'desktop',
+      descriptionKey: 'dev_desc_desktop',
       label: mt('dev_desktop'),
       raw: chassisType || 'Desktop',
       description: mt('dev_desc_desktop')
@@ -122,6 +127,7 @@ function determineComputerType(chassisType, systemModel, hasBattery) {
   if (hasBattery) {
     return {
       type: 'portable',
+      descriptionKey: 'dev_desc_battery',
       label: mt('dev_portable'),
       raw: chassisType || 'Notebook',
       description: mt('dev_desc_battery')
@@ -130,6 +136,7 @@ function determineComputerType(chassisType, systemModel, hasBattery) {
 
   return {
     type: 'desktop',
+    descriptionKey: 'dev_desc_desktop',
     label: mt('dev_desktop'),
     raw: chassisType || 'Unknown',
     description: mt('dev_desc_desktop')
@@ -814,6 +821,7 @@ async function performFullHardwareInfo(forceRefresh = false) {
       },
       specs: {
         pcType,
+        uptimeSeconds: uptimeSec,
         identity: {
           manufacturer: system.manufacturer || mt('si_assembly_pc'),
           model: system.model || mt('si_standard_pc'),

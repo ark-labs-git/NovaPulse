@@ -37,6 +37,21 @@ jobs:
       - name: Install dependencies
         run: npm install --no-fund --no-audit
 
+      - name: Lint
+        run: npm run lint
+
+      - name: Tests
+        run: npm test
+
+      - name: Audit i18n
+        run: npm run audit:i18n
+
+      - name: Check guide
+        run: npm run check:guide
+
+      - name: Check installer config
+        run: npm run check:installer
+
       - name: Sync package lockfile
         shell: pwsh
         env:

@@ -11,7 +11,7 @@ const { isElevated } = require('./utils');
 
 const OLD_DRIVER_DAYS = 365 * 3;
 const DRIVER_DATE_MIN_YEAR = 2000;
-const RESTORE_DESCRIPTION = 'NovaPulse - avant mise a jour des pilotes';
+const RESTORE_DESCRIPTION = 'NovaPulse - before driver update';
 
 const DRIVER_SCRIPT = `
 $ErrorActionPreference = 'SilentlyContinue'

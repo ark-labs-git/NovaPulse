@@ -48,6 +48,7 @@ html.split(/\r?\n/).forEach((ln, i) => {
 // ---------- 2. renderer JS + main process : literals not wrapped in t()/mt() ----------
 const JS = [
   'src/renderer/app.js',
+  'src/renderer/quick.js',
   'src/main/index.js',
   'src/main/ipc/handlers.js',
   'src/main/services/cleaner.js',
@@ -57,7 +58,15 @@ const JS = [
   'src/main/services/benchmark.js',
   'src/main/services/settings.js',
   'src/main/services/updater.js',
-  'src/main/services/desktop-integration.js'
+  'src/main/services/desktop-integration.js',
+  'src/main/services/automation.js',
+  'src/main/services/browser-cleaner.js',
+  'src/main/services/disk-maintenance.js',
+  'src/main/services/driver-manager.js',
+  'src/main/services/gaming.js',
+  'src/main/services/health-check.js',
+  'src/main/services/network-diagnostics.js',
+  'src/main/services/network-gaming.js'
 ];
 
 JS.forEach((rel) => {
@@ -75,6 +84,7 @@ JS.forEach((rel) => {
         /output-locale/.test(line) ||
         /HKCU:|HKEY_CURRENT_USER|MuiCache|Intel®?/.test(line)) return;
     if (rel.endsWith('system-info.js') && /\/[^\/]*\/(.*)\//.test(line)) return;
+    if (rel.endsWith('driver-manager.js') && /\/\(system protection\|/.test(line)) return;
 
     const lit = /(['"`])((?:\\.|(?!\1)[^\\])*)\1/g;
     let m;
@@ -93,6 +103,8 @@ JS.forEach((rel) => {
 // ---------- 3. every data-i18n key must exist in en ----------
 const keys = new Set();
 html.replace(/data-i18n(?:-ph|-title|-html)?="([^"]+)"/g, (_, k) => { keys.add(k); return _; });
+const quickHtml = fs.readFileSync(path.join(ROOT, 'src/renderer/quick.html'), 'utf8');
+quickHtml.replace(/data-i18n(?:-ph|-title|-html)?="([^"]+)"/g, (_, k) => { keys.add(k); return _; });
 keys.forEach((k) => {
   if (en[k] === undefined) { bad++; console.log('missing key: ' + k); }
 });
@@ -107,3 +119,4 @@ JS.forEach((rel) => {
 });
 
 console.log(bad === 0 ? '\nOK - no hardcoded French, no missing keys.' : '\nissues: ' + bad);
+if (bad > 0) process.exitCode = 1;

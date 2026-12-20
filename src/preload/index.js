@@ -11,6 +11,8 @@ function escapeHtml(str) {
 }
 
 contextBridge.exposeInMainWorld('api', {
+  openCommunityLink: (key) => ipcRenderer.invoke('community:open', key),
+  openFeedbackDraft: (draft) => ipcRenderer.invoke('feedback:open-draft', draft),
   // Window controls
   minimize: () => ipcRenderer.invoke('window:minimize'),
   maximize: () => ipcRenderer.invoke('window:maximize'),
