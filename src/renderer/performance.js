@@ -5,9 +5,15 @@
   const range = document.getElementById('performance-range');
   const summary = document.getElementById('performance-summary');
   if (!canvas || !range || !summary) return;
-  const valid = (p) => p && Number.isFinite(p.time) &&
-    Number.isFinite(p.cpu) && p.cpu >= 0 && p.cpu <= 100 &&
-    Number.isFinite(p.ram) && p.ram >= 0 && p.ram <= 100;
+  const { validPoint: valid, createSession } = window.NovaPerformanceReport;
+  const session = createSession();
+  const exportButton = document.getElementById('performance-export');
+  const exportStatus = document.getElementById('performance-export-status');
+  function renderSession() {
+    const element = document.getElementById('session-summary');
+    const stats = session.summary();
+    element.textContent = translate(stats ? 'session_stats' : 'session_empty', stats || undefined);
+  }
   const prune = (points) => points.filter(p => valid(p) &&
     p.time <= Date.now() && p.time >= Date.now() - 168 * 60 * minute)
     .sort((a, b) => a.time - b.time).slice(-10080);
@@ -24,6 +30,7 @@
     const now = Date.now();
     const duration = Number(range.value) * 60 * minute;
     const visible = points.filter(p => p.time >= now - duration);
+    exportButton.disabled = !visible.length;
     const ctx = canvas.getContext('2d');
     const width = Math.max(1, canvas.clientWidth);
     const height = Math.max(1, canvas.clientHeight);
@@ -70,26 +77,54 @@
       summary.textContent = translate('performance_summary', { count: visible.length, cpu: average('cpu'), ram: average('ram') });
     }
   }
-  async function sample() {
+  async function sample(force = false) {
     if (!ready || document.hidden || busy) return;
     const last = points[points.length - 1];
-    if (last && Date.now() - last.time < minute) return;
+    if (!force && last && Date.now() - last.time < minute) return;
     busy = true;
     try {
       const live = await window.api.getLiveMetrics();
       const p = { time: Date.now(), cpu: live?.cpuLoad, ram: live?.ramUsage };
       if (live?.success && valid(p)) {
-        points = prune([...points, p]);
-        save();
+        session.add(p);
+        renderSession();
+        if (!last || p.time - last.time >= minute) {
+          points = prune([...points, p]);
+          save();
+        }
         render();
       }
     } catch { /* A missed reading is left as a gap. */ }
     finally { busy = false; }
   }
-  document.addEventListener('novapulse:ready', () => { ready = true; sample(); });
+  document.addEventListener('novapulse:ready', () => { ready = true; sample(true); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) sample(); });
   document.querySelector('[data-tab="tab-performance"]')?.addEventListener('click', () => requestAnimationFrame(render));
   range.addEventListener('change', render);
+  document.getElementById('session-reset').addEventListener('click', () => {
+    session.reset();
+    renderSession();
+    sample(true);
+  });
+  exportButton.disabled = true;
+  exportButton.addEventListener('click', async () => {
+    const since = Date.now() - Number(range.value) * 60 * minute;
+    const selected = points.filter(p => p.time >= since);
+    if (!selected.length) return;
+    exportButton.disabled = true;
+    try {
+      const result = await window.api.savePerformanceCsv(selected);
+      if (result.status !== 'cancelled') {
+        exportStatus.hidden = false;
+        exportStatus.dataset.i18n = result.status === 'saved' ? 'performance_export_saved' : 'performance_export_failed';
+        exportStatus.textContent = translate(exportStatus.dataset.i18n);
+      }
+    } catch {
+      exportStatus.hidden = false;
+      exportStatus.dataset.i18n = 'performance_export_failed';
+      exportStatus.textContent = translate('performance_export_failed');
+    } finally { render(); }
+  });
   document.getElementById('performance-clear').addEventListener('click', () => {
     if (!window.confirm(translate('performance_confirm'))) return;
     points = [];
@@ -97,7 +132,7 @@
     render();
   });
   document.addEventListener('novapulse:experience-changed', render);
-  document.addEventListener('novapulse:language-changed', render);
+  document.addEventListener('novapulse:language-changed', () => { renderSession(); render(); });
   new ResizeObserver(render).observe(canvas);
   setInterval(sample, minute);
 })();

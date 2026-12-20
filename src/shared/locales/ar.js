@@ -1296,6 +1296,14 @@
     "pdf_saved": "تم حفظ تقرير PDF.",
     "pdf_failed": "لا يمكن حفظ تقرير PDF.",
     "update_progress": "تنزيل النسخة {version} · {percent}%",
-    "update_restart": "أعد التشغيل للتثبيت"
+    "update_restart": "أعد التشغيل للتثبيت",
+    "session_title": "الجلسة الحالية",
+    "session_reset": "إعادة تعيين الجلسة",
+    "session_empty": "في انتظار القراءات.",
+    "session_stats": "قراءات {count}. متوسط ​​وحدة المعالجة المركزية {cpu}% (ذروة {cpuPeak}%)، متوسط ​​الذاكرة {ram}% (ذروة {ramPeak}%).",
+    "performance_export": "تصدير CSV",
+    "performance_export_saved": "تم حفظ الأداء بملف CSV.",
+    "performance_export_failed": "تعذر حفظ الأداء بتنسيق CSV.",
+    "export_options": "تنسيقات أخرى"
   };
 });

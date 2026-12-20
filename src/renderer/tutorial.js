@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
   add('home', '.live-gauges-grid', 'tutorial_metrics_title', 'tutorial_metrics_desc');
   add('home', '.reco-panel', 'home_reco_title', 'home_reco_sub');
   add('performance', '.performance-card', 'nav_performance', 'performance_intro');
+  add('performance', '.session-card', 'session_title', 'performance_intro');
   add('hardware', '.panel-header', 'tutorial_hardware_title', 'tutorial_hardware_desc');
   add('hardware', '#btn-run-benchmark', 'hw_bench', 'tutorial_benchmark_desc');
   add('hardware', '#btn-export-specs', 'hw_export', 'tutorial_export_desc');

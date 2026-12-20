@@ -1289,5 +1289,13 @@
   "pdf_saved": "PDF-rapport opgeslagen.",
   "pdf_failed": "Kan het PDF-rapport niet opslaan.",
   "update_progress": "Versie downloaden {version} · {percent}%",
-  "update_restart": "Start opnieuw om te installeren"
+  "update_restart": "Start opnieuw om te installeren",
+  "session_title": "Huidige sessie",
+  "session_reset": "Sessie opnieuw instellen",
+  "session_empty": "Wachten op lezingen.",
+  "session_stats": "{count}-metingen. CPU-gemiddelde {cpu}% (piek {cpuPeak}%), geheugengemiddelde {ram}% (piek {ramPeak}%).",
+  "performance_export": "CSV exporteren",
+  "performance_export_saved": "Prestatie-CSV opgeslagen.",
+  "performance_export_failed": "Kan de prestatie-CSV niet opslaan.",
+  "export_options": "Andere formaten"
 }

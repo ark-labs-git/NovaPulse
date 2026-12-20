@@ -1296,6 +1296,14 @@
     "pdf_saved": "PDF-Bericht gespeichert.",
     "pdf_failed": "Der PDF-Bericht konnte nicht gespeichert werden.",
     "update_progress": "Download-Version {version} · {percent}%",
-    "update_restart": "Starten Sie die Installation neu"
+    "update_restart": "Starten Sie die Installation neu",
+    "session_title": "Aktuelle Sitzung",
+    "session_reset": "Sitzung zurücksetzen",
+    "session_empty": "Warten auf Lesungen.",
+    "session_stats": "{count}-Messwerte. CPU-Durchschnitt {cpu} % (Spitze {cpuPeak} %), Speicherdurchschnitt {ram} % (Spitze {ramPeak} %).",
+    "performance_export": "CSV exportieren",
+    "performance_export_saved": "Leistungs-CSV gespeichert.",
+    "performance_export_failed": "Die Leistungs-CSV konnte nicht gespeichert werden.",
+    "export_options": "Andere Formate"
   };
 });

@@ -1296,6 +1296,14 @@
     "pdf_saved": "PDF raporu kaydedildi.",
     "pdf_failed": "PDF raporu kaydedilemedi.",
     "update_progress": "{version} sürümü indiriliyor · {percent}%",
-    "update_restart": "Kurulumu yeniden başlatın"
+    "update_restart": "Kurulumu yeniden başlatın",
+    "session_title": "Geçerli oturum",
+    "session_reset": "Oturumu sıfırla",
+    "session_empty": "Okumaları bekliyorum.",
+    "session_stats": "{count} okumaları. CPU ortalaması {cpu}% (tepe {cpuPeak}%), bellek ortalaması {ram}% (tepe {ramPeak}%).",
+    "performance_export": "CSV'yi dışa aktar",
+    "performance_export_saved": "Performans CSV'si kaydedildi.",
+    "performance_export_failed": "Performans CSV'si kaydedilemedi.",
+    "export_options": "Diğer formatlar"
   };
 });

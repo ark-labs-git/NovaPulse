@@ -120,13 +120,26 @@ function handleAutomationEvent(event) {
 }
 
 function registerAll(mainWin) {
+  ipcMain.handle('report:save-performance-csv', async (event, points) => {
+    try {
+      const { validPoint, toCsv } = require('../../shared/performance-report');
+      if (!Array.isArray(points) || points.length > 10080 || !points.some(validPoint)) {
+        return { status: 'empty' };
+      }
+      const win = BrowserWindow.fromWebContents(event.sender);
+      const result = await dialog.showSaveDialog(win, {
+        defaultPath: path.join(app.getPath('documents'), 'NovaPulse-Performance.csv'),
+        filters: [{ name: 'CSV', extensions: ['csv'] }]
+      });
+      if (result.canceled || !result.filePath) return { status: 'cancelled' };
+      await fs.writeFile(result.filePath, toCsv(points), 'utf8');
+      return { status: 'saved' };
+    } catch {
+      return { status: 'failed' };
+    }
+  });
   ipcMain.handle('app:get-version', () => app.getVersion());
   ipcMain.handle('updater:state', () => getUpdateDownloadState());
-  ipcMain.handle('updater:install', () => {
-    if (getUpdateDownloadState().phase !== 'ready') return false;
-    app.quit();
-    return true;
-  });
   ipcMain.handle('report:save-pdf', async (event) => {
     try {
       const win = BrowserWindow.fromWebContents(event.sender);

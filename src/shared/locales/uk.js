@@ -1296,6 +1296,14 @@
     "pdf_saved": "PDF звіт збережено.",
     "pdf_failed": "Не вдалося зберегти звіт PDF.",
     "update_progress": "Завантаження версії {version} · {percent}%",
-    "update_restart": "Перезапустіть, щоб встановити"
+    "update_restart": "Перезапустіть, щоб встановити",
+    "session_title": "Поточна сесія",
+    "session_reset": "Скинути сеанс",
+    "session_empty": "Чекаю показань.",
+    "session_stats": "Показання {count}. Середнє значення ЦП {cpu}% (пік {cpuPeak}%), середнє значення пам’яті {ram}% (пік {ramPeak}%).",
+    "performance_export": "Експорт CSV",
+    "performance_export_saved": "CSV продуктивності збережено.",
+    "performance_export_failed": "Не вдалося зберегти CSV продуктивності.",
+    "export_options": "Інші формати"
   };
 });

@@ -1289,5 +1289,13 @@
   "pdf_saved": "PDF report saved.",
   "pdf_failed": "Could not save the PDF report.",
   "update_progress": "Downloading version {version} · {percent}%",
-  "update_restart": "Restart to install"
+  "update_restart": "Restart to install",
+  "session_title": "Current session",
+  "session_reset": "Reset session",
+  "session_empty": "Waiting for readings.",
+  "session_stats": "{count} readings. CPU average {cpu}% (peak {cpuPeak}%), memory average {ram}% (peak {ramPeak}%).",
+  "performance_export": "Export CSV",
+  "performance_export_saved": "Performance CSV saved.",
+  "performance_export_failed": "Could not save the performance CSV.",
+  "export_options": "Other formats"
 }

@@ -3603,11 +3603,6 @@ body[data-experience="simple"] .actions-row { grid-template-columns: minmax(0, 1
 .nav-btn, .btn-outline, .setting-card, .welcome-choice {
   transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
 }
-.view-panel.active { animation: panel-appear .24s ease both; }
-@keyframes panel-appear {
-  from { opacity: .7; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
 :focus-visible { outline: 2px solid var(--text-white); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
@@ -3620,4 +3615,48 @@ body[data-experience="simple"] .actions-row { grid-template-columns: minmax(0, 1
   #pdf-report dl { margin: 20pt 0; }
   #pdf-report dt { font-weight: bold; margin-top: 10pt; }
   #pdf-report dd { margin-left: 0; }
+}
+
+/* Keep related controls together as the available space changes. */
+#tab-settings .settings-grid.settings-simple {
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  align-items: start;
+  gap: 16px;
+}
+#tab-settings .settings-simple > .setting-card-wide,
+#tab-settings .settings-simple > .settings-more,
+#tab-settings .settings-simple > .dashboard-settings { grid-column: 1 / -1; }
+#tab-settings .settings-simple > * { min-width: 0; }
+#tab-settings .settings-advanced-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  align-items: start;
+}
+#tab-settings .settings-advanced-grid > .setting-card-wide { grid-column: 1 / -1; }
+.nav-btn span, .setting-title, .gauge-footer { min-width: 0; overflow-wrap: anywhere; }
+.session-card, .performance-actions, .session-heading, .export-menu-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.session-card { justify-content: space-between; }
+.session-heading { justify-content: space-between; width: 100%; }
+.session-card p, #performance-export-status { color: var(--text-gray); line-height: 1.5; }
+.export-menu > summary {
+  cursor: pointer;
+  color: var(--text-white);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 9px 14px;
+}
+.export-menu[open] .export-menu-options {
+  padding: 8px 0 0;
+  align-items: stretch;
+}
+.header-actions { align-items: flex-start; }
+.hero-card .home-health-btn { align-self: flex-start; margin-top: 0; }
+@media (max-width: 640px) {
+  .header-actions, .performance-actions { width: 100%; }
+  .header-actions > *, .performance-actions > * { max-width: 100%; }
+  .export-menu-options { flex-direction: column; }
 }

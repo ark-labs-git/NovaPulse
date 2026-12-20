@@ -1296,6 +1296,14 @@
     "pdf_saved": "PDF レポートが保存されました。",
     "pdf_failed": "PDF レポートを保存できませんでした。",
     "update_progress": "ダウンロード中のバージョン {version} · {percent}%",
-    "update_restart": "インストールするには再起動してください"
+    "update_restart": "インストールするには再起動してください",
+    "session_title": "現在のセッション",
+    "session_reset": "セッションをリセットする",
+    "session_empty": "測定値を待っています。",
+    "session_stats": "{count}の読み取り値。 CPU 平均 {cpu}% (ピーク {cpuPeak}%)、メモリ平均 {ram}% (ピーク {ramPeak}%)。",
+    "performance_export": "CSVのエクスポート",
+    "performance_export_saved": "パフォーマンス CSV が保存されました。",
+    "performance_export_failed": "パフォーマンスCSVを保存できませんでした。",
+    "export_options": "その他のフォーマット"
   };
 });

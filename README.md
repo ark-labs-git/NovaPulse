@@ -35,6 +35,7 @@ Version 1.0.1 contains a JavaScript syntax error in the update service. That err
 - Hardware diagnostics and CPU, GPU, memory, and storage scores
 - One-click cleanup of eligible temporary files
 - Live CPU, memory, and disk metrics
+- Local CPU and memory history with session averages, peaks, and CSV export
 - Read-only driver and device inventory with links to official sources
 - Network diagnostics and selected DNS/ARP cache refresh actions
 - Optional maintenance automation and a reversible high-performance mode
@@ -53,7 +54,7 @@ Keep these guarantees accurate when changing features or writing product descrip
 
 ## Automatic updates
 
-Packaged Windows builds check for updates at startup and every six hours while online. They download approved releases from this public GitHub repository. The update is applied when NovaPulse quits, and the app then restarts.
+Packaged Windows builds check for updates at startup and every six hours while online. They download approved releases from this public GitHub repository. After downloading, NovaPulse restarts automatically after 30 seconds to install the update. Quitting earlier also installs the downloaded update.
 
 The release must include all three update assets: `NovaPulse-Windows-Setup.exe`, `NovaPulse-Windows-Setup.exe.blockmap`, and `latest.yml`. A normal commit to `main` does not publish an application update.
 

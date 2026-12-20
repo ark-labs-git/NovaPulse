@@ -1289,5 +1289,13 @@
   "pdf_saved": "Raport w formacie PDF został zapisany.",
   "pdf_failed": "Nie można zapisać raportu w formacie PDF.",
   "update_progress": "Pobieranie wersji {version} · {percent}%",
-  "update_restart": "Uruchom ponownie, aby zainstalować"
+  "update_restart": "Uruchom ponownie, aby zainstalować",
+  "session_title": "Bieżąca sesja",
+  "session_reset": "Zresetuj sesję",
+  "session_empty": "Czekam na odczyty.",
+  "session_stats": "Odczyty {count}. Średni procesor {cpu}% (szczyt {cpuPeak}%), średnia pamięci {ram}% (szczyt {ramPeak}%).",
+  "performance_export": "Eksportuj plik CSV",
+  "performance_export_saved": "Zapisano plik CSV wydajności.",
+  "performance_export_failed": "Nie można zapisać pliku CSV wydajności.",
+  "export_options": "Inne formaty"
 }

@@ -1296,6 +1296,14 @@
     "pdf_saved": "Relatório em PDF salvo.",
     "pdf_failed": "Não foi possível salvar o relatório em PDF.",
     "update_progress": "Baixando versão {version} · {percent}%",
-    "update_restart": "Reinicie para instalar"
+    "update_restart": "Reinicie para instalar",
+    "session_title": "Sessão atual",
+    "session_reset": "Redefinir sessão",
+    "session_empty": "Aguardando leituras.",
+    "session_stats": "Leituras {count}. Média de CPU {cpu}% (pico {cpuPeak}%), média de memória {ram}% (pico {ramPeak}%).",
+    "performance_export": "Exportar CSV",
+    "performance_export_saved": "CSV de desempenho salvo.",
+    "performance_export_failed": "Não foi possível salvar o CSV de desempenho.",
+    "export_options": "Outros formatos"
   };
 });

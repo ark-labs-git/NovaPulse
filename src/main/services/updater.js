@@ -52,7 +52,9 @@ function notifyUpdate(kind, info) {
   try {
     notificationHandler({
       title: mt(ready ? 'upd_title_ready' : 'upd_title_notify'),
-      body: mt(ready ? 'upd_body_ready' : 'upd_body_auto', { version }),
+      body: ready
+        ? mt('upd_body_ready', { version }) + ' ' + mt('upd_body_restart')
+        : mt('upd_body_auto', { version }),
       data: { action: ready ? 'install' : 'downloading', latestVersion: version }
     });
   } catch (error) {

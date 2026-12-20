@@ -19,7 +19,7 @@ The repository README links directly to the latest NovaPulse-Windows-Setup.exe. 
 
 ## App updates
 
-Packaged Windows builds check for updates on startup and every six hours while online. They download the latest published release in the background. The installer is applied when NovaPulse quits, then the app restarts.
+Packaged Windows builds check for updates on startup and every six hours while online. They download the latest published release in the background. Once downloaded, NovaPulse restarts automatically after 30 seconds to install the update. Quitting earlier also installs the downloaded update. This process does not restart Windows.
 
 Version 1.0.1 contains a JavaScript syntax error in the updater module, so it can crash before the updater starts. Affected installations must download and run the 1.0.2 installer manually once. Later updates can then use the in-app updater. macOS auto-updates require Apple code signing and are not enabled while the macOS version is in development. Linux distribution builds are also still in development.
 

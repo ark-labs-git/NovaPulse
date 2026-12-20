@@ -4628,16 +4628,14 @@ function renderLauncherResults(state) {
   const updateStatus = document.getElementById('update-status-text');
   const updateNotes = document.getElementById('update-notes');
   const updateProgress = document.querySelector('.update-progress');
-  const installUpdateButton = document.getElementById('btn-install-update');
   function displayUpdateState(state) {
     if (!state || state.phase === 'idle') return;
     updateProgress.hidden = !['downloading', 'ready'].includes(state.phase);
-    installUpdateButton.hidden = state.phase !== 'ready';
     document.getElementById('update-download-progress').value = state.percent || 0;
     if (state.phase === 'downloading') {
       updateNotes.textContent = t('update_progress', { version: state.version, percent: state.percent });
     } else if (state.phase === 'ready') {
-      updateNotes.textContent = t('upd_body_ready', { version: state.version });
+      updateNotes.textContent = t('upd_body_ready', { version: state.version }) + ' ' + t('upd_body_restart');
     } else if (state.phase === 'failed') {
       updateNotes.textContent = t('appver_check_error');
     }
@@ -4652,7 +4650,6 @@ function renderLauncherResults(state) {
     window.api.getUpdateState().then(displayUpdateState).catch(() => {});
   });
   window.api.getUpdateState().then(displayUpdateState).catch(() => {});
-  installUpdateButton.addEventListener('click', () => window.api.installUpdate());
   document.getElementById('btn-check-update')?.addEventListener('click', async () => {
     const button = document.getElementById('btn-check-update');
     button.disabled = true;

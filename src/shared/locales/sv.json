@@ -1289,5 +1289,13 @@
   "pdf_saved": "PDF-rapport sparad.",
   "pdf_failed": "Det gick inte att spara PDF-rapporten.",
   "update_progress": "Laddar ner version {version} · {percent}%",
-  "update_restart": "Starta om för att installera"
+  "update_restart": "Starta om för att installera",
+  "session_title": "Aktuell session",
+  "session_reset": "Återställ session",
+  "session_empty": "Väntar på läsningar.",
+  "session_stats": "{count} avläsningar. CPU-medelvärde {cpu}% (peak {cpuPeak}%), minnesmedelvärde {ram}% (peak {ramPeak}%).",
+  "performance_export": "Exportera CSV",
+  "performance_export_saved": "Prestanda CSV sparad.",
+  "performance_export_failed": "Det gick inte att spara prestanda CSV.",
+  "export_options": "Andra format"
 }

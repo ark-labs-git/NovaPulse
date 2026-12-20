@@ -1289,5 +1289,13 @@
   "pdf_saved": "PDF 보고서가 저장되었습니다.",
   "pdf_failed": "PDF 보고서를 저장할 수 없습니다.",
   "update_progress": "버전 {version} · {percent}% 다운로드 중",
-  "update_restart": "다시 시작하여 설치"
+  "update_restart": "다시 시작하여 설치",
+  "session_title": "현재 세션",
+  "session_reset": "세션 재설정",
+  "session_empty": "독서를 기다리고 있습니다.",
+  "session_stats": "{count} 판독값. CPU 평균 {cpu}%(최고 {cpuPeak}%), 메모리 평균 {ram}%(최고 {ramPeak}%).",
+  "performance_export": "CSV 내보내기",
+  "performance_export_saved": "실적 CSV가 저장되었습니다.",
+  "performance_export_failed": "실적 CSV를 저장할 수 없습니다.",
+  "export_options": "기타 형식"
 }

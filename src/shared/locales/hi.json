@@ -1289,5 +1289,13 @@
   "pdf_saved": "पीडीएफ रिपोर्ट सहेजी गई.",
   "pdf_failed": "पीडीएफ रिपोर्ट सहेजा नहीं जा सका.",
   "update_progress": "डाउनलोड हो रहा संस्करण {version} · {percent}%",
-  "update_restart": "इंस्टॉल करने के लिए पुनरारंभ करें"
+  "update_restart": "इंस्टॉल करने के लिए पुनरारंभ करें",
+  "session_title": "वर्तमान सत्र",
+  "session_reset": "सत्र रीसेट करें",
+  "session_empty": "पढ़ने की प्रतीक्षा है.",
+  "session_stats": "{count} रीडिंग। सीपीयू औसत {cpu}% (शिखर {cpuPeak}%), मेमोरी औसत {ram}% (शिखर {ramPeak}%)।",
+  "performance_export": "सीएसवी निर्यात करें",
+  "performance_export_saved": "प्रदर्शन CSV सहेजा गया.",
+  "performance_export_failed": "प्रदर्शन सीएसवी सहेजा नहीं जा सका.",
+  "export_options": "अन्य प्रारूप"
 }

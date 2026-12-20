@@ -1289,5 +1289,13 @@
   "pdf_saved": "Informe PDF guardado.",
   "pdf_failed": "No se pudo guardar el informe en PDF.",
   "update_progress": "Descargando versión {version} · {percent}%",
-  "update_restart": "Reiniciar para instalar"
+  "update_restart": "Reiniciar para instalar",
+  "session_title": "Sesión actual",
+  "session_reset": "Restablecer sesión",
+  "session_empty": "Esperando lecturas.",
+  "session_stats": "Lecturas de {count}. Promedio de CPU {cpu}% (pico {cpuPeak}%), promedio de memoria {ram}% (pico {ramPeak}%).",
+  "performance_export": "Exportar CSV",
+  "performance_export_saved": "CSV de rendimiento guardado.",
+  "performance_export_failed": "No se pudo guardar el CSV de rendimiento.",
+  "export_options": "Otros formatos"
 }

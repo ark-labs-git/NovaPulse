@@ -39,6 +39,7 @@ contextBridge.exposeInMainWorld('api', {
   getTemperatures: () => ipcRenderer.invoke('system:get-temperatures'),
   exportReport: () => ipcRenderer.invoke('system:export-report'),
   savePdfReport: () => ipcRenderer.invoke('report:save-pdf'),
+  savePerformanceCsv: (points) => ipcRenderer.invoke('report:save-performance-csv', points),
   saveCardImage: (base64) => ipcRenderer.invoke('system:save-card-image', base64),
   openPath: (targetPath) => ipcRenderer.invoke('system:open-path', targetPath),
   getProcesses: () => ipcRenderer.invoke('system:get-processes'),
@@ -162,7 +163,6 @@ contextBridge.exposeInMainWorld('api', {
   checkForUpdates: () => ipcRenderer.invoke('updater:check'),
   getAppVersion: () => ipcRenderer.invoke('app:get-version'),
   getUpdateState: () => ipcRenderer.invoke('updater:state'),
-  installUpdate: () => ipcRenderer.invoke('updater:install'),
   onUpdateProgress: (callback) => ipcRenderer.on('updater:progress', (_event, data) => callback(data)),
   onNotification: (callback) => ipcRenderer.on('updater:notification', (_event, data) => callback(data)),
 

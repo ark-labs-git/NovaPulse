@@ -1289,5 +1289,13 @@
   "pdf_saved": "Отчет в формате PDF сохранен.",
   "pdf_failed": "Не удалось сохранить отчет в формате PDF.",
   "update_progress": "Скачивание версии {version} · {percent}%",
-  "update_restart": "Перезапустите, чтобы установить"
+  "update_restart": "Перезапустите, чтобы установить",
+  "session_title": "Текущая сессия",
+  "session_reset": "Сбросить сеанс",
+  "session_empty": "Жду чтений.",
+  "session_stats": "Показания {count}. Среднее значение ЦП {cpu}% (пик {cpuPeak}%), среднее значение памяти {ram}% (пик {ramPeak}%).",
+  "performance_export": "Экспортировать CSV",
+  "performance_export_saved": "CSV-файл производительности сохранен.",
+  "performance_export_failed": "Не удалось сохранить данные о производительности в формате CSV.",
+  "export_options": "Другие форматы"
 }

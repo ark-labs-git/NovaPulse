@@ -366,6 +366,14 @@ FunctionEnd
   ; Remove the legacy no-space shortcut created by older installer builds.
   ; The installer now owns the single canonical "NovaPulse.lnk" shortcut.
   Delete "$DESKTOP\NovaPulsePC.lnk"
+  ; Keep Windows notification and taskbar identity aligned with the running app.
+  ${if} ${FileExists} "$newStartMenuLink"
+    WinShell::SetLnkAUMI "$newStartMenuLink" "com.novapulse.pc"
+  ${endIf}
+  ${if} ${FileExists} "$newDesktopLink"
+    WinShell::SetLnkAUMI "$newDesktopLink" "com.novapulse.pc"
+  ${endIf}
+  System::Call 'Shell32::SHChangeNotify(i 0x8000000, i 0, i 0, i 0)'
 !macroend
 
 !macro customUnInstall

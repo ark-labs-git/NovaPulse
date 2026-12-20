@@ -1296,6 +1296,14 @@
     "pdf_saved": "Rapporto PDF salvato.",
     "pdf_failed": "Impossibile salvare il rapporto PDF.",
     "update_progress": "Download della versione {version} · {percent}%",
-    "update_restart": "Riavviare per installare"
+    "update_restart": "Riavviare per installare",
+    "session_title": "Sessione corrente",
+    "session_reset": "Reimposta sessione",
+    "session_empty": "In attesa delle letture.",
+    "session_stats": "Letture {count}. {cpu}% medio CPU (picco {cpuPeak}%), memoria media {ram}% (picco {ramPeak}%).",
+    "performance_export": "Esporta CSV",
+    "performance_export_saved": "CSV delle prestazioni salvato.",
+    "performance_export_failed": "Impossibile salvare il CSV delle prestazioni.",
+    "export_options": "Altri formati"
   };
 });

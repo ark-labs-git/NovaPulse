@@ -1296,6 +1296,14 @@
     "pdf_saved": "PDF 报告已保存。",
     "pdf_failed": "无法保存 PDF 报告。",
     "update_progress": "下载版本 {version} · {percent}%",
-    "update_restart": "重新启动即可安装"
+    "update_restart": "重新启动即可安装",
+    "session_title": "当前会话",
+    "session_reset": "重置会话",
+    "session_empty": "等待读数。",
+    "session_stats": "{count} 读数。 CPU平均值{cpu}%（峰值{cpuPeak}%），内存平均值{ram}%（峰值{ramPeak}%）。",
+    "performance_export": "导出 CSV",
+    "performance_export_saved": "已保存性能 CSV。",
+    "performance_export_failed": "无法保存性能 CSV。",
+    "export_options": "其他格式"
   };
 });

@@ -15,6 +15,7 @@ const {
   setDndUntil
 } = require('./services/watchdog');
 const { ICON_PATH } = require('./services/desktop-integration');
+const { createUpdateRestartScheduler } = require('./services/update-restart');
 const { quickOneClickOptimize } = require('./services/cleaner');
 const { mt, initFromSettings, onLanguageChanged } = require('./i18n');
 const { initQuickPanel, isQuickPanelVisible, togglePanel } = require('./quick-panel');
@@ -182,6 +183,8 @@ function createWindow() {
   if (!app.isReady()) return null;
   if (mainWindow && !mainWindow.isDestroyed()) return mainWindow;
 
+  const image = nativeImage.createFromPath(ICON_PATH);
+  const windowIcon = image.isEmpty() ? ICON_PATH : image;
   mainWindow = new BrowserWindow({
     width: 1280,
     height: 820,
@@ -192,7 +195,7 @@ function createWindow() {
     resizable: true,
     maximizable: true,
     fullscreenable: false,
-    icon: ICON_PATH,
+    icon: windowIcon,
     backgroundColor: '#050507',
     show: false,
     webPreferences: {
@@ -202,6 +205,7 @@ function createWindow() {
       sandbox: true
     }
   });
+  mainWindow.setIcon(windowIcon);
 
   mainWindow.loadFile(path.join(__dirname, '../renderer/index.html'));
 
@@ -236,7 +240,12 @@ function createWindow() {
 
 function startPeriodicUpdateCheck() {
   if (updateCheckInterval) clearInterval(updateCheckInterval);
+  const restart = createUpdateRestartScheduler({
+    quit: () => app.quit(),
+    isQuitting: () => isQuitting
+  });
   setUpdateProgressHandler((state) => {
+    if (state.phase === 'ready') restart.schedule();
     if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('updater:progress', state);
   });
 
@@ -254,7 +263,6 @@ function startPeriodicUpdateCheck() {
         icon: ICON_PATH,
         silent: false
       });
-      if (installAction) notif.on('click', () => app.quit());
       notif.show();
     }
   };

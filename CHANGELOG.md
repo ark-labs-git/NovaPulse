@@ -4,6 +4,17 @@ All notable changes to NovaPulse PC are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.5] - 2026-12-20
+
+### Added
+- Add a current-session CPU and memory summary with averages, peaks and reset.
+- Export the selected performance history period as a CSV file.
+
+### Fixed
+- Restart NovaPulse automatically 30 seconds after an update finishes downloading.
+- Set the window icon explicitly and refresh the installed Windows shortcut identities.
+- Group hardware export formats, adapt settings to available space and remove redundant indicators.
+
 ## [1.0.4] - 2026-12-20
 
 ### Added

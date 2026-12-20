@@ -3,8 +3,41 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const { EventEmitter } = require('events');
+const { createUpdateRestartScheduler } = require('../main/services/update-restart');
+
+function testRestartScheduler() {
+  let callback = null;
+  let quitting = false;
+  let quits = 0;
+  let timers = 0;
+  const scheduler = createUpdateRestartScheduler({
+    quit: () => { quits++; },
+    isQuitting: () => quitting,
+    setTimer: (fn, delay) => {
+      assert.strictEqual(delay, 30000);
+      callback = fn;
+      return ++timers;
+    },
+    clearTimer: () => { callback = null; }
+  });
+  scheduler.schedule();
+  scheduler.schedule();
+  assert.strictEqual(timers, 1);
+  callback();
+  assert.strictEqual(quits, 1);
+  scheduler.schedule();
+  scheduler.cancel();
+  assert.strictEqual(callback, null);
+  scheduler.schedule();
+  quitting = true;
+  callback();
+  scheduler.schedule();
+  assert.strictEqual(quits, 1);
+  assert.strictEqual(timers, 3);
+}
 
 async function run() {
+  testRestartScheduler();
   const updater = new EventEmitter();
   let checks = 0;
   let installs = 0;
