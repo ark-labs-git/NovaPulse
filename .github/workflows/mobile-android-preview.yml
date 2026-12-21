@@ -28,10 +28,10 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - uses: android-actions/setup-android@v3
       - name: Install Android build tools
-        run: sdkmanager "platforms;android-37" "build-tools;37.0.0" "ndk;27.1.12297006"
-      - uses: gradle/actions/setup-gradle@v4
+        run: |
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+          sdkmanager "platforms;android-37" "build-tools;37.0.0" "ndk;27.1.12297006"
       - name: Check version
         run: |
           node -e "const v=require('./package.json').version; if(process.env.GITHUB_REF_NAME !== 'mobile-v'+v) process.exit(1)"

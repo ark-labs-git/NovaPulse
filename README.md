@@ -3,7 +3,7 @@
 <p align="center">
   <a href="https://github.com/ark-labs-git/NovaPulse/releases/latest/download/NovaPulse-Windows-Setup.exe"><strong>Download NovaPulse for Windows (.exe)</strong></a>
   <br>
-  <a href="https://github.com/ark-labs-git/NovaPulse/releases/download/mobile-v0.1.0/NovaPulse-Mobile-Android-0.1.0.apk"><strong>Download NovaPulse Mobile for Android (.apk) — Preview</strong></a>
+  <a href="https://github.com/ark-labs-git/NovaPulse/releases/download/mobile-v0.1.1/NovaPulse-Mobile-Android-0.1.1.apk"><strong>Download NovaPulse Mobile for Android (.apk) — Preview</strong></a>
 </p>
 
 <p align="center">Android preview for testing. iPhone builds are not yet available.<br>macOS and Linux versions are in development.</p>
