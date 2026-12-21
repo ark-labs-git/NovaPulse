@@ -1,7 +1,7 @@
 # NovaPulse Mobile
 
 Application Android et iPhone de NovaPulse, développée avec React Native et Expo.
-La version actuelle est un prototype fonctionnel 0.1.1.
+La version actuelle est un prototype fonctionnel 0.1.2.
 
 ## Fonctions
 
@@ -44,7 +44,7 @@ Les identifiants de paquet sont `com.arklabs.novapulse`. Aucune application n’
 ## Aperçu Android sur GitHub
 
 Le workflow `mobile-android-preview.yml` construit un APK autonome lorsque le tag
-`mobile-v<version>` est envoyé. Pour la version 0.1.1, l’APK de test est joint à
-la préversion `mobile-v0.1.1`. Cette préversion laisse la dernière version Windows
+`mobile-v<version>` est envoyé. Pour la version 0.1.2, l’APK de test est joint à
+la préversion `mobile-v0.1.2`. Cette préversion laisse la dernière version Windows
 stable inchangée. L’APK utilise la signature de développement prévue par le
 modèle Expo et convient aux essais.

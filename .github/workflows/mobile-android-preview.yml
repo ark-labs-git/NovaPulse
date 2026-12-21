@@ -31,7 +31,7 @@ jobs:
       - name: Install Android build tools
         run: |
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
-          sdkmanager "platforms;android-37" "build-tools;37.0.0" "ndk;27.1.12297006"
+          sdkmanager "platforms;android-37.0" "build-tools;37.0.0" "ndk;27.1.12297006"
       - name: Check version
         run: |
           node -e "const v=require('./package.json').version; if(process.env.GITHUB_REF_NAME !== 'mobile-v'+v) process.exit(1)"
