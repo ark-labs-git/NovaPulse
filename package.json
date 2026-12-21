@@ -1,7 +1,7 @@
 {
   "name": "novapulse-pc",
   "productName": "NovaPulse PC",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "PC diagnostics and optimization",
   "main": "src/main/index.js",
   "scripts": {
@@ -12,11 +12,13 @@
     "dist:macos": "node macos/build.js",
     "lint": "node node_modules/eslint/bin/eslint.js src/main/ src/preload/ src/renderer/",
     "lint:fix": "node node_modules/eslint/bin/eslint.js src/main/ src/preload/ src/renderer/ --fix",
-    "pretest": "npm run test:updates && npm run test:performance",
+    "pretest": "npm run test:updates && npm run test:performance && npm run test:identity && npm run test:intro",
     "test": "node src/tests/utils.test.js && node src/tests/i18n.test.js && node src/tests/services.test.js && node src/tests/advisor.test.js && node src/tests/palettes.test.js && node src/tests/platform-info.test.js && node src/tests/quick-panel-geometry.test.js && node src/tests/duplicates.test.js && node src/tests/tools-manager.test.js && node src/tests/gaming.test.js && node src/tests/automation.test.js && node src/tests/cleaner.test.js && node src/tests/drivers.test.js && node src/tests/network.test.js && node src/tests/feedback-draft.test.js && node src/tests/startup.test.js",
     "locales": "node tools/build-locales.js",
     "test:updates": "node src/tests/update-flow.test.js",
     "test:performance": "node src/tests/performance-report.test.js",
+    "test:identity": "node src/tests/windows-app-identity.test.js",
+    "test:intro": "node src/tests/intro.test.js",
     "test:layout": "node src/tests/run-layout-smoke.js",
     "audit:i18n": "node tools/audit-i18n.js && node tools/check-locale-values.js",
     "check:guide": "node tools/check-guide.js",

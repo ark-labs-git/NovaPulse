@@ -1304,6 +1304,24 @@
     "performance_export": "CSV 내보내기",
     "performance_export_saved": "실적 CSV가 저장되었습니다.",
     "performance_export_failed": "실적 CSV를 저장할 수 없습니다.",
-    "export_options": "기타 형식"
+    "export_options": "기타 형식",
+    "intro_ai_desc": "그 아이디어는 AI를 이용한 개발을 통해 소프트웨어가 되었습니다.",
+    "intro_ai_label": "02 / 창조",
+    "intro_ai_title": "AI가 앱을 만들었습니다.",
+    "intro_analysis_desc": "NovaPulse는 시작 중에 사용 가능한 시스템 정보를 읽습니다.",
+    "intro_analysis_label": "03 / 스타트업",
+    "intro_analysis_title": "PC에 대해 알아보기",
+    "intro_done": "마침",
+    "intro_idea_desc": "NovaPulse는 PC를 이해하는 더 간단한 방법에 대한 아이디어로 시작되었습니다.",
+    "intro_idea_label": "01 / 아이디어",
+    "intro_idea_title": "인간은 그것을 상상했습니다.",
+    "intro_next": "다음",
+    "intro_preview": "애니메이션 미리보기",
+    "intro_replay": "리플레이 소개",
+    "intro_reveal_desc": "사람이 구상하고 AI로 개발했습니다.",
+    "intro_reveal_label": "04 / NovaPulse",
+    "intro_reveal_title": "NovaPulse에 오신 것을 환영합니다.",
+    "intro_skip": "건너뛰기",
+    "intro_title": "소개"
   };
 });

@@ -1304,6 +1304,24 @@
     "performance_export": "CSVのエクスポート",
     "performance_export_saved": "パフォーマンス CSV が保存されました。",
     "performance_export_failed": "パフォーマンスCSVを保存できませんでした。",
-    "export_options": "その他のフォーマット"
+    "export_options": "その他のフォーマット",
+    "intro_ai_desc": "そのアイデアがAIによる開発によりソフトウェア化されました。",
+    "intro_ai_label": "02 / 創造",
+    "intro_ai_title": "AI がアプリを作りました。",
+    "intro_analysis_desc": "NovaPulse は起動時に利用可能なシステム情報を読み取ります。",
+    "intro_analysis_label": "03 / スタートアップ",
+    "intro_analysis_title": "PC について知る。",
+    "intro_done": "終了",
+    "intro_idea_desc": "NovaPulse は、PC をより簡単に理解するためのアイデアとして始まりました。",
+    "intro_idea_label": "01 / アイデア",
+    "intro_idea_title": "それを人間が想像したのです。",
+    "intro_next": "次へ",
+    "intro_preview": "アニメーションのプレビュー",
+    "intro_replay": "リプレイの紹介",
+    "intro_reveal_desc": "人が発想し、AI で開発しました。",
+    "intro_reveal_label": "04 / NovaPulse",
+    "intro_reveal_title": "ノヴァパルスへようこそ。",
+    "intro_skip": "スキップ",
+    "intro_title": "はじめに"
   };
 });

@@ -369,6 +369,8 @@ FunctionEnd
   ; Keep Windows notification and taskbar identity aligned with the running app.
   ${if} ${FileExists} "$newStartMenuLink"
     WinShell::SetLnkAUMI "$newStartMenuLink" "com.novapulse.pc"
+    ; Remove the legacy duplicate in this installation's Start Menu scope.
+    Delete "$SMPROGRAMS\NovaPulsePC.lnk"
   ${endIf}
   ${if} ${FileExists} "$newDesktopLink"
     WinShell::SetLnkAUMI "$newDesktopLink" "com.novapulse.pc"

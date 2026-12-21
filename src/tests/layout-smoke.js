@@ -13,7 +13,10 @@ app.whenReady().then(async () => {
   const html = fs.readFileSync(path.join(renderer, 'index.html'), 'utf8')
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
   fs.writeFileSync(fixture, html, { flag: 'wx' });
-  const win = new BrowserWindow({ show: false, useContentSize: true, width: 800, height: 600 });
+  const win = new BrowserWindow({
+    show: false, useContentSize: true, width: 800, height: 600,
+    webPreferences: { backgroundThrottling: false }
+  });
   try {
     await win.loadFile(fixture);
     for (const width of [320, 640, 800, 1280, 1920]) {
@@ -32,6 +35,29 @@ app.whenReady().then(async () => {
           throw new Error(width + 'px ' + tab + ': ' + JSON.stringify(result));
         }
       }
+      const intro = await win.webContents.executeJavaScript(`(() => {
+        const dialog = document.getElementById('intro-dialog');
+        dialog.dataset.stage = '3';
+        dialog.querySelectorAll('[data-intro-copy]').forEach((el, i) => { el.hidden = i !== 3; });
+        dialog.showModal();
+        return {
+          width: dialog.clientWidth,
+          scrollWidth: dialog.scrollWidth,
+          logo: dialog.querySelector('.intro-art-reveal svg').getBoundingClientRect().width
+        };
+      })()`);
+      if (!intro.width || intro.scrollWidth > intro.width + 2 || !intro.logo) {
+        throw new Error(width + 'px introduction: ' + JSON.stringify(intro));
+      }
+      if (width === 1280 && process.env.NOVAPULSE_INTRO_SCREENSHOT) {
+        await win.webContents.executeJavaScript(`document.querySelectorAll('.intro-art, .intro-copy section').forEach(el => {
+          el.style.animation = 'none';
+        })`);
+        await new Promise(resolve => setTimeout(resolve, 200));
+        const shot = await win.webContents.capturePage();
+        fs.writeFileSync(process.env.NOVAPULSE_INTRO_SCREENSHOT, shot.toPNG());
+      }
+      await win.webContents.executeJavaScript("document.getElementById('intro-dialog').close()");
     }
     console.log('Layout smoke tests passed at five window widths.');
   } finally {

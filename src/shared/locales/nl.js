@@ -1304,6 +1304,24 @@
     "performance_export": "CSV exporteren",
     "performance_export_saved": "Prestatie-CSV opgeslagen.",
     "performance_export_failed": "Kan de prestatie-CSV niet opslaan.",
-    "export_options": "Andere formaten"
+    "export_options": "Andere formaten",
+    "intro_ai_desc": "Het idee werd software door ontwikkeling met AI.",
+    "intro_ai_label": "02 / Creatie",
+    "intro_ai_title": "AI heeft de applicatie gebouwd.",
+    "intro_analysis_desc": "NovaPulse leest tijdens het opstarten de beschikbare systeeminformatie.",
+    "intro_analysis_label": "03 / Opstarten",
+    "intro_analysis_title": "Leer uw pc kennen.",
+    "intro_done": "Afwerking",
+    "intro_idea_desc": "NovaPulse begon als een idee voor een eenvoudigere manier om een ​​pc te begrijpen.",
+    "intro_idea_label": "01 / Het idee",
+    "intro_idea_title": "Een mens heeft het zich verbeeld.",
+    "intro_next": "Volgende",
+    "intro_preview": "Animatievoorbeeld",
+    "intro_replay": "Speel de introductie opnieuw af",
+    "intro_reveal_desc": "Bedenken door mensen. Ontwikkeld met AI.",
+    "intro_reveal_label": "04 / NovaPulse",
+    "intro_reveal_title": "Welkom bij NovaPulse.",
+    "intro_skip": "Overslaan",
+    "intro_title": "Introductie"
   };
 });

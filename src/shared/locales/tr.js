@@ -1304,6 +1304,24 @@
     "performance_export": "CSV'yi dışa aktar",
     "performance_export_saved": "Performans CSV'si kaydedildi.",
     "performance_export_failed": "Performans CSV'si kaydedilemedi.",
-    "export_options": "Diğer formatlar"
+    "export_options": "Diğer formatlar",
+    "intro_ai_desc": "Fikir, yapay zeka ile geliştirilerek yazılım haline geldi.",
+    "intro_ai_label": "02 / Yaratılış",
+    "intro_ai_title": "Uygulamayı yapay zekâ oluşturdu.",
+    "intro_analysis_desc": "NovaPulse, başlatma sırasında mevcut sistem bilgilerini okur.",
+    "intro_analysis_label": "03 / Başlangıç",
+    "intro_analysis_title": "PC'nizi tanıma.",
+    "intro_done": "Bitiş",
+    "intro_idea_desc": "NovaPulse, bir bilgisayarı anlamanın daha basit bir yolunu bulma fikri olarak başladı.",
+    "intro_idea_label": "01 / Fikir",
+    "intro_idea_title": "Bir insan bunu hayal etti.",
+    "intro_next": "Sonraki",
+    "intro_preview": "Animasyon önizlemesi",
+    "intro_replay": "Tekrar tanıtımı",
+    "intro_reveal_desc": "İnsanlar tarafından tasarlandı. Yapay zekâ ile geliştirildi.",
+    "intro_reveal_label": "04 / NovaPulse",
+    "intro_reveal_title": "NovaPulse'a hoş geldiniz.",
+    "intro_skip": "Atla",
+    "intro_title": "Giriş"
   };
 });

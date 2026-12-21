@@ -1304,6 +1304,24 @@
     "performance_export": "Экспортировать CSV",
     "performance_export_saved": "CSV-файл производительности сохранен.",
     "performance_export_failed": "Не удалось сохранить данные о производительности в формате CSV.",
-    "export_options": "Другие форматы"
+    "export_options": "Другие форматы",
+    "intro_ai_desc": "Идея стала программным обеспечением благодаря разработке с использованием ИИ.",
+    "intro_ai_label": "02 / Создание",
+    "intro_ai_title": "ИИ создал приложение.",
+    "intro_analysis_desc": "НоваПульс считывает доступную системную информацию во время запуска.",
+    "intro_analysis_label": "03 / Запуск",
+    "intro_analysis_title": "Знакомство с вашим ПК.",
+    "intro_done": "Готово",
+    "intro_idea_desc": "NovaPulse зародился как идея более простого способа понимания ПК.",
+    "intro_idea_label": "01 / Идея",
+    "intro_idea_title": "Это придумал человек.",
+    "intro_next": "Далее",
+    "intro_preview": "Предварительный просмотр анимации",
+    "intro_replay": "Введение в повтор",
+    "intro_reveal_desc": "Задумано людьми. Разработано с помощью ИИ.",
+    "intro_reveal_label": "04 / NovaPulse",
+    "intro_reveal_title": "Добро пожаловать в НоваПульс.",
+    "intro_skip": "Пропустить",
+    "intro_title": "Введение"
   };
 });

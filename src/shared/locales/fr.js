@@ -1304,6 +1304,24 @@
     "performance_export": "Exporter en CSV",
     "performance_export_saved": "Fichier CSV enregistré.",
     "performance_export_failed": "Impossible d’enregistrer le fichier CSV.",
-    "export_options": "Autres formats"
+    "export_options": "Autres formats",
+    "intro_ai_desc": "L’idée est devenue un logiciel grâce au développement avec l’IA.",
+    "intro_ai_label": "02 / Création",
+    "intro_ai_title": "L’IA a créé l’application.",
+    "intro_analysis_desc": "NovaPulse lit les informations système disponibles au démarrage.",
+    "intro_analysis_label": "03 / Démarrage",
+    "intro_analysis_title": "Découverte de votre PC.",
+    "intro_done": "Terminer",
+    "intro_idea_desc": "NovaPulse est né d’une idée pour mieux comprendre son PC.",
+    "intro_idea_label": "01 / L’idée",
+    "intro_idea_title": "Une personne l’a imaginé.",
+    "intro_next": "Suivant",
+    "intro_preview": "Aperçu de l’animation",
+    "intro_replay": "Revoir l’introduction",
+    "intro_reveal_desc": "Imaginé par des humains. Développé avec l’IA.",
+    "intro_reveal_label": "04 / NovaPulse",
+    "intro_reveal_title": "Bienvenue dans NovaPulse.",
+    "intro_skip": "Passer",
+    "intro_title": "Introduction"
   };
 });

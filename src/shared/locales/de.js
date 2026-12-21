@@ -1304,6 +1304,24 @@
     "performance_export": "CSV exportieren",
     "performance_export_saved": "Leistungs-CSV gespeichert.",
     "performance_export_failed": "Die Leistungs-CSV konnte nicht gespeichert werden.",
-    "export_options": "Andere Formate"
+    "export_options": "Andere Formate",
+    "intro_ai_desc": "Durch die Entwicklung mit KI wurde aus der Idee eine Software.",
+    "intro_ai_label": "02 / Schöpfung",
+    "intro_ai_title": "KI hat die Anwendung erstellt.",
+    "intro_analysis_desc": "NovaPulse liest beim Start die verfügbaren Systeminformationen.",
+    "intro_analysis_label": "03 / Inbetriebnahme",
+    "intro_analysis_title": "Lernen Sie Ihren PC kennen.",
+    "intro_done": "Fertig",
+    "intro_idea_desc": "NovaPulse entstand als Idee für eine einfachere Möglichkeit, einen PC zu verstehen.",
+    "intro_idea_label": "01 / Die Idee",
+    "intro_idea_title": "Ein Mensch hat es sich vorgestellt.",
+    "intro_next": "Als nächstes",
+    "intro_preview": "Animationsvorschau",
+    "intro_replay": "Einführung in die Wiederholung",
+    "intro_reveal_desc": "Von Menschen erdacht. Mit KI entwickelt.",
+    "intro_reveal_label": "04 / NovaPulse",
+    "intro_reveal_title": "Willkommen bei NovaPulse.",
+    "intro_skip": "Überspringen",
+    "intro_title": "Einführung"
   };
 });

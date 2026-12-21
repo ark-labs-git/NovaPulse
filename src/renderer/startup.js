@@ -14,6 +14,7 @@
   function enter() {
     if (finished) return;
     finished = true;
+    window.NovaIntro?.finishStartup();
     clearTimeout(watchdog);
     screen.hidden = true;
     layout.inert = false;
@@ -22,6 +23,7 @@
   }
   function offerContinue(key) {
     if (finished) return;
+    window.NovaIntro?.finishStartup();
     message(key);
     proceed.hidden = false;
   }
@@ -34,6 +36,7 @@
       progress.max = tasks.length;
       count.textContent = '0 / ' + tasks.length;
       let failed = false;
+      let intro;
       for (let i = 0; i < tasks.length; i++) {
         if (finished) return;
         const [key, task] = tasks[i];
@@ -45,9 +48,14 @@
         }
         progress.value = i + 1;
         count.textContent = (i + 1) + ' / ' + tasks.length;
+        window.NovaIntro?.updateProgress(i + 1, tasks.length);
+        if (i === 1 && !failed && !finished) intro = window.NovaIntro?.beginStartup();
       }
       if (failed) offerContinue('startup_partial');
-      else enter();
+      else {
+        await intro;
+        enter();
+      }
     }
   };
 })();

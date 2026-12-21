@@ -4,6 +4,15 @@ All notable changes to NovaPulse PC are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.6] - 2026-12-21
+
+### Added
+- Add a themed first-launch introduction with real startup progress and a replay action in Settings.
+- Respect reduced-motion preferences and allow users to skip the introduction.
+
+### Fixed
+- Set the Windows taskbar relaunch icon explicitly and repair stale NovaPulse Start Menu shortcuts.
+
 ## [1.0.5] - 2026-12-20
 
 ### Added

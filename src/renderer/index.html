@@ -6,6 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
   <title data-i18n="app_title">NOVAPULSE // PC OPTIMIZER & SYSTEM DIAGNOSTIC</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="intro.css">
 </head>
 <body class="startup-loading">
   <!-- Barre de titre minimaliste sans emoji -->
@@ -841,7 +842,10 @@
             <h2 class="panel-title" data-i18n="nav_settings">Settings</h2>
             <p class="panel-desc" data-i18n="set_simple_desc">Change how NovaPulse looks and starts.</p>
           </div>
-          <button type="button" class="btn-outline" id="btn-start-tutorial" data-i18n="tutorial_replay">Start tutorial</button>
+          <div class="intro-settings-actions">
+            <button type="button" class="btn-outline" id="btn-replay-intro" data-i18n="intro_replay">Replay introduction</button>
+            <button type="button" class="btn-outline" id="btn-start-tutorial" data-i18n="tutorial_replay">Start tutorial</button>
+          </div>
         </div>
 
         <div class="settings-grid settings-simple">
@@ -1329,6 +1333,84 @@
     </div>
   </dialog>
 
+  <dialog id="intro-dialog" class="intro-dialog" aria-labelledby="intro-title">
+    <div class="intro-shell">
+      <header class="intro-header">
+        <span class="intro-wordmark">NOVAPULSE <span class="intro-header-line"></span> <span id="intro-title" data-i18n="intro_title">Introduction</span></span>
+        <div class="intro-settings-actions">
+          <button type="button" class="btn-outline" id="intro-next" data-i18n="intro_next">Next</button>
+          <button type="button" class="btn-outline" id="intro-skip" data-i18n="intro_skip">Skip</button>
+        </div>
+      </header>
+      <div class="intro-content">
+        <div class="intro-visual" aria-hidden="true">
+          <div class="intro-orbit orbit-outer"></div>
+          <div class="intro-orbit orbit-inner"></div>
+          <div class="intro-art intro-art-idea">
+            <svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M56 96c0-10-19-19-19-43a43 43 0 0 1 86 0c0 24-19 33-19 43v11H56zM59 117h42M65 128h30M72 138h16M70 102V78l-12-13m32 37V78l12-13M70 78h20"/>
+              <path d="M80 1v-8M30 22l-8-7M15 54H4m126-32 8-7m7 39h11"/>
+            </svg>
+          </div>
+          <div class="intro-art intro-art-code">
+            <div class="intro-code-window">
+              <div class="intro-code-bar"><i></i><i></i><i></i></div>
+              <code><span>const idea = "NovaPulse";</span><span>const app = AI.build(idea);</span><span>app.connectModules();</span><span>app.ready();</span></code>
+            </div>
+          </div>
+          <div class="intro-art intro-art-analysis">
+            <svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="36" y="36" width="88" height="88" rx="12"/><rect x="54" y="54" width="52" height="52" rx="5"/>
+              <path d="M56 24v12m16-12v12m16-12v12m16-12v12M56 124v12m16-12v12m16-12v12m16-12v12M24 56h12m-12 16h12m-12 16h12m-12 16h12m88-48h12m-12 16h12m-12 16h12m-12 16h12M65 81h9l5-12 8 23 5-11h5"/>
+            </svg>
+          </div>
+          <div class="intro-art intro-art-reveal">
+            <svg viewBox="0 0 100 100">
+              <defs>
+                <mask id="intro-logo-mask" mask-type="luminance">
+                  <image href="../../assets/icon.png" width="100" height="100"/>
+                </mask>
+              </defs>
+              <rect width="100" height="100" fill="currentColor" mask="url(#intro-logo-mask)"/>
+            </svg>
+          </div>
+        </div>
+        <div class="intro-copy" aria-live="polite" aria-atomic="true">
+          <section data-intro-copy="0">
+            <p class="intro-kicker" data-i18n="intro_idea_label">01 / The idea</p>
+            <h1 id="intro-heading" data-i18n="intro_idea_title">A human imagined it.</h1>
+            <p data-i18n="intro_idea_desc">NovaPulse began as an idea for a simpler way to understand a PC.</p>
+          </section>
+          <section data-intro-copy="1" hidden>
+            <p class="intro-kicker" data-i18n="intro_ai_label">02 / Creation</p>
+            <h2 data-i18n="intro_ai_title">AI built the application.</h2>
+            <p data-i18n="intro_ai_desc">The idea became software through development with AI.</p>
+          </section>
+          <section data-intro-copy="2" hidden>
+            <p class="intro-kicker" data-i18n="intro_analysis_label">03 / Startup</p>
+            <h2 data-i18n="intro_analysis_title">Getting to know your PC.</h2>
+            <p data-i18n="intro_analysis_desc">NovaPulse reads the available system information during startup.</p>
+            <div class="intro-check-progress">
+              <progress id="intro-progress" value="0" max="1"></progress>
+              <span id="intro-progress-count"></span>
+            </div>
+            <p id="intro-preview-note" class="intro-note" data-i18n="intro_preview" hidden>Animation preview</p>
+          </section>
+          <section data-intro-copy="3" hidden>
+            <p class="intro-kicker" data-i18n="intro_reveal_label">04 / NovaPulse</p>
+            <h2 data-i18n="intro_reveal_title">Welcome to NovaPulse.</h2>
+            <p data-i18n="intro_reveal_desc">Imagined by people. Developed with AI.</p>
+            <p class="intro-credit">ARK LABS</p>
+          </section>
+        </div>
+      </div>
+      <footer class="intro-footer" aria-hidden="true">
+        <div class="intro-steps"><span></span><span></span><span></span><span></span></div>
+        <span id="intro-step-count">01 / 04</span>
+      </footer>
+    </div>
+  </dialog>
+
   <section id="pdf-report" aria-hidden="true"></section>
 
   <!-- Barre de progression pour les opérations longues (sans emoji) -->
@@ -1378,6 +1460,7 @@
   </div>
   <script src="i18n.js"></script>
   <script src="startup.js"></script>
+  <script src="intro.js"></script>
   <script src="experience.js"></script>
   <script src="app.js"></script>
   <script src="about.js"></script>

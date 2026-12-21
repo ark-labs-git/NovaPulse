@@ -1304,6 +1304,24 @@
     "performance_export": "导出 CSV",
     "performance_export_saved": "已保存性能 CSV。",
     "performance_export_failed": "无法保存性能 CSV。",
-    "export_options": "其他格式"
+    "export_options": "其他格式",
+    "intro_ai_desc": "这个想法通过人工智能开发变成了软件。",
+    "intro_ai_label": "02 / 创作",
+    "intro_ai_title": "AI 构建了这个应用。",
+    "intro_analysis_desc": "NovaPulse 在启动期间读取可用的系统信息。",
+    "intro_analysis_label": "03 / 启动",
+    "intro_analysis_title": "了解您的电脑。",
+    "intro_done": "完成",
+    "intro_idea_desc": "NovaPulse 最初是一个以更简单的方式了解 PC 的想法。",
+    "intro_idea_label": "01 / 想法",
+    "intro_idea_title": "这是一个人类想象出来的。",
+    "intro_next": "下一步",
+    "intro_preview": "动画预览",
+    "intro_replay": "重播介绍",
+    "intro_reveal_desc": "由人构思，使用 AI 开发。",
+    "intro_reveal_label": "04 / NovaPulse",
+    "intro_reveal_title": "欢迎来到诺瓦脉冲。",
+    "intro_skip": "跳过",
+    "intro_title": "简介"
   };
 });

@@ -1304,6 +1304,24 @@
     "performance_export": "تصدير CSV",
     "performance_export_saved": "تم حفظ الأداء بملف CSV.",
     "performance_export_failed": "تعذر حفظ الأداء بتنسيق CSV.",
-    "export_options": "تنسيقات أخرى"
+    "export_options": "تنسيقات أخرى",
+    "intro_ai_desc": "أصبحت الفكرة برمجية من خلال التطوير باستخدام الذكاء الاصطناعي.",
+    "intro_ai_label": "02/ الخلق",
+    "intro_ai_title": "بنى الذكاء الاصطناعي التطبيق.",
+    "intro_analysis_desc": "يقرأ NovaPulse معلومات النظام المتوفرة أثناء بدء التشغيل.",
+    "intro_analysis_label": "03/ بدء التشغيل",
+    "intro_analysis_title": "التعرف على جهاز الكمبيوتر الخاص بك.",
+    "intro_done": "إنهاء",
+    "intro_idea_desc": "بدأت NovaPulse كفكرة لطريقة أبسط لفهم جهاز الكمبيوتر.",
+    "intro_idea_label": "01/ الفكرة",
+    "intro_idea_title": "لقد تخيلها الإنسان.",
+    "intro_next": "التالي",
+    "intro_preview": "معاينة الرسوم المتحركة",
+    "intro_replay": "إعادة المقدمة",
+    "intro_reveal_desc": "تخيلها البشر. طُوّرت بالذكاء الاصطناعي.",
+    "intro_reveal_label": "04 / NovaPulse",
+    "intro_reveal_title": "مرحبا بكم في NovaPulse.",
+    "intro_skip": "تخطي",
+    "intro_title": "مقدمة"
   };
 });

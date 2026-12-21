@@ -2,9 +2,10 @@
 const path = require('path');
 const { nativeImage } = require('electron');
 const fs = require('fs');
+const { APP_ID, repairWindowsShortcuts } = require('./services/windows-app-identity');
 
 // Match the AppUserModelID embedded in the installed Start Menu shortcut.
-if (process.platform === 'win32') app.setAppUserModelId('com.novapulse.pc');
+if (process.platform === 'win32') app.setAppUserModelId(APP_ID);
 const { registerAll } = require('./ipc/handlers');
 const { checkForUpdatesWithNotify, isUpdateDownloaded, installDownloadedUpdate, UPDATE_CHECK_INTERVAL, setUpdateProgressHandler } = require('./services/updater');
 const { getSettings, setSetting, toggleStartup, addLogEntry } = require('./services/settings');
@@ -206,6 +207,15 @@ function createWindow() {
     }
   });
   mainWindow.setIcon(windowIcon);
+  if (process.platform === 'win32' && app.isPackaged) {
+    mainWindow.setAppDetails({
+      appId: APP_ID,
+      appIconPath: process.execPath,
+      appIconIndex: 0,
+      relaunchCommand: '"' + process.execPath + '"',
+      relaunchDisplayName: 'NovaPulse PC'
+    });
+  }
 
   mainWindow.loadFile(path.join(__dirname, '../renderer/index.html'));
 
@@ -292,6 +302,19 @@ if (!gotTheLock) {
   });
 
   app.whenReady().then(async () => {
+    if (process.platform === 'win32' && app.isPackaged) {
+      try {
+        repairWindowsShortcuts({
+          shell: require('electron').shell,
+          executable: process.execPath,
+          roamingAppData: app.getPath('appData'),
+          localAppData: process.env.LOCALAPPDATA,
+          programData: process.env.ProgramData
+        });
+      } catch (error) {
+        console.warn('[shortcuts] Could not repair legacy link:', error.message);
+      }
+    }
     await initFromSettings(getSettings, getSystemLanguage);
 
     createWindow();
