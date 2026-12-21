@@ -2,9 +2,11 @@
 
 <p align="center">
   <a href="https://github.com/ark-labs-git/NovaPulse/releases/latest/download/NovaPulse-Windows-Setup.exe"><strong>Download NovaPulse for Windows (.exe)</strong></a>
+  <br>
+  <a href="https://github.com/ark-labs-git/NovaPulse/releases/download/mobile-v0.1.0/NovaPulse-Mobile-Android-0.1.0.apk"><strong>Download NovaPulse Mobile for Android (.apk) — Preview</strong></a>
 </p>
 
-<p align="center"><strong>Windows is the only version currently available.</strong><br>macOS and Linux versions are in development. Android and iOS versions are planned.</p>
+<p align="center">Android preview for testing. iPhone builds are not yet available.<br>macOS and Linux versions are in development.</p>
 
 NovaPulse PC is a desktop application for viewing PC health information and running selected maintenance actions. The project is built with Electron and JavaScript. It does not require Java.
 
@@ -15,8 +17,12 @@ NovaPulse PC is a desktop application for viewing PC health information and runn
 | Windows | Available; distributed as a GitHub Release installer (`.exe`) |
 | macOS | In development; no public installer yet |
 | Linux | In development; no public package yet |
-| Android | Planned; no app yet |
-| iOS | Planned; no app yet |
+| Android | Preview APK for testing, linked above |
+| iOS | Mobile source available; no installable build published |
+
+NovaPulse Mobile is a separate Android and iOS app in [mobile/](mobile/README.md).
+The Android preview APK can be downloaded from the link above. iPhone testing requires
+an appropriate Apple distribution method or a compatible Expo Go development session.
 
 Do not describe a platform as available until its build has been created and published.
 

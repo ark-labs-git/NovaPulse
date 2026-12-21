@@ -1,0 +1,551 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  AccessibilityInfo, ActivityIndicator, Alert, Animated, AppState, BackHandler, Image, Linking,
+  Platform, Pressable, ScrollView, Share, StyleSheet, Text, useColorScheme,
+  useWindowDimensions, View
+} from 'react-native';
+import { StatusBar } from 'expo-status-bar';
+import * as Battery from 'expo-battery';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { LineIcon, type IconName } from './src/LineIcon';
+import { addReading, batteryPercent, defaults, formatBytes, recommendations, storageUsage, type Palette, type Preferences,
+  type Reading, type SavedData, type Theme } from './src/model';
+import { mapBatteryState, readDevice } from './src/telemetry';
+import { loadData, saveData } from './src/storage';
+import { translate, type StringKey } from './src/strings';
+
+type Tab = 'home' | 'tools' | 'history' | 'settings';
+type Detail = 'battery' | 'storage' | 'device' | 'record';
+type Colors = { bg: string; card: string; raised: string; text: string; muted: string;
+  line: string; accent: string; onAccent: string; tint: string };
+const accents: Record<Palette, [string, string]> = {
+  mono: ['#ffffff', '#17181c'], blue: ['#8bbcff', '#245caa'],
+  green: ['#78d8ae', '#216849'], gold: ['#e7c56b', '#795b12']
+};
+function colors(light: boolean, palette: Palette): Colors {
+  const accent = accents[palette][light ? 1 : 0];
+  return light
+    ? { bg: '#f3f4f6', card: '#ffffff', raised: '#e9eaee', text: '#17181c', muted: '#575b66',
+      line: '#d8d9df', accent, onAccent: '#ffffff', tint: accent + '16' }
+    : { bg: '#08090b', card: '#151619', raised: '#202126', text: '#f6f6f8', muted: '#a9acb6',
+      line: '#303239', accent, onAccent: '#111215', tint: accent + '18' };
+}
+const tabs: { id: Tab; icon: IconName }[] = [
+  { id: 'home', icon: 'home' }, { id: 'tools', icon: 'tools' },
+  { id: 'history', icon: 'history' }, { id: 'settings', icon: 'settings' }
+];
+const tools: { id: Exclude<Detail, 'record'>; icon: IconName; desc: StringKey }[] = [
+  { id: 'battery', icon: 'battery', desc: 'batteryDesc' },
+  { id: 'storage', icon: 'storage', desc: 'storageDesc' },
+  { id: 'device', icon: 'device', desc: 'deviceDesc' }
+];
+const locale = () => Intl.DateTimeFormat().resolvedOptions().locale;
+
+function MobileApp() {
+  const initial = useRef(defaults(locale()));
+  const dataRef = useRef<SavedData>(initial.current);
+  const [data, setData] = useState(initial.current);
+  const [ready, setReady] = useState(false);
+  const [reading, setReading] = useState<Reading | null>(null);
+  const [busy, setBusy] = useState(false);
+  const busyRef = useRef(false);
+  const [tab, setTab] = useState<Tab>('home');
+  const [detail, setDetail] = useState<Detail | null>(null);
+  const [record, setRecord] = useState<Reading | null>(null);
+  const [intro, setIntro] = useState<number | null>(null);
+  const [checked, setChecked] = useState<number[]>([]);
+  const [notice, setNotice] = useState('');
+  const [session, setSession] = useState<{ at: number; level: number } | null>(null);
+  const sessionRef = useRef<{ at: number; level: number } | null>(null);
+  const sessionBusy = useRef(false);
+  const [sessionPending, setSessionPending] = useState(false);
+  const [sessionResult, setSessionResult] = useState<{ seconds: number; change: number | null } | null>(null);
+  const [now, setNow] = useState(Date.now());
+  const noticeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const systemScheme = useColorScheme();
+  const { width } = useWindowDimensions();
+  const p = data.preferences;
+  const light = p.theme === 'light' || (p.theme === 'system' && systemScheme === 'light');
+  const c = colors(light, p.palette);
+  const t = (key: StringKey) => translate(p.language, key);
+
+  const notify = useCallback((message: string) => {
+    setNotice(message);
+    if (noticeTimer.current) clearTimeout(noticeTimer.current);
+    noticeTimer.current = setTimeout(() => setNotice(''), 3500);
+  }, []);
+
+  const commit = useCallback((next: SavedData) => {
+    dataRef.current = next;
+    setData(next);
+    try { saveData(next); return true; }
+    catch { notify(translate(next.preferences.language, 'storageError')); return false; }
+  }, [notify]);
+
+  const changePref = (patch: Partial<Preferences>) => {
+    commit({ ...dataRef.current, preferences: { ...dataRef.current.preferences, ...patch } });
+  };
+  const refresh = useCallback(async () => {
+    try { setReading(await readDevice()); } catch { setReading(null); }
+  }, []);
+
+  const stopSession = useCallback(async () => {
+    const active = sessionRef.current;
+    if (!active) return;
+    sessionRef.current = null;
+    setSession(null);
+    sessionBusy.current = true;
+    setSessionPending(true);
+    const seconds = Math.max(0, Math.floor((Date.now() - active.at) / 1000));
+    let end: number | null = null;
+    try { end = batteryPercent(await Battery.getBatteryLevelAsync()); } catch { /* Reading unavailable. */ }
+    setSessionResult({ seconds, change: end === null ? null : end - active.level });
+    sessionBusy.current = false;
+    setSessionPending(false);
+  }, []);
+
+  const startSession = async () => {
+    if (sessionBusy.current || sessionRef.current) return;
+    sessionBusy.current = true;
+    setSessionPending(true);
+    let level: number | null = null;
+    try { level = batteryPercent(await Battery.getBatteryLevelAsync()); } catch { /* Reading unavailable. */ }
+    if (level === null || AppState.currentState !== 'active') notify(t('sessionUnavailable'));
+    else {
+      const current = { at: Date.now(), level };
+      sessionRef.current = current;
+      setNow(current.at); setSession(current); setSessionResult(null);
+    }
+    sessionBusy.current = false;
+    setSessionPending(false);
+  };
+
+  useEffect(() => {
+    if (!session) return;
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    const listener = AppState.addEventListener('change', state => {
+      if (state === 'background') stopSession();
+    });
+    return () => { clearInterval(timer); listener.remove(); };
+  }, [session, stopSession]);
+  useEffect(() => {
+    if (detail !== 'battery' && sessionRef.current) stopSession();
+  }, [detail, session, stopSession]);
+
+  useEffect(() => {
+    let active = true;
+    loadData(locale()).then(saved => {
+      if (!active) return;
+      dataRef.current = saved;
+      setData(saved);
+      if (!saved.preferences.introSeen) setIntro(0);
+    }).catch(() => {
+      if (active) notify(translate(initial.current.preferences.language, 'loadError'));
+    }).finally(() => { if (active) setReady(true); });
+    refresh();
+    const appState = AppState.addEventListener('change', state => { if (state === 'active') refresh(); });
+    const level = Battery.addBatteryLevelListener(event => {
+      const value = event.batteryLevel;
+      setReading(old => old && ({ ...old, battery: value >= 0 && value <= 1 ? Math.round(value * 100) : null }));
+    });
+    const state = Battery.addBatteryStateListener(event => {
+      setReading(old => old && ({ ...old, batteryState: mapBatteryState(event.batteryState) }));
+    });
+    const interval = setInterval(() => { if (AppState.currentState === 'active') refresh(); }, 60000);
+    return () => {
+      active = false;
+      appState.remove(); level.remove(); state.remove(); clearInterval(interval);
+      if (noticeTimer.current) clearTimeout(noticeTimer.current);
+    };
+  }, [notify, refresh]);
+
+  const analyze = async () => {
+    if (busyRef.current) return;
+    busyRef.current = true;
+    setBusy(true);
+    try {
+      const result = await readDevice();
+      setReading(result);
+      if (commit({ ...dataRef.current, history: addReading(dataRef.current.history, result) })) notify(t('saved'));
+    } catch { notify(t('noReading')); }
+    finally { busyRef.current = false; setBusy(false); }
+  };
+  const openDetail = (id: Detail, item?: Reading) => {
+    setDetail(id); setRecord(item ?? null); setChecked([]);
+  };
+  const switchTab = (id: Tab) => { setTab(id); setDetail(null); setRecord(null); setChecked([]); setNotice(''); };
+  const endIntro = () => { setIntro(null); changePref({ introSeen: true }); };
+  useEffect(() => {
+    const handler = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (intro !== null) {
+        setIntro(null);
+        commit({ ...dataRef.current, preferences: { ...dataRef.current.preferences, introSeen: true } });
+        return true;
+      }
+      if (detail) { setDetail(null); setRecord(null); return true; }
+      if (tab !== 'home') { setTab('home'); return true; }
+      return false;
+    });
+    return () => handler.remove();
+  }, [intro, detail, tab, commit]);
+  const nextIntro = () => {
+    if (intro === null || intro >= 2) endIntro();
+    else setIntro(intro + 1);
+  };
+  const date = (timestamp: number) => new Date(timestamp).toLocaleString(p.language, {
+    dateStyle: 'medium', timeStyle: 'short'
+  });
+  const reportText = (r: Reading) => [
+    t('report'), date(r.at), '', t('model') + ' · ' + (r.model || t('unknown')),
+    t('os') + ' · ' + (r.os || t('unknown')), t('memory') + ' · ' + formatBytes(r.memory, p.language),
+    t('battery') + ' · ' + (r.battery === null ? t('unknown') : r.battery + '%') + ' · ' + t(r.batteryState),
+    t('lowPower') + ' · ' + (r.lowPower === null ? t('unknown') : t(r.lowPower ? 'on' : 'off')),
+    t('free') + ' · ' + formatBytes(r.free, p.language),
+    t('total') + ' · ' + formatBytes(r.total, p.language)
+  ].join('\n');
+  const share = async (r: Reading) => {
+    try { await Share.share({ message: reportText(r), title: t('report') }); }
+    catch { notify(t('shareError')); }
+  };
+  const openSystem = async (kind: 'battery' | 'storage') => {
+    if (Platform.OS === 'android') {
+      try {
+        await Linking.sendIntent(kind === 'battery' ? 'android.intent.action.POWER_USAGE_SUMMARY' : 'android.settings.INTERNAL_STORAGE_SETTINGS');
+        return;
+      } catch { notify(t('settingsError')); }
+    }
+    Alert.alert(t(kind), t(Platform.OS === 'ios'
+      ? (kind === 'battery' ? 'iosBattery' : 'iosStorage')
+      : (kind === 'battery' ? 'androidBattery' : 'androidStorage')));
+  };
+  const openLink = async (url: string) => {
+    try { await Linking.openURL(url); } catch { notify(t('settingsError')); }
+  };
+  const clearHistory = () => Alert.alert(t('clear'), t('confirmClear'), [
+    { text: t('cancel'), style: 'cancel' },
+    { text: t('delete'), style: 'destructive', onPress: () => commit({ ...dataRef.current, history: [] }) }
+  ]);
+  const usage = storageUsage(reading?.free ?? null, reading?.total ?? null);
+  const current = detail === 'record' ? record : reading;
+  const s = makeStyles(c, light);
+  const icon = (name: IconName, size = 22, color = c.accent) => <LineIcon name={name} size={size} color={color} />;
+  const label = (key: StringKey) => <Text style={s.label}>{t(key)}</Text>;
+  const button = (text: string, onPress: () => void, primary = false, glyph?: IconName, disabled = false) =>
+    <Pressable accessibilityRole="button" disabled={disabled} onPress={onPress}
+      style={({ pressed }) => [s.button, primary ? s.primary : s.secondary, pressed && s.pressed, disabled && s.disabled]}>
+      {glyph && icon(glyph, 19, primary ? c.onAccent : c.accent)}
+      <Text style={[s.buttonText, { color: primary ? c.onAccent : c.text }]}>{text}</Text>
+    </Pressable>;
+  const meter = (percent: number | null) => <View style={s.track} accessibilityRole="progressbar"
+    accessibilityValue={percent === null ? undefined : { min: 0, max: 100, now: percent }}>
+    <View style={[s.fill, { width: (percent ?? 0) + '%' }]} />
+  </View>;
+  const row = (key: StringKey, value: string) => <View style={s.dataRow}>
+    <Text style={s.rowLabel}>{t(key)}</Text><Text selectable style={s.rowValue}>{value}</Text>
+  </View>;
+  const metric = (id: 'battery' | 'storage', value: string, percent: number | null, sub: string) =>
+    <Pressable accessibilityRole="button" onPress={() => openDetail(id)}
+      style={({ pressed }) => [s.card, s.metric, width >= 650 && s.half, pressed && s.pressed]}>
+      <View style={s.cardTop}><View style={s.iconBox}>{icon(id)}</View>{icon('arrow', 18, c.muted)}</View>
+      <Text style={s.metricLabel}>{t(id)}</Text><Text style={s.metricValue}>{value}</Text>
+      {meter(percent)}<Text style={s.small}>{sub}</Text>
+    </Pressable>;
+  const option = <T extends string>(value: T, selected: T, title: string, onPress: () => void) =>
+    <Pressable key={value} accessibilityRole="button" accessibilityState={{ selected: value === selected }}
+      onPress={onPress} style={[s.option, value === selected && s.optionActive]}>
+      <Text style={[s.optionText, value === selected && { color: c.accent }]}>{title}</Text>
+    </Pressable>;
+
+  return <SafeAreaView style={s.safe} edges={['top', 'bottom', 'left', 'right']}>
+    <StatusBar style={light ? 'dark' : 'light'} />
+    {!ready ? <View style={s.center}><ActivityIndicator color={c.accent} /></View> : intro !== null ?
+      <View style={s.introPage}>
+        <View style={s.headerInner}>
+          <Text style={s.brand}>NOVAPULSE</Text>
+          {button(t('skip'), endIntro)}
+        </View>
+        <ScrollView contentContainerStyle={s.introScroll}>
+          <IntroScene key={intro} index={intro} color={c.accent} background={c.tint}
+            title={t((['intro1', 'intro2', 'intro3'] as const)[intro])}
+            description={t((['intro1d', 'intro2d', 'intro3d'] as const)[intro])} styles={s} />
+        </ScrollView>
+        <View style={s.introBottom}>
+          <View style={s.dots}>{[0, 1, 2].map(n => <View key={n} style={[s.dot, n <= intro && { backgroundColor: c.accent }]} />)}</View>
+          {button(t(intro === 2 ? 'finish' : 'next'), nextIntro, true, 'arrow')}
+        </View>
+      </View> : <>
+      <View style={s.header}>
+        <View style={s.headerInner}>
+          <View style={s.brandGroup}>
+            <Image source={require('./assets/icon.png')} style={s.logo} accessibilityLabel="NovaPulse" />
+            <View><Text style={s.brand}>NOVAPULSE</Text><Text style={s.brandSub}>{t('mobile')}</Text></View>
+          </View>
+          <Pressable accessibilityRole="button" accessibilityLabel={t('refresh')} onPress={refresh}
+            style={({ pressed }) => [s.headerButton, pressed && s.pressed]}>{icon('refresh')}</Pressable>
+        </View>
+      </View>
+      <ScrollView key={tab + ':' + detail} style={s.scroll} contentContainerStyle={s.scrollContent}
+        showsVerticalScrollIndicator={false}>
+        <View style={s.content}>
+          {detail ? <>
+            <Pressable accessibilityRole="button" onPress={() => { setDetail(null); setRecord(null); }}
+              style={s.back}>{icon('back', 18)}<Text style={s.backText}>{t('back')}</Text></Pressable>
+            <Text style={s.title}>{t(detail === 'record' ? 'report' : detail)}</Text>
+            {current ? <>
+              {detail === 'record' && <Text style={s.subtitle}>{date(current.at)}</Text>}
+              <View style={s.card}>
+                {detail === 'battery' ? <>
+                  <View style={s.cardTop}><View style={s.iconBox}>{icon('battery')}</View></View>
+                  <Text style={s.metricValue}>{current.battery === null ? '—' : current.battery + '%'}</Text>
+                  {meter(current.battery)}
+                  {row('battery', t(current.batteryState))}
+                  {row('lowPower', current.lowPower === null ? t('unknown') : t(current.lowPower ? 'on' : 'off'))}
+                </> : detail === 'storage' ? <>
+                  <Text style={s.metricValue}>{formatBytes(current.free, p.language)}</Text>
+                  <Text style={s.small}>{t('free')}</Text>{meter(storageUsage(current.free, current.total) === null ? null : 100 - storageUsage(current.free, current.total)!)}
+                  {row('used', formatBytes(current.free !== null && current.total !== null &&
+                    current.total >= current.free ? current.total - current.free : null, p.language))}
+                  {row('total', formatBytes(current.total, p.language))}
+                </> : <>
+                  {row('model', current.model || t('unknown'))}{row('os', current.os || t('unknown'))}
+                  {row('memory', formatBytes(current.memory, p.language))}
+                  {detail === 'record' && <>
+                    {row('battery', current.battery === null ? t('unknown') : current.battery + '%')}
+                    {row('free', formatBytes(current.free, p.language))}
+                  </>}
+                </>}
+              </View>
+              {detail === 'record' && button(t('share'), () => share(current), false, 'share')}
+            </> : <Text style={s.subtitle}>{t('noReading')}</Text>}
+            {detail === 'battery' && <View style={s.card}>
+              <Text style={s.listTitle}>{t('batterySession')}</Text>
+              <Text style={s.small}>{t('sessionHint')}</Text>
+              {(session || sessionResult) && row('sessionDuration', (() => {
+                const seconds = session ? Math.max(0, Math.floor((now - session.at) / 1000)) : sessionResult!.seconds;
+                return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+              })())}
+              {sessionResult && row('sessionChange', sessionResult.change === null ? '—' :
+                (sessionResult.change > 0 ? '+' : '') + sessionResult.change)}
+              {button(t(session ? 'sessionStop' : 'sessionStart'), session ? stopSession : startSession,
+                true, undefined, sessionPending)}
+              <Text style={s.note}>{t('sessionNote')}</Text>
+            </View>}
+            {(detail === 'battery' || detail === 'storage') && <>
+              {label('checklist')}
+              <View style={s.card}>
+                {(detail === 'battery' ? ['batteryTip1', 'batteryTip2', 'batteryTip3'] as const :
+                  ['storageTip1', 'storageTip2', 'storageTip3'] as const).map((key, index) =>
+                  <Pressable key={key} accessibilityRole="checkbox" accessibilityState={{ checked: checked.includes(index) }}
+                    onPress={() => setChecked(old => old.includes(index) ? old.filter(n => n !== index) : [...old, index])}
+                    style={s.checkRow}>
+                    <View style={[s.checkbox, checked.includes(index) && { backgroundColor: c.tint }]}>
+                      {checked.includes(index) && icon('check', 17)}
+                    </View><Text style={s.checkText}>{t(key)}</Text>
+                  </Pressable>)}
+              </View>
+              {button(t(detail === 'battery' ? 'batterySettings' : 'storageSettings'),
+                () => openSystem(detail), false, 'settings')}
+              <Text style={s.note}>{t('limits')}</Text>
+            </>}
+          </> : tab === 'home' ? <>
+            <View style={s.hero}>
+              <View style={s.heroTop}><Text style={s.kicker}>{t('overview')}</Text>
+                <View style={s.heroGlyph}>{icon('device', 36)}</View></View>
+              <Text style={s.heroTitle}>{t('hello')}</Text>
+              <Text style={s.subtitle}>{t('introHome')}</Text>
+              <Pressable accessibilityRole="button" disabled={busy} onPress={analyze}
+                style={({ pressed }) => [s.button, s.primary, pressed && s.pressed, busy && s.disabled]}>
+                {busy ? <ActivityIndicator color={c.onAccent} /> : icon('bolt', 20, c.onAccent)}
+                <Text style={[s.buttonText, { color: c.onAccent }]}>{t(busy ? 'analyzing' : 'analyze')}</Text>
+              </Pressable>
+            </View>
+            {label('lastReading')}
+            <View style={s.metrics}>
+              {metric('battery', reading?.battery == null ? '—' : reading.battery + '%',
+                reading?.battery ?? null, reading ? t(reading.batteryState) : t('unknown'))}
+              {metric('storage', formatBytes(reading?.free ?? null, p.language), usage === null ? null : 100 - usage, t('free'))}
+            </View>
+            <Pressable accessibilityRole="button" onPress={() => openDetail('device')} style={s.card}>
+              <View style={s.listRow}><View style={s.iconBox}>{icon('device')}</View>
+                <View style={s.flex}><Text style={s.listTitle}>{t('device')}</Text>
+                  <Text style={s.small}>{reading?.model || t('unknown')}</Text></View>{icon('arrow', 18, c.muted)}</View>
+            </Pressable>
+            <View style={s.card}>
+              <Text style={s.listTitle}>{t('recommendations')}</Text>
+              {recommendations(reading).map(advice => <Text key={advice} style={s.small}>{t(advice)}</Text>)}
+            </View>
+          </> : tab === 'tools' ? <>
+            <Text style={s.title}>{t('tools')}</Text><Text style={s.subtitle}>{t('toolIntro')}</Text>
+            {tools.map(tool => <Pressable key={tool.id} accessibilityRole="button" onPress={() => openDetail(tool.id)}
+              style={({ pressed }) => [s.card, pressed && s.pressed]}>
+              <View style={s.listRow}><View style={s.iconBox}>{icon(tool.icon)}</View>
+                <View style={s.flex}><Text style={s.listTitle}>{t(tool.id)}</Text>
+                  <Text style={s.small}>{t(tool.desc)}</Text></View>{icon('arrow', 18, c.muted)}</View>
+            </Pressable>)}
+          </> : tab === 'history' ? <>
+            <Text style={s.title}>{t('history')}</Text><Text style={s.subtitle}>{t('historyIntro')}</Text>
+            {data.history.length === 0 ? <View style={s.card}>
+              <View style={s.iconBox}>{icon('history')}</View><Text style={s.listTitle}>{t('emptyHistory')}</Text>
+              <Text style={s.small}>{t('emptyHint')}</Text>
+            </View> : <>
+              {data.history.map((item, index) => <Pressable key={item.at + ':' + index} accessibilityRole="button"
+                onPress={() => openDetail('record', item)} style={s.card}>
+                <View style={s.listRow}><View style={s.iconBox}>{icon('history')}</View>
+                  <View style={s.flex}><Text style={s.listTitle}>{date(item.at)}</Text>
+                    <Text style={s.small}>{t('battery')} · {item.battery === null ? '—' : item.battery + '%'}  ·  {t('free')} · {formatBytes(item.free, p.language)}</Text>
+                  </View>{icon('arrow', 18, c.muted)}</View>
+              </Pressable>)}
+              {button(t('clear'), clearHistory)}
+            </>}
+          </> : <>
+            <Text style={s.title}>{t('settings')}</Text>
+            <View style={s.card}>
+              <Text style={s.listTitle}>{t('appearance')}</Text>
+              <View style={s.options}>{(['dark', 'light', 'system'] as Theme[]).map(value =>
+                option(value, p.theme, t(value), () => changePref({ theme: value })))}</View>
+              <Text style={s.listTitle}>{t('palette')}</Text>
+              <View style={s.options}>{(['mono', 'blue', 'green', 'gold'] as Palette[]).map(value =>
+                option(value, p.palette, t(value), () => changePref({ palette: value })))}</View>
+            </View>
+            <View style={s.card}>
+              <Text style={s.listTitle}>{t('language')}</Text>
+              <View style={s.options}>
+                {option('fr', p.language, 'Français', () => changePref({ language: 'fr' }))}
+                {option('en', p.language, 'English', () => changePref({ language: 'en' }))}
+              </View>
+              {button(t('replay'), () => setIntro(0), false, 'refresh')}
+            </View>
+            <View style={s.card}>
+              <Text style={s.listTitle}>{t('about')}</Text><Text style={s.small}>{t('aboutText')}</Text>
+              {button(t('discord'), () => openLink('https://discord.gg/gHykvjz9nB'), false, 'arrow')}
+              {button(t('donate'), () => openLink('https://ko-fi.com/arklabs'), false, 'arrow')}
+            </View>
+          </>}
+        </View>
+      </ScrollView>
+      {notice !== '' && <View style={s.notice} accessibilityLiveRegion="polite"><Text style={s.noticeText}>{notice}</Text></View>}
+      <View style={s.nav}>
+        {tabs.map(item => <Pressable key={item.id} accessibilityRole="tab"
+          accessibilityState={{ selected: tab === item.id }} onPress={() => switchTab(item.id)}
+          style={({ pressed }) => [s.navItem, pressed && s.pressed]}>
+          <View style={[s.navIcon, tab === item.id && { backgroundColor: c.tint }]}>
+            {icon(item.icon, 22, tab === item.id ? c.accent : c.muted)}
+          </View>
+          <Text style={[s.navText, { color: tab === item.id ? c.accent : c.muted }]}>{t(item.id)}</Text>
+        </Pressable>)}
+      </View>
+    </>}
+  </SafeAreaView>;
+}
+
+function IntroScene({ index, color, background, title, description, styles: s }: {
+  index: number; color: string; background: string; title: string; description: string;
+  styles: ReturnType<typeof makeStyles>;
+}) {
+  const opacity = useRef(new Animated.Value(1)).current;
+  useEffect(() => {
+    let active = true;
+    AccessibilityInfo.isReduceMotionEnabled().then(reduced => {
+      if (!active || reduced) return;
+      opacity.setValue(0);
+      Animated.timing(opacity, { toValue: 1, duration: 450, useNativeDriver: true }).start();
+    }).catch(() => {});
+    return () => { active = false; opacity.stopAnimation(); };
+  }, [opacity]);
+  return <Animated.View style={[s.introScene, { opacity }]}>
+    <View style={[s.introArt, { backgroundColor: background, borderColor: color + '44' }]}>
+      <LineIcon name={index === 0 ? 'bolt' : index === 1 ? 'tools' : 'device'} size={72} color={color} />
+    </View>
+    <Text style={s.kicker}>0{index + 1} / 03</Text>
+    <Text style={s.introTitle}>{title}</Text><Text style={s.introDesc}>{description}</Text>
+  </Animated.View>;
+}
+
+export default function App() {
+  return <SafeAreaProvider><MobileApp /></SafeAreaProvider>;
+}
+
+function makeStyles(c: Colors, _light: boolean) {
+  return StyleSheet.create({
+    safe: { flex: 1, backgroundColor: c.bg },
+    center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+    flex: { flex: 1, minWidth: 0 },
+    header: { borderBottomWidth: 1, borderColor: c.line, backgroundColor: c.bg },
+    headerInner: { width: '100%', maxWidth: 820, alignSelf: 'center', paddingHorizontal: 20,
+      minHeight: 66, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+    brandGroup: { flexDirection: 'row', alignItems: 'center', gap: 11 },
+    logo: { width: 40, height: 40, borderRadius: 12 },
+    brand: { color: c.text, fontSize: 16, fontWeight: '800', letterSpacing: 2 },
+    brandSub: { color: c.muted, fontSize: 10, fontWeight: '600', letterSpacing: 1.2, marginTop: 2 },
+    headerButton: { width: 44, height: 44, borderRadius: 14, borderWidth: 1, borderColor: c.line,
+      backgroundColor: c.card, alignItems: 'center', justifyContent: 'center' },
+    scroll: { flex: 1 },
+    scrollContent: { flexGrow: 1, alignItems: 'center', paddingBottom: 24 },
+    content: { width: '100%', maxWidth: 820, padding: 18, gap: 14 },
+    hero: { padding: 20, borderRadius: 24, borderWidth: 1, borderColor: c.line, backgroundColor: c.card, gap: 10 },
+    heroTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+    heroGlyph: { width: 54, height: 54, borderRadius: 18, borderWidth: 1, borderColor: c.line,
+      backgroundColor: c.tint, justifyContent: 'center', alignItems: 'center' },
+    kicker: { color: c.accent, fontSize: 11, letterSpacing: 1.6, fontWeight: '700', textTransform: 'uppercase' },
+    heroTitle: { color: c.text, fontSize: 32, fontWeight: '800', letterSpacing: -1.2 },
+    title: { color: c.text, fontSize: 28, fontWeight: '800', letterSpacing: -.7 },
+    subtitle: { color: c.muted, fontSize: 16, lineHeight: 23 },
+    label: { color: c.muted, fontSize: 12, fontWeight: '700', letterSpacing: 1.2,
+      textTransform: 'uppercase', marginTop: 5 },
+    card: { padding: 17, borderRadius: 20, borderWidth: 1, borderColor: c.line, backgroundColor: c.card, gap: 11 },
+    metrics: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
+    metric: { width: '100%', flexGrow: 1 },
+    half: { width: '48%', flexGrow: 1 },
+    cardTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+    iconBox: { width: 46, height: 46, borderRadius: 15, backgroundColor: c.tint,
+      borderWidth: 1, borderColor: c.line, alignItems: 'center', justifyContent: 'center' },
+    metricLabel: { color: c.muted, fontSize: 14, fontWeight: '600' },
+    metricValue: { color: c.text, fontSize: 30, fontWeight: '800', letterSpacing: -.8 },
+    track: { height: 7, borderRadius: 6, backgroundColor: c.raised, overflow: 'hidden' },
+    fill: { height: '100%', borderRadius: 6, backgroundColor: c.accent },
+    small: { color: c.muted, fontSize: 14, lineHeight: 20 },
+    listRow: { flexDirection: 'row', alignItems: 'center', gap: 13 },
+    listTitle: { color: c.text, fontSize: 17, fontWeight: '700' },
+    button: { minHeight: 48, paddingVertical: 11, paddingHorizontal: 15, borderRadius: 14,
+      flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 9, borderWidth: 1 },
+    primary: { backgroundColor: c.accent, borderColor: c.accent },
+    secondary: { backgroundColor: c.card, borderColor: c.line },
+    buttonText: { fontSize: 15, fontWeight: '700', flexShrink: 1, textAlign: 'center' },
+    pressed: { opacity: .72 },
+    disabled: { opacity: .55 },
+    back: { flexDirection: 'row', alignItems: 'center', gap: 5, minHeight: 44, alignSelf: 'flex-start' },
+    backText: { color: c.accent, fontSize: 15, fontWeight: '600' },
+    dataRow: { flexDirection: 'row', justifyContent: 'space-between', gap: 12,
+      borderTopWidth: 1, borderColor: c.line, paddingTop: 12 },
+    rowLabel: { color: c.muted, fontSize: 15, flex: 1 },
+    rowValue: { color: c.text, fontSize: 15, fontWeight: '600', flex: 1, textAlign: 'right' },
+    checkRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, minHeight: 44, paddingVertical: 6 },
+    checkbox: { width: 24, height: 24, borderWidth: 1, borderColor: c.line, borderRadius: 7,
+      alignItems: 'center', justifyContent: 'center' },
+    checkText: { color: c.text, fontSize: 15, lineHeight: 22, flex: 1 },
+    note: { color: c.muted, fontSize: 13, lineHeight: 19, paddingHorizontal: 3 },
+    options: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+    option: { minHeight: 44, paddingHorizontal: 13, paddingVertical: 9, borderRadius: 12,
+      borderWidth: 1, borderColor: c.line, justifyContent: 'center', backgroundColor: c.raised },
+    optionActive: { backgroundColor: c.tint, borderColor: c.accent },
+    optionText: { color: c.text, fontSize: 14, fontWeight: '600' },
+    nav: { flexDirection: 'row', borderTopWidth: 1, borderColor: c.line, backgroundColor: c.card,
+      paddingHorizontal: 8, paddingTop: 6, paddingBottom: 4 },
+    navItem: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 3, minHeight: 54 },
+    navIcon: { width: 48, height: 28, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+    navText: { fontSize: 11, fontWeight: '700' },
+    notice: { backgroundColor: c.raised, borderTopWidth: 1, borderColor: c.line, padding: 10 },
+    noticeText: { color: c.text, textAlign: 'center', fontSize: 14 },
+    introPage: { flex: 1, padding: 18 },
+    introScroll: { flexGrow: 1 },
+    introScene: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 14, paddingHorizontal: 16 },
+    introArt: { width: 150, height: 150, borderRadius: 75, borderWidth: 1,
+      alignItems: 'center', justifyContent: 'center', marginBottom: 16 },
+    introTitle: { color: c.text, fontSize: 31, fontWeight: '800', textAlign: 'center', letterSpacing: -.8 },
+    introDesc: { color: c.muted, fontSize: 17, lineHeight: 25, textAlign: 'center', maxWidth: 460 },
+    introBottom: { width: '100%', maxWidth: 820, alignSelf: 'center', flexDirection: 'row',
+      alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingVertical: 10 },
+    dots: { flexDirection: 'row', gap: 6 },
+    dot: { width: 18, height: 4, borderRadius: 4, backgroundColor: c.line }
+  });
+}
