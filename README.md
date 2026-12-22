@@ -3,7 +3,9 @@
 <p align="center">
   <a href="https://github.com/ark-labs-git/NovaPulse/releases/latest/download/NovaPulse-Windows-Setup.exe"><strong>Download NovaPulse for Windows (.exe)</strong></a>
   <br>
-  <a href="https://github.com/ark-labs-git/NovaPulse/releases/download/mobile-v0.1.2/NovaPulse-Mobile-Android-0.1.2.apk"><strong>Download NovaPulse Mobile for Android (.apk) — Preview</strong></a>
+  <a href="https://github.com/ark-labs-git/NovaPulse/releases/tag/mobile-v0.1.2"><strong>NovaPulse Mobile for Android — Preview downloads</strong></a>
+  <br>
+  <a href="https://github.com/ark-labs-git/NovaPulse/releases/download/mobile-v0.1.2/NovaPulse-Mobile-Android-0.1.2.apk">Direct APK download</a>
 </p>
 
 <p align="center">Android preview for testing. iPhone builds are not yet available.<br>macOS and Linux versions are in development.</p>
@@ -21,7 +23,9 @@ NovaPulse PC is a desktop application for viewing PC health information and runn
 | iOS | Mobile source available; no installable build published |
 
 NovaPulse Mobile is a separate Android and iOS app in [mobile/](mobile/README.md).
-The Android preview APK can be downloaded from the link above. iPhone testing requires
+Open the Android preview release above and select `NovaPulse-Mobile-Android-0.1.2.apk`
+under Assets. If the GitHub app does not open the download, open the release page
+in your phone's browser. iPhone testing requires
 an appropriate Apple distribution method or a compatible Expo Go development session.
 
 Do not describe a platform as available until its build has been created and published.
