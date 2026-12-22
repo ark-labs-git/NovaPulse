@@ -46,7 +46,22 @@ jobs:
       - name: Build standalone preview APK
         run: |
           cd android
-          bash ./gradlew :app:assembleRelease --no-daemon
+          set +e
+          bash ./gradlew :app:assembleRelease --no-daemon --stacktrace --console=plain > ../android-build.log 2>&1
+          build_status=$?
+          tail -n 40 ../android-build.log
+          if [ "$build_status" -ne 0 ]; then
+            diagnostics=$(grep -Ei 'FAILURE:|What went wrong:|A problem occurred|Could not |Execution failed for|Caused by:|^e: |^error:' ../android-build.log | tail -n 15)
+            if [ -z "$diagnostics" ]; then diagnostics=$(tail -n 15 ../android-build.log); fi
+            {
+              echo '### Android build diagnostics'
+              echo '```text'
+              printf '%s\n' "$diagnostics"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            printf '%s\n' "$diagnostics" | while IFS= read -r line; do echo "::error::$line"; done
+          fi
+          exit "$build_status"
       - name: Publish Android preview
         env:
           GH_TOKEN: ${{ github.token }}
