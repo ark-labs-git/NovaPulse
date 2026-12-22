@@ -2,7 +2,7 @@
   "expo": {
     "name": "NovaPulse",
     "slug": "novapulse-mobile",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -19,12 +19,17 @@
       }
     },
     "plugins": [
-      ["expo-splash-screen", {
-        "image": "./assets/android-icon-foreground.png",
-        "imageWidth": 220,
-        "backgroundColor": "#08090b",
-        "dark": { "backgroundColor": "#08090b" }
-      }]
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/android-icon-foreground.png",
+          "imageWidth": 220,
+          "backgroundColor": "#08090b",
+          "dark": {
+            "backgroundColor": "#08090b"
+          }
+        }
+      ]
     ]
   }
 }

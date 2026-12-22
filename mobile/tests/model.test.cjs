@@ -12,7 +12,7 @@ const compiled = ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
 const modelModule = new Module(filename, module);
 modelModule.filename = filename;
 modelModule._compile(compiled, filename);
-const { defaults, batteryPercent, storageUsage, formatBytes, addReading, parseSaved, recommendations } = modelModule.exports;
+const { defaults, batteryPercent, storageUsage, formatBytes, addReading, parseSaved, recommendations, medianRate } = modelModule.exports;
 
 test('defaults use the device language and monochrome theme', () => {
   assert.equal(defaults('fr-FR').preferences.language, 'fr');
@@ -43,4 +43,53 @@ test('recommendations use measured values only', () => {
   assert.deepEqual(recommendations({ free: 1024, total: 4096, battery: 15, batteryState: 'unplugged' }),
     ['storageAdvice', 'batteryAdvice']);
   assert.deepEqual(recommendations({ free: null, total: null, battery: null, batteryState: 'unknown' }), ['noData']);
+});
+
+test('older saves gain defaults and malformed benchmark data is discarded', () => {
+  const parsed = parseSaved(JSON.stringify({
+    preferences: { showBattery: false },
+    benchmarks: [{ at: 1, rates: [10, 30, 20] }, { at: 2, rates: [0, 1, 2] }],
+    update: { checkedAt: 1, version: '0.2.0' }
+  }), 'en');
+  assert.equal(parsed.preferences.showBattery, false);
+  assert.equal(parsed.preferences.showStorage, true);
+  assert.equal(parsed.preferences.autoUpdates, true);
+  assert.equal(parsed.benchmarks.length, 1);
+  assert.equal(medianRate(parsed.benchmarks[0].rates), 20);
+  assert.equal(parsed.update.version, '0.2.0');
+  assert.equal(parseSaved('{"update":{"checkedAt":1,"version":"bad"}}', 'en').update, null);
+});
+
+function loadSource(name) {
+  const source = path.join(__dirname, '../src/' + name + '.ts');
+  const output = ts.transpileModule(fs.readFileSync(source, 'utf8'), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 }
+  }).outputText;
+  const loaded = new Module(source, module);
+  loaded.filename = source;
+  loaded.require = id => id === './model' ? modelModule.exports : require(id);
+  loaded._compile(output, source);
+  return loaded.exports;
+}
+
+test('updates select only published Android APK releases', () => {
+  const { compareVersions, latestAndroidVersion } = loadSource('updates');
+  assert.equal(compareVersions('0.10.0', '0.2.9'), 1);
+  assert.equal(compareVersions('1.0.0', '1.0.0'), 0);
+  assert.equal(latestAndroidVersion([
+    { tag_name: 'v1.0.6', assets: [{ name: 'setup.exe' }] },
+    { tag_name: 'mobile-v0.3.0', draft: true, assets: [{ name: 'app.apk' }] },
+    { tag_name: 'mobile-v0.2.0', assets: [{ name: 'app.apk' }] },
+    { tag_name: 'mobile-v0.1.9', assets: [{ name: 'app.apk' }] }
+  ]), '0.2.0');
+  assert.equal(latestAndroidVersion(null), null);
+});
+
+test('CSV escapes quotes and exports benchmark medians', () => {
+  const { csvCell, makeCsv } = loadSource('csv');
+  assert.equal(csvCell('A "B", C'), '"A ""B"", C"');
+  assert.equal(csvCell(null), '""');
+  const csv = makeCsv([], [{ at: 1, rates: [10, 30, 20] }]);
+  assert.match(csv, /"benchmark"/);
+  assert.match(csv, /"20"$/);
 });

@@ -12,5 +12,5 @@ export async function loadData(locale: string): Promise<SavedData> {
 export function saveData(data: SavedData): void {
   const target = file();
   if (!target.exists) target.create();
-  target.write(JSON.stringify(data));
+  target.writeSync(JSON.stringify(data));
 }

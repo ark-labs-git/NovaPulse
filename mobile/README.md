@@ -1,7 +1,7 @@
 # NovaPulse Mobile
 
 Application Android et iPhone de NovaPulse, développée avec React Native et Expo.
-La version actuelle est un prototype fonctionnel 0.1.2.
+La version actuelle est une préversion 0.2.0.
 
 ## Fonctions
 
@@ -12,6 +12,11 @@ La version actuelle est un prototype fonctionnel 0.1.2.
 - Conseils et listes de rangement à cocher. Sur Android, les boutons peuvent ouvrir les réglages système correspondants. Sur iPhone, le chemin des réglages est indiqué.
 - Analyses enregistrées localement, consultation, partage volontaire d’un rapport et effacement de l’historique.
 - Introduction rejouable, interface française et anglaise, thèmes et couleurs.
+- Tableau de bord personnalisable, graphiques des analyses et des tests enregistrés.
+- Test de calcul JavaScript en trois passages, avec résultats et historique. Ce test ne mesure pas la puissance globale du processeur.
+- Export CSV volontaire des analyses et des tests. Le rangement peut supprimer les exports temporaires de NovaPulse.
+- Formulaire de retour ouvrant un brouillon GitHub public à relire avant publication.
+- Sur Android, vérification quotidienne facultative des préversions GitHub et accès à leur page de téléchargement. L’installation de l’APK reste une action de l’utilisateur.
 
 Les données dépendent des informations fournies par le téléphone. NovaPulse affiche un tiret quand une mesure est indisponible. Android et iOS limitent l’accès aux données des autres applications. NovaPulse ne peut pas vider leurs caches ou supprimer leurs fichiers automatiquement.
 
@@ -44,7 +49,7 @@ Les identifiants de paquet sont `com.arklabs.novapulse`. Aucune application n’
 ## Aperçu Android sur GitHub
 
 Le workflow `mobile-android-preview.yml` construit un APK autonome lorsque le tag
-`mobile-v<version>` est envoyé. Pour la version 0.1.2, l’APK de test est joint à
-la préversion `mobile-v0.1.2`. Cette préversion laisse la dernière version Windows
+ `mobile-v<version>` est envoyé. Pour la version 0.2.0, l’APK de test est joint à
+la préversion `mobile-v0.2.0`. Cette préversion laisse la dernière version Windows
 stable inchangée. L’APK utilise la signature de développement prévue par le
 modèle Expo et convient aux essais.

@@ -20,17 +20,24 @@ export type Preferences = {
   theme: Theme;
   palette: Palette;
   introSeen: boolean;
+  showBattery: boolean;
+  showStorage: boolean;
+  showDevice: boolean;
+  autoUpdates: boolean;
 };
 
-export type SavedData = { preferences: Preferences; history: Reading[] };
+export type Benchmark = { at: number; rates: number[] };
+export type UpdateCheck = { checkedAt: number; version: string | null };
+export type SavedData = { preferences: Preferences; history: Reading[]; benchmarks: Benchmark[]; update: UpdateCheck | null };
 
 export function defaults(locale = 'en'): SavedData {
   return {
     preferences: {
       language: locale.toLowerCase().startsWith('fr') ? 'fr' : 'en',
-      theme: 'dark', palette: 'mono', introSeen: false
+      theme: 'dark', palette: 'mono', introSeen: false,
+      showBattery: true, showStorage: true, showDevice: true, autoUpdates: true
     },
-    history: []
+    history: [], benchmarks: [], update: null
   };
 }
 
@@ -55,6 +62,13 @@ export function formatBytes(bytes: number | null, language: Language): string {
 
 export function addReading(history: Reading[], reading: Reading): Reading[] {
   return [reading, ...history].slice(0, 30);
+}
+
+export function medianRate(rates: number[]): number {
+  const sorted = [...rates].sort((a, b) => a - b);
+  if (!sorted.length) return 0;
+  const middle = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
 }
 
 export type Advice = 'storageAdvice' | 'batteryAdvice' | 'noAdvice' | 'noData';
@@ -82,8 +96,19 @@ export function parseSaved(text: string, locale: string): SavedData {
         language: p.language === 'fr' || p.language === 'en' ? p.language : fallback.preferences.language,
         theme: ['dark', 'light', 'system'].includes(p.theme) ? p.theme : 'dark',
         palette: ['mono', 'blue', 'green', 'gold'].includes(p.palette) ? p.palette : 'mono',
-        introSeen: p.introSeen === true
+        introSeen: p.introSeen === true,
+        showBattery: typeof p.showBattery === 'boolean' ? p.showBattery : true,
+        showStorage: typeof p.showStorage === 'boolean' ? p.showStorage : true,
+        showDevice: typeof p.showDevice === 'boolean' ? p.showDevice : true,
+        autoUpdates: typeof p.autoUpdates === 'boolean' ? p.autoUpdates : true
       },
+      benchmarks: Array.isArray(data?.benchmarks) ? data.benchmarks.filter((b: Benchmark) =>
+        b && Number.isFinite(b.at) && Math.abs(b.at) <= 8.64e15 && Array.isArray(b.rates) &&
+        b.rates.length === 3 && b.rates.every(n => typeof n === 'number' && Number.isFinite(n) && n > 0)
+      ).slice(0, 30) : [],
+      update: data?.update && Number.isFinite(data.update.checkedAt) && data.update.checkedAt > 0 &&
+        (data.update.version === null || (typeof data.update.version === 'string' && /^\d+\.\d+\.\d+$/.test(data.update.version)))
+        ? { checkedAt: data.update.checkedAt, version: data.update.version } : null,
       history: Array.isArray(data?.history) ? data.history.filter((r: Reading) =>
         r && Number.isFinite(r.at) && Math.abs(r.at) <= 8.64e15
       ).slice(0, 30).map((r: Reading) => {

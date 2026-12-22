@@ -1,21 +1,27 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   AccessibilityInfo, ActivityIndicator, Alert, Animated, AppState, BackHandler, Image, Linking,
-  Platform, Pressable, ScrollView, Share, StyleSheet, Text, useColorScheme,
+  Platform, Pressable, ScrollView, Share, StyleSheet, Switch, Text, TextInput, useColorScheme,
   useWindowDimensions, View
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import * as Battery from 'expo-battery';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { LineIcon, type IconName } from './src/LineIcon';
-import { addReading, batteryPercent, defaults, formatBytes, recommendations, storageUsage, type Palette, type Preferences,
+import { addReading, batteryPercent, defaults, formatBytes, medianRate, recommendations, storageUsage, type Palette, type Preferences,
   type Reading, type SavedData, type Theme } from './src/model';
 import { mapBatteryState, readDevice } from './src/telemetry';
 import { loadData, saveData } from './src/storage';
 import { translate, type StringKey } from './src/strings';
+import { runBenchmark } from './src/benchmark';
+import { shareCsv } from './src/export';
+import { checkAndroidVersion, compareVersions } from './src/updates';
+import { cacheSummary, cleanExports } from './src/cleanup';
+
+const appVersion: string = require('./app.json').expo.version;
 
 type Tab = 'home' | 'tools' | 'history' | 'settings';
-type Detail = 'battery' | 'storage' | 'device' | 'record';
+type Detail = 'battery' | 'storage' | 'device' | 'performance' | 'cleanup' | 'feedback' | 'record';
 type Colors = { bg: string; card: string; raised: string; text: string; muted: string;
   line: string; accent: string; onAccent: string; tint: string };
 const accents: Record<Palette, [string, string]> = {
@@ -37,7 +43,10 @@ const tabs: { id: Tab; icon: IconName }[] = [
 const tools: { id: Exclude<Detail, 'record'>; icon: IconName; desc: StringKey }[] = [
   { id: 'battery', icon: 'battery', desc: 'batteryDesc' },
   { id: 'storage', icon: 'storage', desc: 'storageDesc' },
-  { id: 'device', icon: 'device', desc: 'deviceDesc' }
+  { id: 'device', icon: 'device', desc: 'deviceDesc' },
+  { id: 'performance', icon: 'bolt', desc: 'performanceDesc' },
+  { id: 'cleanup', icon: 'storage', desc: 'cleanupDesc' },
+  { id: 'feedback', icon: 'share', desc: 'feedbackDesc' }
 ];
 const locale = () => Intl.DateTimeFormat().resolvedOptions().locale;
 
@@ -61,6 +70,14 @@ function MobileApp() {
   const [sessionPending, setSessionPending] = useState(false);
   const [sessionResult, setSessionResult] = useState<{ seconds: number; change: number | null } | null>(null);
   const [now, setNow] = useState(Date.now());
+  const [testProgress, setTestProgress] = useState<number | null>(null);
+  const testCancel = useRef(false);
+  const testRunning = useRef(false);
+  const [updateState, setUpdateState] = useState<'idle' | 'checking' | 'ok' | 'available' | 'error'>('idle');
+  const updateRunning = useRef(false);
+  const [cache, setCache] = useState<{ count: number; bytes: number } | null>(null);
+  const [feedbackTitle, setFeedbackTitle] = useState('');
+  const [feedbackMessage, setFeedbackMessage] = useState('');
   const noticeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const systemScheme = useColorScheme();
   const { width } = useWindowDimensions();
@@ -88,6 +105,49 @@ function MobileApp() {
   const refresh = useCallback(async () => {
     try { setReading(await readDevice()); } catch { setReading(null); }
   }, []);
+
+  const checkUpdates = useCallback(async () => {
+    if (Platform.OS !== 'android' || updateRunning.current) return;
+    updateRunning.current = true;
+    setUpdateState('checking');
+    try {
+      const version = await checkAndroidVersion();
+      commit({ ...dataRef.current, update: { checkedAt: Date.now(), version } });
+      setUpdateState(compareVersions(version, appVersion) > 0 ? 'available' : 'ok');
+    } catch { setUpdateState('error'); }
+    finally { updateRunning.current = false; }
+  }, [commit]);
+
+  useEffect(() => {
+    if (!ready || Platform.OS !== 'android') return;
+    const saved = dataRef.current;
+    const last = saved.update;
+    if (last?.version) setUpdateState(compareVersions(last.version, appVersion) > 0 ? 'available' : 'ok');
+    if (saved.preferences.autoUpdates && (!last || Date.now() - last.checkedAt >= 86400000)) checkUpdates();
+  }, [ready, checkUpdates]);
+
+  useEffect(() => {
+    if (detail !== 'performance') testCancel.current = true;
+    if (detail === 'cleanup') {
+      try { setCache(cacheSummary()); } catch { setCache(null); }
+    }
+  }, [detail]);
+
+  const startTest = async () => {
+    if (testRunning.current) return;
+    testRunning.current = true;
+    testCancel.current = false;
+    setTestProgress(0);
+    try {
+      const result = await runBenchmark(setTestProgress, () => testCancel.current);
+      if (result && !testCancel.current) {
+        const saved = dataRef.current;
+        if (commit({ ...saved, benchmarks: [result, ...saved.benchmarks].slice(0, 30) }))
+          notify(translate(dataRef.current.preferences.language, 'testSaved'));
+      }
+    } catch { notify(translate(dataRef.current.preferences.language, 'noReading')); }
+    finally { testRunning.current = false; setTestProgress(null); }
+  };
 
   const stopSession = useCallback(async () => {
     const active = sessionRef.current;
@@ -223,8 +283,25 @@ function MobileApp() {
   };
   const clearHistory = () => Alert.alert(t('clear'), t('confirmClear'), [
     { text: t('cancel'), style: 'cancel' },
-    { text: t('delete'), style: 'destructive', onPress: () => commit({ ...dataRef.current, history: [] }) }
+    { text: t('delete'), style: 'destructive', onPress: () => commit({ ...dataRef.current, history: [], benchmarks: [] }) }
   ]);
+  const exportHistory = async () => {
+    try { await shareCsv(dataRef.current.history, dataRef.current.benchmarks); }
+    catch { notify(t('shareError')); }
+  };
+  const cleanup = () => Alert.alert(t('cleanupAction'), t('cleanupConfirm'), [
+    { text: t('cancel'), style: 'cancel' },
+    { text: t('delete'), style: 'destructive', onPress: () => {
+      try { cleanExports(); setCache(cacheSummary()); notify(t('cleanupDone')); }
+      catch { setCache(null); notify(t('cleanupError')); }
+    } }
+  ]);
+  const openFeedback = () => {
+    if (!feedbackTitle.trim() || !feedbackMessage.trim()) { notify(t('feedbackRequired')); return; }
+    const body = feedbackMessage.trim() + '\n\nNovaPulse Mobile ' + appVersion + ' · ' + Platform.OS;
+    openLink('https://github.com/ark-labs-git/NovaPulse/issues/new?title=' +
+      encodeURIComponent(feedbackTitle.trim()) + '&body=' + encodeURIComponent(body));
+  };
   const usage = storageUsage(reading?.free ?? null, reading?.total ?? null);
   const current = detail === 'record' ? record : reading;
   const s = makeStyles(c, light);
@@ -255,6 +332,36 @@ function MobileApp() {
       onPress={onPress} style={[s.option, value === selected && s.optionActive]}>
       <Text style={[s.optionText, value === selected && { color: c.accent }]}>{title}</Text>
     </Pressable>;
+  const toggle = (key: 'showBattery' | 'showStorage' | 'showDevice' | 'autoUpdates') =>
+    <View style={s.dataRow} key={key}>
+      <Text style={[s.rowLabel, { flex: 1 }]}>{t(key)}</Text>
+      <Switch accessibilityLabel={t(key)} value={p[key]} onValueChange={value => changePref({ [key]: value })}
+        trackColor={{ true: c.accent }} />
+    </View>;
+  const rate = (rates: number[]) => new Intl.NumberFormat(p.language, { maximumFractionDigits: 0 }).format(medianRate(rates));
+  const chart = () => {
+    const values = data.benchmarks.slice(0, 12).reverse().map(b => medianRate(b.rates));
+    const max = Math.max(...values, 1);
+    return <View style={{ flexDirection: 'row', alignItems: 'flex-end', height: 90, gap: 5 }}>
+      {values.map((value, index) => <View key={index} style={{ flex: 1, height: Math.max(3, value / max * 85),
+        backgroundColor: c.accent, borderRadius: 3 }} />)}
+    </View>;
+  };
+  const trend = (kind: 'battery' | 'storage') => {
+    const values = data.history.slice(0, 12).reverse().map(r =>
+      kind === 'battery' ? r.battery : storageUsage(r.free, r.total));
+    const valid = values.filter((v): v is number => v !== null);
+    if (!valid.length) return null;
+    const average = Math.round(valid.reduce((a, b) => a + b, 0) / valid.length);
+    return <View style={s.card}>
+      <Text style={s.listTitle}>{t(kind)} · {average}%</Text>
+      <Text style={s.small}>{t('trendAverage')} · {Math.max(...valid)}% {t('trendPeak')}</Text>
+      <View style={{ flexDirection: 'row', alignItems: 'flex-end', height: 75, gap: 5 }}>
+        {values.map((v, i) => <View key={i} style={{ flex: 1, height: v === null ? 2 : Math.max(2, v * 0.7),
+          borderRadius: 3, backgroundColor: v === null ? c.line : c.accent }} />)}
+      </View>
+    </View>;
+  };
 
   return <SafeAreaView style={s.safe} edges={['top', 'bottom', 'left', 'right']}>
     <StatusBar style={light ? 'dark' : 'light'} />
@@ -291,7 +398,36 @@ function MobileApp() {
             <Pressable accessibilityRole="button" onPress={() => { setDetail(null); setRecord(null); }}
               style={s.back}>{icon('back', 18)}<Text style={s.backText}>{t('back')}</Text></Pressable>
             <Text style={s.title}>{t(detail === 'record' ? 'report' : detail)}</Text>
-            {current ? <>
+            {detail === 'cleanup' && <View style={s.card}>
+              <Text style={s.small}>{t('cleanupNote')}</Text>
+              {row('cleanupCount', cache ? String(cache.count) + ' · ' + formatBytes(cache.bytes, p.language) : '—')}
+              {button(t('cleanupAction'), cleanup, false, 'storage', !cache?.count)}
+            </View>}
+            {detail === 'feedback' && <View style={s.card}>
+              <Text style={s.listTitle}>{t('feedbackTitle')}</Text>
+              <TextInput accessibilityLabel={t('feedbackTitle')} value={feedbackTitle} onChangeText={setFeedbackTitle}
+                maxLength={120} style={[s.option, { color: c.text }]} placeholder={t('feedbackTitle')} placeholderTextColor={c.muted} />
+              <Text style={s.listTitle}>{t('feedbackMessage')}</Text>
+              <TextInput accessibilityLabel={t('feedbackMessage')} value={feedbackMessage} onChangeText={setFeedbackMessage}
+                maxLength={2500} multiline textAlignVertical="top" style={[s.option, { color: c.text, minHeight: 120 }]}
+                placeholder={t('feedbackMessage')} placeholderTextColor={c.muted} />
+              <Text style={s.note}>{t('feedbackNote')}</Text>
+              {button(t('feedbackOpen'), openFeedback, true, 'arrow')}
+            </View>}
+            {detail === 'performance' && <View style={s.card}>
+              <Text style={s.small}>{t('performanceNote')}</Text>
+              {testProgress !== null && <>{meter(testProgress)}<Text style={s.small}>{testProgress}%</Text></>}
+              {button(t(testProgress === null ? 'runTest' : 'stopTest'),
+                testProgress === null ? startTest : () => { testCancel.current = true; }, true, 'bolt')}
+              {data.benchmarks[0] && <>
+                <Text style={s.listTitle}>{t('testResult')}</Text>
+                <Text style={s.metricValue}>{rate(data.benchmarks[0].rates)}</Text>
+                <Text style={s.small}>{t('testRate')} · {date(data.benchmarks[0].at)}</Text>
+                {chart()}
+                {button(t('exportCsv'), exportHistory, false, 'share')}
+              </>}
+            </View>}
+            {!['performance', 'cleanup', 'feedback'].includes(detail) && (current ? <>
               {detail === 'record' && <Text style={s.subtitle}>{date(current.at)}</Text>}
               <View style={s.card}>
                 {detail === 'battery' ? <>
@@ -316,7 +452,7 @@ function MobileApp() {
                 </>}
               </View>
               {detail === 'record' && button(t('share'), () => share(current), false, 'share')}
-            </> : <Text style={s.subtitle}>{t('noReading')}</Text>}
+            </> : <Text style={s.subtitle}>{t('noReading')}</Text>)}
             {detail === 'battery' && <View style={s.card}>
               <Text style={s.listTitle}>{t('batterySession')}</Text>
               <Text style={s.small}>{t('sessionHint')}</Text>
@@ -361,15 +497,19 @@ function MobileApp() {
             </View>
             {label('lastReading')}
             <View style={s.metrics}>
-              {metric('battery', reading?.battery == null ? '—' : reading.battery + '%',
+              {p.showBattery && metric('battery', reading?.battery == null ? '—' : reading.battery + '%',
                 reading?.battery ?? null, reading ? t(reading.batteryState) : t('unknown'))}
-              {metric('storage', formatBytes(reading?.free ?? null, p.language), usage === null ? null : 100 - usage, t('free'))}
+              {p.showStorage && metric('storage', formatBytes(reading?.free ?? null, p.language), usage === null ? null : 100 - usage, t('free'))}
             </View>
-            <Pressable accessibilityRole="button" onPress={() => openDetail('device')} style={s.card}>
+            {p.showDevice && <Pressable accessibilityRole="button" onPress={() => openDetail('device')} style={s.card}>
               <View style={s.listRow}><View style={s.iconBox}>{icon('device')}</View>
                 <View style={s.flex}><Text style={s.listTitle}>{t('device')}</Text>
                   <Text style={s.small}>{reading?.model || t('unknown')}</Text></View>{icon('arrow', 18, c.muted)}</View>
-            </Pressable>
+            </Pressable>}
+            {updateState === 'available' && <View style={s.card}>
+              <Text style={s.listTitle}>{t('updateAvailable')} · {data.update?.version}</Text>
+              {button(t('openRelease'), () => openLink('https://github.com/ark-labs-git/NovaPulse/releases/tag/mobile-v' + data.update?.version), false, 'arrow')}
+            </View>}
             <View style={s.card}>
               <Text style={s.listTitle}>{t('recommendations')}</Text>
               {recommendations(reading).map(advice => <Text key={advice} style={s.small}>{t(advice)}</Text>)}
@@ -384,7 +524,10 @@ function MobileApp() {
             </Pressable>)}
           </> : tab === 'history' ? <>
             <Text style={s.title}>{t('history')}</Text><Text style={s.subtitle}>{t('historyIntro')}</Text>
-            {data.history.length === 0 ? <View style={s.card}>
+            {data.history.length > 1 && <>
+              {label('trends')}{trend('battery')}{trend('storage')}
+            </>}
+            {data.history.length === 0 && data.benchmarks.length === 0 ? <View style={s.card}>
               <View style={s.iconBox}>{icon('history')}</View><Text style={s.listTitle}>{t('emptyHistory')}</Text>
               <Text style={s.small}>{t('emptyHint')}</Text>
             </View> : <>
@@ -395,6 +538,13 @@ function MobileApp() {
                     <Text style={s.small}>{t('battery')} · {item.battery === null ? '—' : item.battery + '%'}  ·  {t('free')} · {formatBytes(item.free, p.language)}</Text>
                   </View>{icon('arrow', 18, c.muted)}</View>
               </Pressable>)}
+              {data.benchmarks.length > 0 && <View style={s.card}>
+                <Text style={s.listTitle}>{t('testHistory')}</Text>{chart()}
+                {data.benchmarks.map((b, i) => <View key={b.at + ':' + i}>
+                  {row('testRate', rate(b.rates))}<Text style={s.small}>{date(b.at)}</Text>
+                </View>)}
+              </View>}
+              {button(t('exportCsv'), exportHistory, false, 'share')}
               {button(t('clear'), clearHistory)}
             </>}
           </> : <>
@@ -414,6 +564,26 @@ function MobileApp() {
                 {option('en', p.language, 'English', () => changePref({ language: 'en' }))}
               </View>
               {button(t('replay'), () => setIntro(0), false, 'refresh')}
+            </View>
+            <View style={s.card}>
+              <Text style={s.listTitle}>{t('dashboard')}</Text>
+              {toggle('showBattery')}{toggle('showStorage')}{toggle('showDevice')}
+            </View>
+            <View style={s.card}>
+              <Text style={s.listTitle}>{t('updates')}</Text>
+              {row('currentVersion', appVersion)}
+              {Platform.OS === 'android' ? <>
+                {toggle('autoUpdates')}
+                {data.update && row('lastCheck', date(data.update.checkedAt))}
+                {updateState !== 'idle' && <Text style={s.small} accessibilityLiveRegion="polite">
+                  {t(updateState === 'checking' ? 'checkingUpdates' : updateState === 'available' ? 'updateAvailable' :
+                    updateState === 'ok' ? 'upToDate' : 'updateError')}
+                  {updateState === 'available' ? ' · ' + data.update?.version : ''}
+                </Text>}
+                {button(t('checkUpdates'), checkUpdates, false, 'refresh', updateState === 'checking')}
+                {updateState === 'available' && button(t('openRelease'),
+                  () => openLink('https://github.com/ark-labs-git/NovaPulse/releases/tag/mobile-v' + data.update?.version), true, 'arrow')}
+              </> : <Text style={s.small}>{t('iosUpdates')}</Text>}
             </View>
             <View style={s.card}>
               <Text style={s.listTitle}>{t('about')}</Text><Text style={s.small}>{t('aboutText')}</Text>
