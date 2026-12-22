@@ -83,9 +83,9 @@ jobs:
           tag_name: ${{ github.ref_name }}
           name: NovaPulse ${{ github.ref_name }}
           body: |
-            NovaPulse for Windows.
+            NovaPulse for Windows, the stable desktop release.
 
-            macOS and Linux versions are in development. Android and iOS versions are planned.
+            Android users can find the separate mobile preview APK from the repository README. No installable iPhone build is available. macOS and Linux desktop versions are in development.
           files: |
             dist/NovaPulse-Windows-Setup.exe
             dist/NovaPulse-Windows-Setup.exe.blockmap

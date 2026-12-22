@@ -3,9 +3,9 @@
 <p align="center">
   <a href="https://github.com/ark-labs-git/NovaPulse/releases/latest/download/NovaPulse-Windows-Setup.exe"><strong>Download NovaPulse for Windows (.exe)</strong></a>
   <br>
-  <a href="https://github.com/ark-labs-git/NovaPulse/releases/tag/mobile-v0.2.0"><strong>NovaPulse Mobile for Android — Preview downloads</strong></a>
+  <a href="https://github.com/ark-labs-git/NovaPulse/releases/tag/mobile-v0.3.0"><strong>NovaPulse Mobile for Android — Preview downloads</strong></a>
   <br>
-  <a href="https://github.com/ark-labs-git/NovaPulse/releases/download/mobile-v0.2.0/NovaPulse-Mobile-Android-0.2.0.apk">Direct APK download</a>
+  <a href="https://github.com/ark-labs-git/NovaPulse/releases/download/mobile-v0.3.0/NovaPulse-Mobile-Android-0.3.0.apk">Direct APK download</a>
 </p>
 
 <p align="center">Android preview for testing. iPhone builds are not yet available.<br>macOS and Linux versions are in development.</p>
@@ -23,9 +23,8 @@ NovaPulse PC is a desktop application for viewing PC health information and runn
 | iOS | Mobile source available; no installable build published |
 
 NovaPulse Mobile is a separate Android and iOS app in [mobile/](mobile/README.md).
-Open the Android preview release above and select `NovaPulse-Mobile-Android-0.2.0.apk`
-under Assets. If the GitHub app does not open the download, open the release page
-in your phone's browser. iPhone testing requires
+The Android preview APK is attached to the release above. If the GitHub app does
+not open the download, open the release page in your phone's browser. iPhone testing requires
 an appropriate Apple distribution method or a compatible Expo Go development session.
 
 Do not describe a platform as available until its build has been created and published.
@@ -35,10 +34,6 @@ Do not describe a platform as available until its build has been created and pub
 Download the Windows installer from the link at the top of this page, or choose the latest version on [GitHub Releases](https://github.com/ark-labs-git/NovaPulse/releases). The direct link always points to `NovaPulse-Windows-Setup.exe` from the latest release.
 
 NovaPulse is currently distributed as an unsigned Windows installer. Windows may show a SmartScreen warning before the app is signed with a code-signing certificate.
-
-### Repairing installations of version 1.0.1
-
-Version 1.0.1 contains a JavaScript syntax error in the update service. That error can stop the app during startup, before its automatic updater begins. Once version 1.0.2 is available, anyone affected must download and run the new installer manually one time. After installing a working version, later published updates can install through NovaPulse.
 
 ## Features
 
@@ -62,7 +57,7 @@ Version 1.0.1 contains a JavaScript syntax error in the update service. That err
 
 Keep these guarantees accurate when changing features or writing product descriptions. Review the relevant implementation before expanding any claim.
 
-## Automatic updates
+## Windows automatic updates
 
 Packaged Windows builds check for updates at startup and every six hours while online. They download approved releases from this public GitHub repository. After downloading, NovaPulse restarts automatically after 30 seconds to install the update. Quitting earlier also installs the downloaded update.
 
@@ -134,7 +129,7 @@ For each approved application update:
 2. Update `package.json` and add a dated entry to `CHANGELOG.md`.
 3. Run the relevant existing checks and resolve build or quality failures.
 4. Commit and push the source to `main`.
-5. Create and push a matching `vX.Y.Z` tag only after the project owner explicitly approves publishing that change.
+5. Create and push a matching `vX.Y.Z` tag, such as `v1.0.6` for version `1.0.6`, only after the project owner explicitly approves publishing that change.
 6. `.github/workflows/release.yml` builds the Windows installer and publishes the installer, block map, and `latest.yml` to a GitHub Release.
 7. Confirm that the GitHub Actions run succeeded and the release has all three assets before saying the update is available.
 
@@ -147,7 +142,7 @@ For more release details, see [Release process](docs/RELEASING.md).
 ## Notes for future AI coding assistants
 
 - Read this README, `docs/RELEASING.md`, `CHANGELOG.md`, and the relevant GitHub workflow before changing release or update behavior.
-- Treat this repository's current Windows app as the only shipped product. Keep macOS/Linux marked in development and Android/iOS marked planned until actual releases exist.
+- Treat Windows as the stable desktop release and Android as a preview APK. Keep macOS/Linux desktop versions in development and iOS marked unavailable until an installable iPhone build exists.
 - Preserve the safety behavior above and existing user settings unless the owner asks for a change.
 - Keep user-facing text professional and understandable. English is the repository's primary documentation language; preserve all supported translations when changing localized interface text.
 - Keep application code, package version, changelog, and installer metadata consistent.
@@ -158,7 +153,8 @@ For more release details, see [Release process](docs/RELEASING.md).
 ## Documentation
 
 - [Privacy](PRIVACY.md)
-- [Changelog](CHANGELOG.md)
+- [PC changelog](CHANGELOG.md)
+- [Mobile changelog](mobile/CHANGELOG.md)
 - [Release process](docs/RELEASING.md)
 - [Download guide](download-guide/)
 

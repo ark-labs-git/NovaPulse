@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   AccessibilityInfo, ActivityIndicator, Alert, Animated, AppState, BackHandler, Image, Linking,
-  Platform, Pressable, ScrollView, Share, StyleSheet, Switch, Text, TextInput, useColorScheme,
+  Platform, Pressable, ScrollView, Share, StyleSheet, Switch, Text as NativeText, type TextProps,
+  TextInput, useColorScheme,
   useWindowDimensions, View
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
@@ -14,27 +15,42 @@ import { mapBatteryState, readDevice } from './src/telemetry';
 import { loadData, saveData } from './src/storage';
 import { translate, type StringKey } from './src/strings';
 import { runBenchmark } from './src/benchmark';
-import { shareCsv } from './src/export';
+import { shareCsv, sharePdf } from './src/export';
 import { checkAndroidVersion, compareVersions } from './src/updates';
 import { cacheSummary, cleanExports } from './src/cleanup';
 
 const appVersion: string = require('./app.json').expo.version;
+let largeTextScale = 1;
+
+function Text(props: TextProps) {
+  const flattened = StyleSheet.flatten(props.style);
+  const style = flattened?.fontSize
+    ? { ...flattened, fontSize: flattened.fontSize * largeTextScale }
+    : props.style;
+  return <NativeText {...props} style={style} />;
+}
 
 type Tab = 'home' | 'tools' | 'history' | 'settings';
-type Detail = 'battery' | 'storage' | 'device' | 'performance' | 'cleanup' | 'feedback' | 'record';
+type Detail = 'battery' | 'storage' | 'device' | 'performance' | 'cleanup' | 'feedback' |
+  'gaming' | 'phoneSettings' | 'record';
 type Colors = { bg: string; card: string; raised: string; text: string; muted: string;
   line: string; accent: string; onAccent: string; tint: string };
 const accents: Record<Palette, [string, string]> = {
   mono: ['#ffffff', '#17181c'], blue: ['#8bbcff', '#245caa'],
   green: ['#78d8ae', '#216849'], gold: ['#e7c56b', '#795b12']
 };
-function colors(light: boolean, palette: Palette): Colors {
+function colors(light: boolean, palette: Palette, highContrast = false): Colors {
   const accent = accents[palette][light ? 1 : 0];
-  return light
+  const base: Colors = light
     ? { bg: '#f3f4f6', card: '#ffffff', raised: '#e9eaee', text: '#17181c', muted: '#575b66',
       line: '#d8d9df', accent, onAccent: '#ffffff', tint: accent + '16' }
     : { bg: '#08090b', card: '#151619', raised: '#202126', text: '#f6f6f8', muted: '#a9acb6',
       line: '#303239', accent, onAccent: '#111215', tint: accent + '18' };
+  return highContrast ? { ...base, bg: light ? '#ffffff' : '#000000', card: light ? '#ffffff' : '#000000',
+    raised: light ? '#eeeeee' : '#111111', text: light ? '#000000' : '#ffffff',
+    muted: light ? '#1a1a1a' : '#eeeeee', line: light ? '#000000' : '#ffffff',
+    accent: light ? '#000000' : '#ffffff', onAccent: light ? '#ffffff' : '#000000',
+    tint: light ? '#dddddd' : '#252525' } : base;
 }
 const tabs: { id: Tab; icon: IconName }[] = [
   { id: 'home', icon: 'home' }, { id: 'tools', icon: 'tools' },
@@ -46,7 +62,9 @@ const tools: { id: Exclude<Detail, 'record'>; icon: IconName; desc: StringKey }[
   { id: 'device', icon: 'device', desc: 'deviceDesc' },
   { id: 'performance', icon: 'bolt', desc: 'performanceDesc' },
   { id: 'cleanup', icon: 'storage', desc: 'cleanupDesc' },
-  { id: 'feedback', icon: 'share', desc: 'feedbackDesc' }
+  { id: 'feedback', icon: 'share', desc: 'feedbackDesc' },
+  { id: 'gaming', icon: 'bolt', desc: 'gamingDesc' },
+  { id: 'phoneSettings', icon: 'settings', desc: 'phoneSettingsDesc' }
 ];
 const locale = () => Intl.DateTimeFormat().resolvedOptions().locale;
 
@@ -83,7 +101,7 @@ function MobileApp() {
   const { width } = useWindowDimensions();
   const p = data.preferences;
   const light = p.theme === 'light' || (p.theme === 'system' && systemScheme === 'light');
-  const c = colors(light, p.palette);
+  const c = colors(light, p.palette, p.highContrast);
   const t = (key: StringKey) => translate(p.language, key);
 
   const notify = useCallback((message: string) => {
@@ -267,16 +285,18 @@ function MobileApp() {
     try { await Share.share({ message: reportText(r), title: t('report') }); }
     catch { notify(t('shareError')); }
   };
-  const openSystem = async (kind: 'battery' | 'storage') => {
+  const openSystem = async (kind: 'battery' | 'storage' | 'general') => {
     if (Platform.OS === 'android') {
       try {
-        await Linking.sendIntent(kind === 'battery' ? 'android.intent.action.POWER_USAGE_SUMMARY' : 'android.settings.INTERNAL_STORAGE_SETTINGS');
+        const action = kind === 'battery' ? 'android.intent.action.POWER_USAGE_SUMMARY'
+          : kind === 'storage' ? 'android.settings.INTERNAL_STORAGE_SETTINGS' : 'android.settings.SETTINGS';
+        await Linking.sendIntent(action);
         return;
       } catch { notify(t('settingsError')); }
     }
-    Alert.alert(t(kind), t(Platform.OS === 'ios'
-      ? (kind === 'battery' ? 'iosBattery' : 'iosStorage')
-      : (kind === 'battery' ? 'androidBattery' : 'androidStorage')));
+    const key = kind === 'general' ? 'iosGeneral' : kind === 'battery' ? 'iosBattery' : 'iosStorage';
+    const androidKey = kind === 'general' ? 'settingsError' : kind === 'battery' ? 'androidBattery' : 'androidStorage';
+    Alert.alert(t(kind === 'general' ? 'phoneSettings' : kind), t(Platform.OS === 'ios' ? key : androidKey));
   };
   const openLink = async (url: string) => {
     try { await Linking.openURL(url); } catch { notify(t('settingsError')); }
@@ -288,6 +308,12 @@ function MobileApp() {
   const exportHistory = async () => {
     try { await shareCsv(dataRef.current.history, dataRef.current.benchmarks); }
     catch { notify(t('shareError')); }
+  };
+  const exportPdf = async () => {
+    try {
+      await sharePdf(dataRef.current.history, dataRef.current.benchmarks, dataRef.current.preferences.language);
+      notify(t('reportGenerated'));
+    } catch { notify(t('shareError')); }
   };
   const cleanup = () => Alert.alert(t('cleanupAction'), t('cleanupConfirm'), [
     { text: t('cancel'), style: 'cancel' },
@@ -332,7 +358,8 @@ function MobileApp() {
       onPress={onPress} style={[s.option, value === selected && s.optionActive]}>
       <Text style={[s.optionText, value === selected && { color: c.accent }]}>{title}</Text>
     </Pressable>;
-  const toggle = (key: 'showBattery' | 'showStorage' | 'showDevice' | 'autoUpdates') =>
+  const toggle = (key: 'showBattery' | 'showStorage' | 'showDevice' | 'autoUpdates' |
+    'largeText' | 'highContrast' | 'simpleMode' | 'alertsEnabled') =>
     <View style={s.dataRow} key={key}>
       <Text style={[s.rowLabel, { flex: 1 }]}>{t(key)}</Text>
       <Switch accessibilityLabel={t(key)} value={p[key]} onValueChange={value => changePref({ [key]: value })}
@@ -362,6 +389,7 @@ function MobileApp() {
       </View>
     </View>;
   };
+  largeTextScale = p.largeText ? 1.2 : 1;
 
   return <SafeAreaView style={s.safe} edges={['top', 'bottom', 'left', 'right']}>
     <StatusBar style={light ? 'dark' : 'light'} />
@@ -406,13 +434,29 @@ function MobileApp() {
             {detail === 'feedback' && <View style={s.card}>
               <Text style={s.listTitle}>{t('feedbackTitle')}</Text>
               <TextInput accessibilityLabel={t('feedbackTitle')} value={feedbackTitle} onChangeText={setFeedbackTitle}
-                maxLength={120} style={[s.option, { color: c.text }]} placeholder={t('feedbackTitle')} placeholderTextColor={c.muted} />
+                maxLength={120} style={[s.option, { color: c.text, fontSize: p.largeText ? 19 : 16 }]}
+                placeholder={t('feedbackTitle')} placeholderTextColor={c.muted} />
               <Text style={s.listTitle}>{t('feedbackMessage')}</Text>
               <TextInput accessibilityLabel={t('feedbackMessage')} value={feedbackMessage} onChangeText={setFeedbackMessage}
-                maxLength={2500} multiline textAlignVertical="top" style={[s.option, { color: c.text, minHeight: 120 }]}
+                maxLength={2500} multiline textAlignVertical="top"
+                style={[s.option, { color: c.text, fontSize: p.largeText ? 19 : 16, minHeight: 120 }]}
                 placeholder={t('feedbackMessage')} placeholderTextColor={c.muted} />
               <Text style={s.note}>{t('feedbackNote')}</Text>
               {button(t('feedbackOpen'), openFeedback, true, 'arrow')}
+            </View>}
+            {detail === 'phoneSettings' && <View style={s.card}>
+              <Text style={s.small}>{t('phoneSettingsDesc')}</Text>
+              {button(t('batterySettings'), () => openSystem('battery'), false, 'battery')}
+              {button(t('storageSettings'), () => openSystem('storage'), false, 'storage')}
+              {button(t('generalSettings'), () => openSystem('general'), false, 'settings')}
+            </View>}
+            {detail === 'gaming' && <View style={s.card}>
+              <Text style={s.small}>{t('gamingDesc')}</Text>
+              {(['gamingTip1', 'gamingTip2', 'gamingTip3'] as const).map(key =>
+                <View key={key} style={s.checkRow}>
+                  <View style={s.iconBox}>{icon('check', 17)}</View><Text style={s.checkText}>{t(key)}</Text>
+                </View>)}
+              {button(t('phoneSettings'), () => openSystem('general'), false, 'settings')}
             </View>}
             {detail === 'performance' && <View style={s.card}>
               <Text style={s.small}>{t('performanceNote')}</Text>
@@ -425,9 +469,10 @@ function MobileApp() {
                 <Text style={s.small}>{t('testRate')} · {date(data.benchmarks[0].at)}</Text>
                 {chart()}
                 {button(t('exportCsv'), exportHistory, false, 'share')}
+                {button(t('exportPdf'), exportPdf, false, 'share')}
               </>}
             </View>}
-            {!['performance', 'cleanup', 'feedback'].includes(detail) && (current ? <>
+            {!['performance', 'cleanup', 'feedback', 'gaming', 'phoneSettings'].includes(detail) && (current ? <>
               {detail === 'record' && <Text style={s.subtitle}>{date(current.at)}</Text>}
               <View style={s.card}>
                 {detail === 'battery' ? <>
@@ -496,6 +541,12 @@ function MobileApp() {
               </Pressable>
             </View>
             {label('lastReading')}
+            {p.alertsEnabled && reading && <>
+              {reading.battery !== null && reading.battery <= 20 && reading.batteryState === 'unplugged' &&
+                <View style={s.card}><Text style={s.listTitle}>{t('lowBatteryAlert')}</Text></View>}
+              {reading.free !== null && reading.free < 2 * 1024 ** 3 &&
+                <View style={s.card}><Text style={s.listTitle}>{t('lowStorageAlert')}</Text></View>}
+            </>}
             <View style={s.metrics}>
               {p.showBattery && metric('battery', reading?.battery == null ? '—' : reading.battery + '%',
                 reading?.battery ?? null, reading ? t(reading.batteryState) : t('unknown'))}
@@ -516,7 +567,8 @@ function MobileApp() {
             </View>
           </> : tab === 'tools' ? <>
             <Text style={s.title}>{t('tools')}</Text><Text style={s.subtitle}>{t('toolIntro')}</Text>
-            {tools.map(tool => <Pressable key={tool.id} accessibilityRole="button" onPress={() => openDetail(tool.id)}
+            {(p.simpleMode ? tools.filter(tool => ['battery', 'storage', 'device', 'phoneSettings', 'feedback'].includes(tool.id)) : tools)
+              .map(tool => <Pressable key={tool.id} accessibilityRole="button" onPress={() => openDetail(tool.id)}
               style={({ pressed }) => [s.card, pressed && s.pressed]}>
               <View style={s.listRow}><View style={s.iconBox}>{icon(tool.icon)}</View>
                 <View style={s.flex}><Text style={s.listTitle}>{t(tool.id)}</Text>
@@ -545,6 +597,7 @@ function MobileApp() {
                 </View>)}
               </View>}
               {button(t('exportCsv'), exportHistory, false, 'share')}
+              {button(t('exportPdf'), exportPdf, false, 'share')}
               {button(t('clear'), clearHistory)}
             </>}
           </> : <>
@@ -564,6 +617,11 @@ function MobileApp() {
                 {option('en', p.language, 'English', () => changePref({ language: 'en' }))}
               </View>
               {button(t('replay'), () => setIntro(0), false, 'refresh')}
+            </View>
+            <View style={s.card}>
+              <Text style={s.listTitle}>{t('accessibility')}</Text>
+              {toggle('largeText')}{toggle('highContrast')}{toggle('simpleMode')}
+              {toggle('alertsEnabled')}
             </View>
             <View style={s.card}>
               <Text style={s.listTitle}>{t('dashboard')}</Text>

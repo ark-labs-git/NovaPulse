@@ -24,6 +24,10 @@ export type Preferences = {
   showStorage: boolean;
   showDevice: boolean;
   autoUpdates: boolean;
+  largeText: boolean;
+  highContrast: boolean;
+  simpleMode: boolean;
+  alertsEnabled: boolean;
 };
 
 export type Benchmark = { at: number; rates: number[] };
@@ -35,7 +39,8 @@ export function defaults(locale = 'en'): SavedData {
     preferences: {
       language: locale.toLowerCase().startsWith('fr') ? 'fr' : 'en',
       theme: 'dark', palette: 'mono', introSeen: false,
-      showBattery: true, showStorage: true, showDevice: true, autoUpdates: true
+      showBattery: true, showStorage: true, showDevice: true, autoUpdates: true,
+      largeText: false, highContrast: false, simpleMode: false, alertsEnabled: true
     },
     history: [], benchmarks: [], update: null
   };
@@ -100,7 +105,11 @@ export function parseSaved(text: string, locale: string): SavedData {
         showBattery: typeof p.showBattery === 'boolean' ? p.showBattery : true,
         showStorage: typeof p.showStorage === 'boolean' ? p.showStorage : true,
         showDevice: typeof p.showDevice === 'boolean' ? p.showDevice : true,
-        autoUpdates: typeof p.autoUpdates === 'boolean' ? p.autoUpdates : true
+        autoUpdates: typeof p.autoUpdates === 'boolean' ? p.autoUpdates : true,
+        largeText: p.largeText === true,
+        highContrast: p.highContrast === true,
+        simpleMode: p.simpleMode === true,
+        alertsEnabled: typeof p.alertsEnabled === 'boolean' ? p.alertsEnabled : true
       },
       benchmarks: Array.isArray(data?.benchmarks) ? data.benchmarks.filter((b: Benchmark) =>
         b && Number.isFinite(b.at) && Math.abs(b.at) <= 8.64e15 && Array.isArray(b.rates) &&
