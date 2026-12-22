@@ -5,18 +5,27 @@ const path = require('node:path');
 const Module = require('node:module');
 const ts = require('typescript');
 
+const paletteFilename = path.join(__dirname, '../src/palettes.ts');
+const paletteCompiled = ts.transpileModule(fs.readFileSync(paletteFilename, 'utf8'), {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 }
+}).outputText;
+const paletteModule = new Module(paletteFilename, module);
+paletteModule.filename = paletteFilename;
+paletteModule._compile(paletteCompiled, paletteFilename);
+
 const filename = path.join(__dirname, '../src/model.ts');
 const compiled = ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 }
 }).outputText;
 const modelModule = new Module(filename, module);
 modelModule.filename = filename;
+modelModule.require = id => id === './palettes' ? paletteModule.exports : require(id);
 modelModule._compile(compiled, filename);
 const { defaults, batteryPercent, storageUsage, formatBytes, addReading, parseSaved, recommendations, medianRate } = modelModule.exports;
 
 test('defaults use the device language and monochrome theme', () => {
   assert.equal(defaults('fr-FR').preferences.language, 'fr');
-  assert.equal(defaults('en-US').preferences.palette, 'mono');
+  assert.equal(defaults('en-US').preferences.palette, 'monochrome');
 });
 test('measurements do not invent values for unavailable data', () => {
   assert.equal(batteryPercent(-1), null);
@@ -67,22 +76,43 @@ function loadSource(name) {
   }).outputText;
   const loaded = new Module(source, module);
   loaded.filename = source;
-  loaded.require = id => id === './model' ? modelModule.exports : require(id);
+  loaded.require = id => id === './model' ? modelModule.exports
+    : id === './palettes' ? paletteModule.exports : require(id);
   loaded._compile(output, source);
   return loaded.exports;
 }
 
+test('mobile color tokens exactly match the PC palettes in both themes', () => {
+  const pc = require(path.join(__dirname, '../../src/shared/palettes.js'));
+  const mobile = paletteModule.exports;
+  assert.deepEqual(mobile.paletteIds, pc.PALETTES.map(palette => palette.id));
+  for (const id of mobile.paletteIds) for (const mode of ['dark', 'light']) {
+    const expected = pc.tokens(id, mode);
+    const actual = mobile.paletteTokens(id, mode);
+    for (const key of Object.keys(expected)) assert.equal(actual[key], expected[key], `${id} ${mode} ${key}`);
+  }
+});
+
+test('legacy mobile palettes migrate to the closest PC palettes', () => {
+  const parsed = parseSaved(JSON.stringify({ preferences: { palette: 'blue' } }), 'en');
+  assert.equal(parsed.preferences.palette, 'midnight');
+  assert.equal(parseSaved(JSON.stringify({ preferences: { palette: 'green' } }), 'en').preferences.palette, 'emerald');
+  assert.equal(parseSaved(JSON.stringify({ preferences: { palette: 'mono' } }), 'en').preferences.palette, 'monochrome');
+});
+
 test('updates select only published Android APK releases', () => {
-  const { compareVersions, latestAndroidVersion } = loadSource('updates');
+  const { compareVersions, latestAndroidVersion, androidApkDownloadUrl } = loadSource('updates');
   assert.equal(compareVersions('0.10.0', '0.2.9'), 1);
   assert.equal(compareVersions('1.0.0', '1.0.0'), 0);
   assert.equal(latestAndroidVersion([
     { tag_name: 'v1.0.6', assets: [{ name: 'setup.exe' }] },
-    { tag_name: 'mobile-v0.3.0', draft: true, assets: [{ name: 'app.apk' }] },
-    { tag_name: 'mobile-v0.2.0', assets: [{ name: 'app.apk' }] },
-    { tag_name: 'mobile-v0.1.9', assets: [{ name: 'app.apk' }] }
+    { tag_name: 'mobile-v0.3.0', draft: true, assets: [{ name: 'NovaPulse-Mobile-Android-0.3.0.apk' }] },
+    { tag_name: 'mobile-v0.2.0', assets: [{ name: 'NovaPulse-Mobile-Android-0.2.0.apk' }] },
+    { tag_name: 'mobile-v0.1.9', assets: [{ name: 'other.apk' }] }
   ]), '0.2.0');
   assert.equal(latestAndroidVersion(null), null);
+  assert.equal(androidApkDownloadUrl('0.2.0'), 'https://github.com/ark-labs-git/NovaPulse/releases/download/mobile-v0.2.0/NovaPulse-Mobile-Android-0.2.0.apk');
+  assert.throws(() => androidApkDownloadUrl('../latest'));
 });
 
 test('CSV escapes quotes and exports benchmark medians', () => {

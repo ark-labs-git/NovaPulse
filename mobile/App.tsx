@@ -7,16 +7,19 @@ import {
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import * as Battery from 'expo-battery';
+import * as FileSystem from 'expo-file-system/legacy';
+import * as IntentLauncher from 'expo-intent-launcher';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { LineIcon, type IconName } from './src/LineIcon';
 import { addReading, batteryPercent, defaults, formatBytes, medianRate, recommendations, storageUsage, type Palette, type Preferences,
   type Reading, type SavedData, type Theme } from './src/model';
+import { highContrastTokens, paletteIds, paletteSwatch, paletteTokens } from './src/palettes';
 import { mapBatteryState, readDevice } from './src/telemetry';
 import { loadData, saveData } from './src/storage';
 import { translate, type StringKey } from './src/strings';
 import { runBenchmark } from './src/benchmark';
 import { shareCsv, sharePdf } from './src/export';
-import { checkAndroidVersion, compareVersions } from './src/updates';
+import { androidApkDownloadUrl, checkAndroidVersion, compareVersions } from './src/updates';
 import { cacheSummary, cleanExports } from './src/cleanup';
 
 const appVersion: string = require('./app.json').expo.version;
@@ -34,23 +37,18 @@ type Tab = 'home' | 'tools' | 'history' | 'settings';
 type Detail = 'battery' | 'storage' | 'device' | 'performance' | 'cleanup' | 'feedback' |
   'gaming' | 'phoneSettings' | 'record';
 type Colors = { bg: string; card: string; raised: string; text: string; muted: string;
-  line: string; accent: string; onAccent: string; tint: string };
-const accents: Record<Palette, [string, string]> = {
-  mono: ['#ffffff', '#17181c'], blue: ['#8bbcff', '#245caa'],
-  green: ['#78d8ae', '#216849'], gold: ['#e7c56b', '#795b12']
-};
+  line: string; lineLight: string; accent: string; accentBorder: string; onAccent: string; tint: string; hero: string };
 function colors(light: boolean, palette: Palette, highContrast = false): Colors {
-  const accent = accents[palette][light ? 1 : 0];
-  const base: Colors = light
-    ? { bg: '#f3f4f6', card: '#ffffff', raised: '#e9eaee', text: '#17181c', muted: '#575b66',
-      line: '#d8d9df', accent, onAccent: '#ffffff', tint: accent + '16' }
-    : { bg: '#08090b', card: '#151619', raised: '#202126', text: '#f6f6f8', muted: '#a9acb6',
-      line: '#303239', accent, onAccent: '#111215', tint: accent + '18' };
-  return highContrast ? { ...base, bg: light ? '#ffffff' : '#000000', card: light ? '#ffffff' : '#000000',
-    raised: light ? '#eeeeee' : '#111111', text: light ? '#000000' : '#ffffff',
-    muted: light ? '#1a1a1a' : '#eeeeee', line: light ? '#000000' : '#ffffff',
-    accent: light ? '#000000' : '#ffffff', onAccent: light ? '#ffffff' : '#000000',
-    tint: light ? '#dddddd' : '#252525' } : base;
+  const mode = light ? 'light' : 'dark';
+  const source = paletteTokens(palette, mode);
+  const tokens = highContrast ? highContrastTokens(source, mode) : source;
+  return {
+    bg: tokens['--bg-deep'], card: tokens['--bg-card'], raised: tokens['--bg-subtle'],
+    text: tokens['--text-white'], muted: tokens['--text-gray'], line: tokens['--border-dim'],
+    lineLight: tokens['--border-light'], accent: tokens['--accent'], accentBorder: tokens['--accent-border'],
+    onAccent: tokens['--inverse-fg'],
+    tint: tokens['--accent-soft'], hero: tokens['--hero-grad-a']
+  };
 }
 const tabs: { id: Tab; icon: IconName }[] = [
   { id: 'home', icon: 'home' }, { id: 'tools', icon: 'tools' },
@@ -91,7 +89,8 @@ function MobileApp() {
   const [testProgress, setTestProgress] = useState<number | null>(null);
   const testCancel = useRef(false);
   const testRunning = useRef(false);
-  const [updateState, setUpdateState] = useState<'idle' | 'checking' | 'ok' | 'available' | 'error'>('idle');
+  const [updateState, setUpdateState] = useState<'idle' | 'checking' | 'ok' | 'available' | 'error' | 'downloading' | 'downloadError'>('idle');
+  const [downloadProgress, setDownloadProgress] = useState<number | null>(null);
   const updateRunning = useRef(false);
   const [cache, setCache] = useState<{ count: number; bytes: number } | null>(null);
   const [feedbackTitle, setFeedbackTitle] = useState('');
@@ -135,6 +134,46 @@ function MobileApp() {
     } catch { setUpdateState('error'); }
     finally { updateRunning.current = false; }
   }, [commit]);
+
+  const downloadUpdate = useCallback(async () => {
+    const version = dataRef.current.update?.version;
+    if (Platform.OS !== 'android' || !version || updateRunning.current) return;
+    updateRunning.current = true;
+    setUpdateState('downloading');
+    setDownloadProgress(0);
+    const filename = `NovaPulse-Mobile-Android-${version}.apk`;
+    const destination = FileSystem.cacheDirectory ? FileSystem.cacheDirectory + filename : null;
+    try {
+      if (!destination) throw new Error('No app cache directory');
+      const previous = await FileSystem.getInfoAsync(destination);
+      if (previous.exists) await FileSystem.deleteAsync(destination, { idempotent: true });
+      const task = FileSystem.createDownloadResumable(
+        androidApkDownloadUrl(version), destination, { headers: { Accept: 'application/octet-stream' } },
+        progress => {
+          if (progress.totalBytesExpectedToWrite > 0) {
+            setDownloadProgress(Math.min(100, Math.round(progress.totalBytesWritten / progress.totalBytesExpectedToWrite * 100)));
+          }
+        }
+      );
+      const result = await task.downloadAsync();
+      if (!result || result.status < 200 || result.status >= 300) throw new Error('APK download failed');
+      const info = await FileSystem.getInfoAsync(result.uri);
+      if (!info.exists || !('size' in info) || info.size < 1024) throw new Error('APK download was incomplete');
+      const contentUri = await FileSystem.getContentUriAsync(result.uri);
+      await IntentLauncher.startActivityAsync('android.intent.action.INSTALL_PACKAGE', {
+        data: contentUri,
+        type: 'application/vnd.android.package-archive',
+        flags: 1
+      });
+      setUpdateState('available');
+    } catch {
+      setUpdateState('downloadError');
+      notify(t('updateDownloadError'));
+    } finally {
+      setDownloadProgress(null);
+      updateRunning.current = false;
+    }
+  }, [notify, t]);
 
   useEffect(() => {
     if (!ready || Platform.OS !== 'android') return;
@@ -343,6 +382,24 @@ function MobileApp() {
     accessibilityValue={percent === null ? undefined : { min: 0, max: 100, now: percent }}>
     <View style={[s.fill, { width: (percent ?? 0) + '%' }]} />
   </View>;
+  const updateStatus = () => {
+    const key: StringKey = updateState === 'checking' ? 'checkingUpdates'
+      : updateState === 'downloading' ? 'downloadingUpdate'
+      : updateState === 'available' ? 'updateAvailable'
+      : updateState === 'downloadError' ? 'updateDownloadError'
+      : updateState === 'ok' ? 'upToDate' : 'updateError';
+    return <Text style={s.small} accessibilityLiveRegion="polite">
+      {t(key)}{updateState === 'available' || updateState === 'downloading' || updateState === 'downloadError'
+        ? ' · ' + data.update?.version : ''}
+      {updateState === 'downloading' && downloadProgress !== null ? ` · ${downloadProgress}%` : ''}
+    </Text>;
+  };
+  const updateDownloadControl = () => <>
+    {button(t(updateState === 'downloading' ? 'downloadingUpdate' : 'downloadUpdate'), downloadUpdate,
+      true, updateState === 'downloading' ? undefined : 'arrow', updateState === 'downloading')}
+    {updateState === 'downloading' && meter(downloadProgress)}
+    <Text style={s.small}>{t('downloadInstallNote')}</Text>
+  </>;
   const row = (key: StringKey, value: string) => <View style={s.dataRow}>
     <Text style={s.rowLabel}>{t(key)}</Text><Text selectable style={s.rowValue}>{value}</Text>
   </View>;
@@ -358,6 +415,19 @@ function MobileApp() {
       onPress={onPress} style={[s.option, value === selected && s.optionActive]}>
       <Text style={[s.optionText, value === selected && { color: c.accent }]}>{title}</Text>
     </Pressable>;
+  const paletteOption = (value: Palette) => {
+    const swatch = paletteSwatch(value);
+    const active = value === p.palette;
+    return <Pressable key={value} accessibilityRole="button" accessibilityState={{ selected: active }}
+      onPress={() => changePref({ palette: value })}
+      style={[s.paletteOption, active && s.paletteOptionActive]}>
+      <View style={[s.paletteSwatch, { backgroundColor: swatch.bg, borderColor: c.lineLight }]}>
+        <View style={[s.paletteSwatchAccent, { backgroundColor: swatch.accent }]} />
+        <View style={[s.paletteSwatchDot, { backgroundColor: swatch.accent, borderColor: swatch.bg }]} />
+      </View>
+      <Text style={[s.optionText, active && { color: c.text }]}>{t(value)}</Text>
+    </Pressable>;
+  };
   const toggle = (key: 'showBattery' | 'showStorage' | 'showDevice' | 'autoUpdates' |
     'largeText' | 'highContrast' | 'simpleMode' | 'alertsEnabled') =>
     <View style={s.dataRow} key={key}>
@@ -400,7 +470,7 @@ function MobileApp() {
           {button(t('skip'), endIntro)}
         </View>
         <ScrollView contentContainerStyle={s.introScroll}>
-          <IntroScene key={intro} index={intro} color={c.accent} background={c.tint}
+          <IntroScene key={intro} index={intro} color={c.accent} background={c.tint} borderColor={c.accentBorder}
             title={t((['intro1', 'intro2', 'intro3'] as const)[intro])}
             description={t((['intro1d', 'intro2d', 'intro3d'] as const)[intro])} styles={s} />
         </ScrollView>
@@ -557,9 +627,9 @@ function MobileApp() {
                 <View style={s.flex}><Text style={s.listTitle}>{t('device')}</Text>
                   <Text style={s.small}>{reading?.model || t('unknown')}</Text></View>{icon('arrow', 18, c.muted)}</View>
             </Pressable>}
-            {updateState === 'available' && <View style={s.card}>
+            {['available', 'downloading', 'downloadError'].includes(updateState) && <View style={s.card}>
               <Text style={s.listTitle}>{t('updateAvailable')} · {data.update?.version}</Text>
-              {button(t('openRelease'), () => openLink('https://github.com/ark-labs-git/NovaPulse/releases/tag/mobile-v' + data.update?.version), false, 'arrow')}
+              {updateDownloadControl()}
             </View>}
             <View style={s.card}>
               <Text style={s.listTitle}>{t('recommendations')}</Text>
@@ -607,8 +677,7 @@ function MobileApp() {
               <View style={s.options}>{(['dark', 'light', 'system'] as Theme[]).map(value =>
                 option(value, p.theme, t(value), () => changePref({ theme: value })))}</View>
               <Text style={s.listTitle}>{t('palette')}</Text>
-              <View style={s.options}>{(['mono', 'blue', 'green', 'gold'] as Palette[]).map(value =>
-                option(value, p.palette, t(value), () => changePref({ palette: value })))}</View>
+              <View style={s.paletteOptions}>{paletteIds.map(paletteOption)}</View>
             </View>
             <View style={s.card}>
               <Text style={s.listTitle}>{t('language')}</Text>
@@ -633,14 +702,9 @@ function MobileApp() {
               {Platform.OS === 'android' ? <>
                 {toggle('autoUpdates')}
                 {data.update && row('lastCheck', date(data.update.checkedAt))}
-                {updateState !== 'idle' && <Text style={s.small} accessibilityLiveRegion="polite">
-                  {t(updateState === 'checking' ? 'checkingUpdates' : updateState === 'available' ? 'updateAvailable' :
-                    updateState === 'ok' ? 'upToDate' : 'updateError')}
-                  {updateState === 'available' ? ' · ' + data.update?.version : ''}
-                </Text>}
-                {button(t('checkUpdates'), checkUpdates, false, 'refresh', updateState === 'checking')}
-                {updateState === 'available' && button(t('openRelease'),
-                  () => openLink('https://github.com/ark-labs-git/NovaPulse/releases/tag/mobile-v' + data.update?.version), true, 'arrow')}
+                {updateState !== 'idle' && updateStatus()}
+                {button(t('checkUpdates'), checkUpdates, false, 'refresh', updateState === 'checking' || updateState === 'downloading')}
+                {['available', 'downloading', 'downloadError'].includes(updateState) && updateDownloadControl()}
               </> : <Text style={s.small}>{t('iosUpdates')}</Text>}
             </View>
             <View style={s.card}>
@@ -666,8 +730,8 @@ function MobileApp() {
   </SafeAreaView>;
 }
 
-function IntroScene({ index, color, background, title, description, styles: s }: {
-  index: number; color: string; background: string; title: string; description: string;
+function IntroScene({ index, color, background, borderColor, title, description, styles: s }: {
+  index: number; color: string; background: string; borderColor: string; title: string; description: string;
   styles: ReturnType<typeof makeStyles>;
 }) {
   const opacity = useRef(new Animated.Value(1)).current;
@@ -681,7 +745,7 @@ function IntroScene({ index, color, background, title, description, styles: s }:
     return () => { active = false; opacity.stopAnimation(); };
   }, [opacity]);
   return <Animated.View style={[s.introScene, { opacity }]}>
-    <View style={[s.introArt, { backgroundColor: background, borderColor: color + '44' }]}>
+    <View style={[s.introArt, { backgroundColor: background, borderColor }]}>
       <LineIcon name={index === 0 ? 'bolt' : index === 1 ? 'tools' : 'device'} size={72} color={color} />
     </View>
     <Text style={s.kicker}>0{index + 1} / 03</Text>
@@ -710,7 +774,7 @@ function makeStyles(c: Colors, _light: boolean) {
     scroll: { flex: 1 },
     scrollContent: { flexGrow: 1, alignItems: 'center', paddingBottom: 24 },
     content: { width: '100%', maxWidth: 820, padding: 18, gap: 14 },
-    hero: { padding: 20, borderRadius: 24, borderWidth: 1, borderColor: c.line, backgroundColor: c.card, gap: 10 },
+    hero: { padding: 20, borderRadius: 24, borderWidth: 1, borderColor: c.lineLight, backgroundColor: c.hero, gap: 10 },
     heroTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
     heroGlyph: { width: 54, height: 54, borderRadius: 18, borderWidth: 1, borderColor: c.line,
       backgroundColor: c.tint, justifyContent: 'center', alignItems: 'center' },
@@ -757,6 +821,15 @@ function makeStyles(c: Colors, _light: boolean) {
       borderWidth: 1, borderColor: c.line, justifyContent: 'center', backgroundColor: c.raised },
     optionActive: { backgroundColor: c.tint, borderColor: c.accent },
     optionText: { color: c.text, fontSize: 14, fontWeight: '600' },
+    paletteOptions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+    paletteOption: { width: '31%', minWidth: 92, flexGrow: 1, minHeight: 70, padding: 9,
+      borderRadius: 12, borderWidth: 1, borderColor: c.line, backgroundColor: c.bg,
+      flexDirection: 'row', alignItems: 'center', gap: 9 },
+    paletteOptionActive: { backgroundColor: c.tint, borderColor: c.accent },
+    paletteSwatch: { width: 30, height: 30, borderRadius: 8, borderWidth: 1, overflow: 'hidden', position: 'relative' },
+    paletteSwatchAccent: { position: 'absolute', width: 19, height: 42, right: -5, top: -6,
+      transform: [{ rotate: '42deg' }] },
+    paletteSwatchDot: { position: 'absolute', width: 9, height: 9, borderRadius: 5, left: 16, top: 5, borderWidth: 1.5 },
     nav: { flexDirection: 'row', borderTopWidth: 1, borderColor: c.line, backgroundColor: c.card,
       paddingHorizontal: 8, paddingTop: 6, paddingBottom: 4 },
     navItem: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 3, minHeight: 54 },

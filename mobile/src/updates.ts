@@ -11,11 +11,17 @@ export function latestAndroidVersion(releases: unknown): string | null {
   let latest: string | null = null;
   for (const release of releases) {
     const match = typeof release?.tag_name === 'string' && /^mobile-v(\d+\.\d+\.\d+)$/.exec(release.tag_name);
+    const apkName = match ? `NovaPulse-Mobile-Android-${match[1]}.apk` : '';
     if (!match || release.draft || !Array.isArray(release.assets) ||
-        !release.assets.some((asset: { name?: unknown }) => typeof asset?.name === 'string' && asset.name.toLowerCase().endsWith('.apk'))) continue;
+        !release.assets.some((asset: { name?: unknown }) => asset?.name === apkName)) continue;
     if (!latest || compareVersions(match[1], latest) > 0) latest = match[1];
   }
   return latest;
+}
+
+export function androidApkDownloadUrl(version: string): string {
+  if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error('Invalid Android version');
+  return `https://github.com/ark-labs-git/NovaPulse/releases/download/mobile-v${version}/NovaPulse-Mobile-Android-${version}.apk`;
 }
 
 export async function checkAndroidVersion(): Promise<string> {

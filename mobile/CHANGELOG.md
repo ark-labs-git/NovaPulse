@@ -1,5 +1,18 @@
 # NovaPulse Mobile — changelog
 
+## [0.4.0] — 2026-12-22
+
+### Ajouté
+
+- Téléchargement de l’APK de mise à jour directement depuis l’application, avec progression, puis ouverture de l’installateur Android.
+
+### Modifié
+
+- Aligner les couleurs, les surfaces, les accents et les sept palettes du mobile sur les mêmes jetons que NovaPulse PC.
+- Convertir les anciens choix de palette mobile vers leur palette PC correspondante.
+- Afficher l’état et la progression du téléchargement dans l’accueil et les réglages.
+- Indiquer que l’installation doit être confirmée dans Android et que NovaPulse peut devoir être autorisé comme source d’installation.
+
 ## [0.3.0] — 2026-12-22
 
 ### Ajouté

@@ -1,6 +1,8 @@
+import { normalizePalette, type Palette } from './palettes';
+
 export type Language = 'fr' | 'en';
 export type Theme = 'dark' | 'light' | 'system';
-export type Palette = 'mono' | 'blue' | 'green' | 'gold';
+export type { Palette } from './palettes';
 export type BatteryState = 'charging' | 'full' | 'unplugged' | 'notCharging' | 'unknown';
 
 export type Reading = {
@@ -38,7 +40,7 @@ export function defaults(locale = 'en'): SavedData {
   return {
     preferences: {
       language: locale.toLowerCase().startsWith('fr') ? 'fr' : 'en',
-      theme: 'dark', palette: 'mono', introSeen: false,
+      theme: 'dark', palette: 'monochrome', introSeen: false,
       showBattery: true, showStorage: true, showDevice: true, autoUpdates: true,
       largeText: false, highContrast: false, simpleMode: false, alertsEnabled: true
     },
@@ -100,7 +102,7 @@ export function parseSaved(text: string, locale: string): SavedData {
       preferences: {
         language: p.language === 'fr' || p.language === 'en' ? p.language : fallback.preferences.language,
         theme: ['dark', 'light', 'system'].includes(p.theme) ? p.theme : 'dark',
-        palette: ['mono', 'blue', 'green', 'gold'].includes(p.palette) ? p.palette : 'mono',
+        palette: normalizePalette(p.palette),
         introSeen: p.introSeen === true,
         showBattery: typeof p.showBattery === 'boolean' ? p.showBattery : true,
         showStorage: typeof p.showStorage === 'boolean' ? p.showStorage : true,

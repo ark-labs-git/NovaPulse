@@ -21,9 +21,9 @@ The repository README links directly to the latest stable Windows installer and 
 
 The mobile app is in `mobile/`. Keep `mobile/package.json`, `mobile/package-lock.json`, and `mobile/app.json` on the same version. Update `mobile/README.md`, `mobile/CHANGELOG.md`, and the Android links in the root `README.md` for each public preview.
 
-After the mobile changes are on `main`, push a matching tag such as `mobile-v0.3.0`. The `mobile-android-preview.yml` workflow runs the mobile type check and tests, builds an APK, and publishes it as a prerelease with `latest=false`. Verify the workflow and the APK asset before announcing the download. The Windows stable release remains the repository's latest stable release.
+After the mobile changes are on `main`, push a matching tag such as `mobile-v0.4.0`. The `mobile-android-preview.yml` workflow runs the mobile type check and tests, builds an APK, and publishes it as a prerelease with `latest=false`. Verify the workflow and the APK asset before announcing the download. The Windows stable release remains the repository's latest stable release.
 
-The Android app can check GitHub for a newer mobile preview and open its release page. The user downloads and installs the APK. No iPhone installable build is published by this workflow.
+The Android app checks GitHub Releases for a newer mobile preview. Its update button downloads the matching APK into NovaPulse and opens Android's package installer. The user confirms installation, and Android may ask to allow NovaPulse as an install source. No iPhone installable build is published by this workflow.
 
 ## App updates
 

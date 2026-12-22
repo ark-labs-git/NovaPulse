@@ -1,7 +1,7 @@
 # NovaPulse Mobile
 
 Application Android et iPhone de NovaPulse, développée avec React Native et Expo.
-La version actuelle est la préversion Android 0.3.0. Les sources sont partagées
+La version actuelle est la préversion Android 0.4.0. Les sources sont partagées
 avec iOS, mais NovaPulse Mobile n’a pas encore de version iPhone distribuée.
 
 ## Fonctions
@@ -12,7 +12,7 @@ avec iOS, mais NovaPulse Mobile n’a pas encore de version iPhone distribuée.
 - Conseils prioritaires calculés à partir des mesures disponibles.
 - Conseils et listes de rangement à cocher. Sur Android, les boutons peuvent ouvrir les réglages système correspondants. Sur iPhone, le chemin des réglages est indiqué.
 - Analyses enregistrées localement, consultation, partage volontaire d’un rapport et effacement de l’historique.
-- Introduction rejouable, interface française et anglaise, thèmes et couleurs.
+- Introduction rejouable, interface française et anglaise, thèmes et les sept palettes de couleurs de NovaPulse PC.
 - Tableau de bord personnalisable, graphiques des analyses et des tests enregistrés.
 - Test de calcul JavaScript en trois passages, avec résultats et historique. Ce test ne mesure pas la puissance globale du processeur.
 - Export CSV volontaire des analyses et des tests. Le rangement peut supprimer les exports temporaires de NovaPulse.
@@ -21,7 +21,7 @@ avec iOS, mais NovaPulse Mobile n’a pas encore de version iPhone distribuée.
 - Texte agrandi, contraste renforcé et interface simplifiée.
 - Guide de préparation du téléphone aux jeux, avec accès rapide aux réglages de batterie, de stockage et aux réglages généraux.
 - Formulaire de retour ouvrant un brouillon GitHub public à relire avant publication.
-- Sur Android, vérification quotidienne facultative des préversions GitHub et accès à leur page de téléchargement. L’installation de l’APK reste une action de l’utilisateur.
+- Sur Android, vérification quotidienne facultative des préversions. NovaPulse télécharge l’APK depuis l’application et ouvre l’installateur Android. L’utilisateur confirme l’installation. Selon les réglages, Android peut demander d’autoriser NovaPulse comme source d’installation.
 
 Les données dépendent des informations fournies par le téléphone. NovaPulse affiche un tiret quand une mesure est indisponible. Les alertes batterie et stockage apparaissent sur le tableau de bord quand NovaPulse est ouvert. Android et iOS limitent l’accès aux données des autres applications. NovaPulse ne peut pas vider leurs caches ou supprimer leurs fichiers automatiquement.
 
@@ -56,9 +56,7 @@ Les identifiants de paquet sont `com.arklabs.novapulse`. Aucune application n’
 ## Aperçu Android sur GitHub
 
 Le workflow `mobile-android-preview.yml` construit un APK autonome lorsque le tag
-`mobile-v<version>` est envoyé. Pour la version 0.3.0, l’APK de test est joint à
-la préversion `mobile-v0.3.0`. Cette préversion laisse la dernière version Windows
-stable inchangée. L’APK utilise la signature de développement prévue par le
-modèle Expo et convient aux essais. Android peut proposer l’ouverture de la page
-GitHub de la préversion. Le téléchargement et l’installation de l’APK sont
-confirmés par l’utilisateur.
+`mobile-v<version>` est envoyé. Pour la version 0.4.0, l’APK de test est joint à
+la préversion `mobile-v0.4.0`. Cette préversion laisse la dernière version Windows
+stable inchangée. Après une recherche de version, le bouton intégré télécharge
+l’APK puis ouvre l’installateur Android; l’utilisateur confirme l’installation.

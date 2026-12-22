@@ -56,4 +56,4 @@ jobs:
           test -s "$apk"
           gh release create "$GITHUB_REF_NAME" "$apk" --verify-tag --prerelease --latest=false \
             --title "NovaPulse Mobile Android preview" \
-            --notes "Android preview APK with PDF reports, accessibility options, dashboard battery and storage alerts, gaming tips, and phone settings shortcuts. Alerts appear on the dashboard while NovaPulse is open. APK installation is started by the user. No iPhone installable build is included. The Windows release remains the latest stable release."
+            --notes "Android preview APK with PC-matched themes and palettes, in-app APK download and Android installer launch, PDF reports, accessibility options, dashboard battery and storage alerts, gaming tips, and phone settings shortcuts. Android asks the user to confirm installation and may ask to allow NovaPulse as an install source. No iPhone installable build is included. The Windows release remains the latest stable release."
